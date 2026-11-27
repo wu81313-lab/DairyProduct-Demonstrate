@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>内蒙古兰格格乳业 · 追溯营销项目方案 V2.2 | 弥特 · 云码知®</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2300479D'/%3E%3Cpath d='M8 22V10h4l4 7 4-7h4v12h-3v-7l-3 5h-4l-3-5v7z' fill='%23FCFAF4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/deck.css">
+<link rel="stylesheet" href="assets/css/flow.css">
+</head>
+<body>
+<div class="deck">
+  <div class="stage" id="stage">
+    <main class="slides" id="slides" aria-live="polite"></main>
+  </div>
+</div>
+
+<div class="hud" aria-hidden="false">
+  <div class="hud-progress"></div>
+  <nav class="hud-chapters" aria-label="章节导航"></nav>
+  <div class="hud-bar">
+    <button class="hud-btn" type="button" data-action="prev" title="上一页（←）" aria-label="上一页">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button class="hud-btn" type="button" data-action="next" title="下一页（→）" aria-label="下一页">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <button class="hud-btn" type="button" data-action="replay" title="重播本页动效（R）" aria-label="重播本页动效">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v5h5"/></svg>
+    </button>
+    <button class="hud-btn" type="button" data-action="overview" title="全部页面（O）" aria-label="全部页面">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+    </button>
+    <button class="hud-btn" type="button" data-action="motion" title="减少动态效果（M）" aria-label="减少动态效果" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h4l3-7 3 14 3-7h3"/></svg>
+    </button>
+    <button class="hud-btn" type="button" data-action="fullscreen" title="全屏（F）" aria-label="全屏">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+    </button>
+    <button class="hud-btn" type="button" data-action="help" title="快捷键（?）" aria-label="快捷键">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 015 1c0 1.7-2.4 2-2.4 3.6"/><path d="M12 17.2v.1"/></svg>
+    </button>
+  </div>
+</div>
+
+<div class="overlay" id="overview" role="dialog" aria-label="全部页面">
+  <div class="overlay-head">
+    <div>
+      <div class="overlay-sub">All slides</div>
+      <div class="overlay-title">全部页面</div>
+    </div>
+    <button class="overlay-close" type="button" data-action="close-overlay">关闭 ESC</button>
+  </div>
+  <div class="overview-grid"></div>
+</div>
+
+<div class="overlay" id="help" role="dialog" aria-label="使用说明">
+  <div class="help-card">
+    <h2>演示操作</h2>
+    <div class="help-rows">
+      <div class="help-row"><span>下一页 / 上一页</span><span><kbd>→</kbd> <kbd>←</kbd> <kbd>Space</kbd></span></div>
+      <div class="help-row"><span>重播本页动效</span><span><kbd>R</kbd></span></div>
+      <div class="help-row"><span>全部页面</span><span><kbd>O</kbd></span></div>
+      <div class="help-row"><span>跳转章节</span><span><kbd>1</kbd>–<kbd>3</kbd></span></div>
+      <div class="help-row"><span>全屏演示</span><span><kbd>F</kbd></span></div>
+      <div class="help-row"><span>减少动态效果</span><span><kbd>M</kbd></span></div>
+      <div class="help-row"><span>首页 / 末页</span><span><kbd>Home</kbd> <kbd>End</kbd></span></div>
+      <div class="help-row"><span>关闭浮层</span><span><kbd>Esc</kbd></span></div>
+      <div class="help-row"><span>网址直达某一页</span><span><kbd>#/slide/11</kbd></span></div>
+      <div class="help-row"><span>点开手机界面</span><span>进入可交互原型</span></div>
+      <div class="help-row"><span>放大查看界面</span><span>点击界面图 · <kbd>Esc</kbd> 关闭</span></div>
+      <div class="help-row"><span>原型直达某一状态</span><span><kbd>#/apps/consumer/trace</kbd></span></div>
+    </div>
+    <p class="small-text" style="margin-top:26px;color:rgba(232,240,250,.55)">
+      流程页会在进入时自动播放，可按 R 重播；鼠标滚轮、触屏左右滑动、点击空白处同样可以翻页。原型页点击任意手机界面即可在方案内操作真机原型。
+    </p>
+  </div>
+</div>
+
+<div class="overlay app-overlay" id="appOverlay" role="dialog" aria-label="小程序原型">
+  <div class="app-shell">
+    <div class="app-device">
+      <iframe class="app-screen" title="小程序原型" loading="lazy"></iframe>
+    </div>
+    <div class="app-side">
+      <div class="eyebrow">Interactive prototype</div>
+      <h3>消费者小程序</h3>
+      <p class="app-desc"></p>
+      <div class="app-tabs">
+        <button class="app-tab" type="button" data-kind="consumer">消费者端</button>
+        <button class="app-tab" type="button" data-kind="promoter">促销员端</button>
+      </div>
+      <ol class="app-steps" aria-label="原型步骤"></ol>
+      <p class="app-tip">手机画面可直接点按；<kbd>←</kbd> <kbd>→</kbd> 切换步骤，<kbd>Esc</kbd> 返回方案。</p>
+      <div class="app-actions">
+        <a class="app-open" href="miniapps/consumer.html" target="_blank" rel="noopener">单独打开完整原型 ↗</a>
+        <button class="overlay-close" type="button" data-action="close-overlay">返回方案</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="overlay shot-overlay" id="shotOverlay" role="dialog" aria-label="界面放大" aria-hidden="true">
+  <button class="shot-arrow shot-arrow--prev" type="button" data-action="shot-prev" aria-label="上一张界面">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <figure class="shot-figure">
+    <img class="shot-full" alt="">
+    <figcaption class="shot-meta">
+      <span class="shot-idx">01 / 05</span>
+      <span class="shot-name"></span>
+      <span class="shot-close-tip">点击任意处或 ESC 关闭 · ← → 切换</span>
+    </figcaption>
+  </figure>
+  <button class="shot-arrow shot-arrow--next" type="button" data-action="shot-next" aria-label="下一张界面">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+</div>
+
+<script>
+  window.DECK_TOTAL = 21;
+  window.DECK_CHAPTERS = ["弥特智能与行业案例", "兰格格项目方案", "扫码营销与运营"];
+</script>
+<script src="assets/js/slides/core-v22.js"></script>
+<script src="assets/js/slides/part-a.js"></script>
+<script src="assets/js/slides/part-b.js"></script>
+<script src="assets/js/slides/part-c.js"></script>
+<script src="assets/js/slides/part-d.js"></script>
+<script src="assets/js/three.global.js"></script>
+<script src="assets/js/scene-p05.js"></script>
+<script src="assets/js/flow.js"></script>
+<script src="assets/js/motion.js"></script>
+<script src="assets/js/deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+/* ============================================================
+   流程动态演示样式（与 deck.css 配套）
+   ============================================================ */
+
+/* 流程节点：默认未点亮 → 依次点亮 */
+[data-fs] {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .52s var(--ease-out), transform .52s var(--ease-out);
+}
+[data-fs].is-on { opacity: 1; transform: none; }
+
+/* 不参与先后、只随容器淡入的元素（如标题、底注） */
+[data-fhold] { opacity: 0; transition: opacity .6s var(--ease); }
+[data-fhold].is-on { opacity: 1; }
+
+/* 连线：由 Flow 控制 dash 绘制 */
+[data-fp] {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+[data-fp="arrow"] { marker-end: none; }
+
+/* 光点：绝对定位，transform 由脚本驱动 */
+[data-ftoken] {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FFF3D0 0%, var(--gold) 55%, #A97F2E 100%);
+  box-shadow: 0 0 0 4px rgba(190, 151, 72, .18), 0 0 18px rgba(190, 151, 72, .65);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* 流程面板 */
+.flow-panel { position: relative; }
+
+/* 节点通用外观 */
+.fnode {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.fnode-icon {
+  width: 92px;
+  height: 92px;
+  display: grid;
+  place-items: center;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(19, 43, 71, .06);
+}
+.fnode-icon img { max-width: 74%; max-height: 74%; display: block; }
+.fnode-step {
+  position: absolute;
+  left: 50%;
+  top: -12px;
+  transform: translateX(-50%);
+  font-family: var(--latin);
+  font-size: 13px;
+  letter-spacing: .16em;
+  color: var(--gold);
+  background: var(--paper);
+  padding: 0 6px;
+}
+.fnode-title { font-size: 20px; font-weight: 700; color: var(--blue); line-height: 1.35; }
+.fnode-desc { font-size: 15px; line-height: 1.6; color: var(--muted); max-width: 210px; }
+
+/* 步骤条：底部进度（01 / 05） */
+.flow-meter {
+  position: absolute;
+  left: 0;
+  bottom: -34px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--latin);
+  font-size: 13px;
+  letter-spacing: .18em;
+  color: var(--muted);
+}
+.flow-meter b { color: var(--gold); font-weight: 400; }
+.flow-meter .bar {
+  width: 120px;
+  height: 2px;
+  background: var(--line);
+  position: relative;
+  overflow: hidden;
+}
+.flow-meter .bar i {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 0;
+  background: var(--gold);
+  transition: width .4s var(--ease);
+}
+
+/* 重播按钮 */
+.flow-replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: .1em;
+  cursor: pointer;
+  transition: all .22s var(--ease);
+}
+.flow-replay:hover { border-color: var(--gold); color: var(--blue); }
+.flow-replay svg { width: 13px; height: 13px; }
+
+/* 聚焦式流程巡览（P05）：暗场 + 聚光 */
+.tour-stage { position: relative; overflow: hidden; }
+.tour-dim {
+  position: absolute;
+  background: rgba(10, 28, 52, .55);
+  transition: all .62s var(--ease-out);
+  pointer-events: none;
+  z-index: 3;
+}
+.tour-frame {
+  position: absolute;
+  border: 1px solid rgba(190, 151, 72, .85);
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .35) inset, 0 12px 40px rgba(0, 0, 0, .18);
+  transition: all .62s var(--ease-out);
+  pointer-events: none;
+  z-index: 4;
+}
+.tour-index {
+  position: absolute;
+  left: -1px;
+  top: -30px;
+  font-family: var(--latin);
+  font-size: 13px;
+  letter-spacing: .18em;
+  color: var(--gold);
+  background: var(--paper);
+  padding: 2px 8px;
+  z-index: 5;
+}
+.tour-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  min-height: 74px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 20px;
+  background: rgba(252, 250, 244, .96);
+  border-top: 2px solid var(--gold);
+  z-index: 5;
+}
+.tour-caption .n {
+  font-family: var(--latin);
+  font-size: 22px;
+  color: var(--gold);
+  letter-spacing: .04em;
+}
+.tour-caption .t { font-size: 20px; font-weight: 700; color: var(--blue); }
+.tour-caption .d { font-size: 15px; line-height: 1.6; color: var(--muted); }
+
+.step-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+  transition: all .3s var(--ease);
+}
+.step-chip.is-cur {
+  border-color: var(--gold);
+  color: var(--blue);
+  background: rgba(190, 151, 72, .1);
+}
