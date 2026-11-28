@@ -23,10 +23,167 @@
   }
 
   /* ============================================================
-     P14 扫码抽奖营销流程（消费者 5 步 / 促销员 7 步 · 动态）
-     泳道一坐标：节点宽 300，中心 X 150 / 508 / 866 / 1224 / 1582，图标中心 Y 110
-     泳道二坐标：节点宽 214，中心 X 107 / 360 / 613 / 866 / 1119 / 1372 / 1625，图标中心 Y 88
+     P14 扫码抽奖营销流程（消费者 5 步 / 促销员 7 步 · 定制动态图标 + 悬停放大）
      ============================================================ */
+
+  var P14_ICONS = {
+    cScan:
+      '<svg class="p14-svg" viewBox="0 0 64 64" fill="none">' +
+      '<ellipse cx="32" cy="48" rx="19" ry="7" fill="#0B4BB2" stroke="#013895" stroke-width="1.8"/>' +
+      '<path d="M13 38 V48 C13 52 51 52 51 48 V38 Z" fill="#0E56C0" stroke="#013895" stroke-width="1.8"/>' +
+      '<ellipse cx="32" cy="38" rx="19" ry="6.5" fill="#EBF3FD" stroke="#013895" stroke-width="1.8"/>' +
+      '<rect x="24" y="34.5" width="5" height="5" rx="1" fill="#013895"/>' +
+      '<rect x="35" y="34.5" width="5" height="5" rx="1" fill="#013895"/>' +
+      '<rect x="29.8" y="37" width="4.4" height="3.2" rx=".8" fill="#BE9748"/>' +
+      '<path d="M17 14 H23 M17 14 V20 M47 14 H41 M47 14 V20 M17 29 V23 M47 29 V23" stroke="#BE9748" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<line class="p14-anim-scan" x1="19" y1="22" x2="45" y2="22" stroke="#18A979" stroke-width="2.4" stroke-linecap="round"/>' +
+      '</svg>',
+    cWheel:
+      '<svg class="p14-svg" viewBox="0 0 64 64" fill="none">' +
+      '<rect x="16" y="8" width="32" height="48" rx="6" fill="#FFFFFF" stroke="#013895" stroke-width="2"/>' +
+      '<rect x="20" y="13" width="24" height="36" rx="2.5" fill="#F4F8FE"/>' +
+      '<g class="p14-anim-spin" style="transform-origin:32px 30px">' +
+      '<circle cx="32" cy="30" r="10.5" fill="#FFF7E3" stroke="#BE9748" stroke-width="2"/>' +
+      '<path d="M32 19.5 V40.5 M21.5 30 H42.5" stroke="#BE9748" stroke-width="1.4" opacity=".65"/>' +
+      '<circle cx="32" cy="30" r="3.4" fill="#013895"/>' +
+      '</g>' +
+      '<path d="M32 15.5 L34.6 20 H29.4 Z" fill="#C93B2B"/>' +
+      '<rect x="27" y="51.5" width="10" height="2" rx="1" fill="#013895" opacity=".45"/>' +
+      '</svg>',
+    cRegion:
+      '<svg class="p14-svg" viewBox="0 0 64 64" fill="none">' +
+      '<ellipse cx="32" cy="49" rx="20" ry="6.5" fill="#EBF3FD" stroke="#9AB5D8" stroke-width="1.5"/>' +
+      '<circle class="p14-anim-radar" cx="32" cy="49" r="10" stroke="#BE9748" stroke-width="1.6" style="transform-origin:32px 49px"/>' +
+      '<path d="M32 11 C22.6 11 16 18.2 16 26.8 C16 37.5 32 49 32 49 C32 49 48 37.5 48 26.8 C48 18.2 41.4 11 32 11 Z" fill="#013895"/>' +
+      '<circle cx="32" cy="26" r="7.5" fill="#FFFFFF"/>' +
+      '<path d="M28.5 26.2 L31 28.8 L36 23.5" stroke="#BE9748" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '</svg>',
+    cRule:
+      '<svg class="p14-svg" viewBox="0 0 64 64" fill="none">' +
+      '<rect x="10" y="13" width="32" height="38" rx="5" fill="#FFFFFF" stroke="#013895" stroke-width="2"/>' +
+      '<path d="M16 23 H36 M16 32 H36 M16 41 H30" stroke="#BFD3EB" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<circle class="p14-anim-slide" cx="24" cy="23" r="3.4" fill="#013895"/>' +
+      '<circle class="p14-anim-slide2" cx="31" cy="32" r="3.4" fill="#BE9748"/>' +
+      '<circle cx="22" cy="41" r="3.4" fill="#18A979"/>' +
+      '<g class="p14-anim-float">' +
+      '<circle cx="46" cy="41" r="11" fill="#F5D78E" stroke="#BE9748" stroke-width="1.8"/>' +
+      '<path d="M46 34.5 L48 39 L52.8 39.5 L49.1 42.6 L50.2 47.2 L46 44.7 L41.8 47.2 L42.9 42.6 L39.2 39.5 L44 39 Z" fill="#013895"/>' +
+      '</g>' +
+      '</svg>',
+    cGift:
+      '<svg class="p14-svg" viewBox="0 0 64 64" fill="none">' +
+      '<rect x="14" y="25" width="36" height="28" rx="5" fill="#C93B2B" stroke="#9B2317" stroke-width="1.8"/>' +
+      '<path d="M14 33 Q32 42 50 33" stroke="#F4D387" stroke-width="2.2" fill="none"/>' +
+      '<circle cx="32" cy="38" r="6" fill="#F5D78E" stroke="#BE9748" stroke-width="1.4"/>' +
+      '<text x="32" y="42" text-anchor="middle" fill="#9B2317" font-size="10.5" font-weight="700" font-family="sans-serif">¥</text>' +
+      '<g class="p14-anim-float">' +
+      '<circle cx="32" cy="14" r="7" fill="#F5D78E" stroke="#BE9748" stroke-width="1.6"/>' +
+      '<text x="32" y="17.8" text-anchor="middle" fill="#013895" font-size="10" font-weight="700" font-family="sans-serif">¥</text>' +
+      '</g>' +
+      '<path class="p14-anim-pulse" d="M15 16 L18 19 M49 16 L46 19" stroke="#BE9748" stroke-width="2" stroke-linecap="round"/>' +
+      '</svg>',
+    pApp:
+      '<svg class="p14-svg" viewBox="0 0 64 64" fill="none">' +
+      '<rect x="17" y="9" width="30" height="46" rx="6" fill="#FFFFFF" stroke="#0C4F82" stroke-width="2"/>' +
+      '<rect x="21" y="15" width="22" height="32" rx="2.5" fill="#EDF5FC"/>' +
+      '<circle class="p14-anim-pulse" cx="32" cy="30" r="8" fill="#0C4F82" style="transform-origin:32px 30px"/>' +
+      '<path d="M28.5 30.5 C28.5 27.5 31.5 27 32 30 C32.5 33 35.5 32.5 35.5 29.5" stroke="#F5D78E" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<rect x="27.5" y="50.5" width="9" height="2" rx="1" fill="#0C4F82" opacity=".45"/>' +
+      '</svg>',
+    pAuth:
+      '<svg class="p14-svg" viewBox="0 0 64 64" fill="none">' +
+      '<rect x="10" y="14" width="36" height="36" rx="5" fill="#FFFFFF" stroke="#0C4F82" stroke-width="2"/>' +
+      '<circle cx="24" cy="27" r="5" fill="#D5E5F6" stroke="#0C4F82" stroke-width="1.6"/>' +
+      '<path d="M16 41 C16 36 19.5 34 24 34 C28.5 34 32 36 32 41" fill="#0C4F82"/>' +
+      '<path d="M35 24 H41 M35 30 H40" stroke="#9EB5CF" stroke-width="2" stroke-linecap="round"/>' +
+      '<g class="p14-anim-pulse" style="transform-origin:46px 40px">' +
+      '<path d="M46 28 L55 32 V40 C55 46 50.8 50 46 52 C41.2 50 37 46 37 40 V32 Z" fill="#BE9748" stroke="#FFFFFF" stroke-width="1.8"/>' +
+      '<path d="M42.5 40.5 L45 43 L50 37.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '</g>' +
+      '</svg>',
+    pEntry:
+      '<svg class="p14-svg" viewBox="0 0 64 64" fill="none">' +
+      '<rect x="11" y="12" width="42" height="34" rx="6" fill="#FFFFFF" stroke="#0C4F82" stroke-width="2"/>' +
+      '<rect x="16" y="18" width="14" height="10" rx="2.5" fill="#E3EFFA"/>' +
+      '<rect x="34" y="18" width="14" height="10" rx="2.5" fill="#FFF4D6" stroke="#BE9748" stroke-width="1.5"/>' +
+      '<rect x="16" y="32" width="32" height="8" rx="2.5" fill="#0C4F82"/>' +
+      '<text x="32" y="38.2" text-anchor="middle" fill="#FFFFFF" font-size="6.5" font-weight="700" font-family="sans-serif">扫码抽奖</text>' +
+      '<g class="p14-anim-float">' +
+      '<circle cx="45" cy="45" r="7.5" fill="#BE9748" opacity=".22"/>' +
+      '<path d="M43 39 L43 52 L46.4 48.8 L49 54 L51.2 52.8 L48.6 47.7 L53 47.4 Z" fill="#013895" stroke="#FFFFFF" stroke-width="1.2"/>' +
+      '</g>' +
+      '</svg>',
+    pScan:
+      '<svg class="p14-svg" viewBox="0 0 64 64" fill="none">' +
+      '<path d="M14 22 V14 H22 M42 14 H50 V22 M50 42 V50 H42 M22 50 H14 V42" stroke="#0C4F82" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<rect x="22" y="22" width="8" height="8" rx="1.2" fill="#013895"/><rect x="24.5" y="24.5" width="3" height="3" fill="#FFFFFF"/>' +
+      '<rect x="34" y="22" width="8" height="8" rx="1.2" fill="#013895"/><rect x="36.5" y="24.5" width="3" height="3" fill="#FFFFFF"/>' +
+      '<rect x="22" y="34" width="8" height="8" rx="1.2" fill="#013895"/><rect x="24.5" y="36.5" width="3" height="3" fill="#FFFFFF"/>' +
+      '<rect x="34" y="34" width="4" height="4" rx=".8" fill="#BE9748"/><rect x="38.5" y="38.5" width="3.5" height="3.5" rx=".8" fill="#0C4F82"/>' +
+      '<line class="p14-anim-scan" x1="16" y1="32" x2="48" y2="32" stroke="#BE9748" stroke-width="2.5" stroke-linecap="round"/>' +
+      '</svg>',
+    pRegion:
+      '<svg class="p14-svg" viewBox="0 0 64 64" fill="none">' +
+      '<rect x="11" y="15" width="42" height="34" rx="5" fill="#F4F8FE" stroke="#0C4F82" stroke-width="1.8"/>' +
+      '<path d="M11 29 H53 M28 15 V49" stroke="#C7D9EE" stroke-width="1.5" stroke-dasharray="3 2"/>' +
+      '<circle class="p14-anim-radar" cx="38" cy="27" r="7" stroke="#BE9748" stroke-width="1.6" style="transform-origin:38px 27px"/>' +
+      '<circle cx="38" cy="27" r="4.5" fill="#BE9748"/>' +
+      '<rect x="15" y="34" width="10" height="10" rx="2" fill="#0C4F82"/>' +
+      '<path d="M18 39 L19.6 40.6 L22.8 37.2" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '</svg>',
+    pRule:
+      '<svg class="p14-svg" viewBox="0 0 64 64" fill="none">' +
+      '<rect x="11" y="12" width="42" height="40" rx="5" fill="#FFFFFF" stroke="#0C4F82" stroke-width="2"/>' +
+      '<rect class="p14-anim-bar1" x="18" y="31" width="6.5" height="14" rx="2" fill="#9BBCE0"/>' +
+      '<rect class="p14-anim-bar2" x="28.5" y="24" width="6.5" height="21" rx="2" fill="#0C4F82"/>' +
+      '<rect class="p14-anim-bar3" x="39" y="18" width="6.5" height="27" rx="2" fill="#BE9748"/>' +
+      '<path d="M16 46 H48" stroke="#0C4F82" stroke-width="1.6" stroke-linecap="round"/>' +
+      '</svg>',
+    pGift:
+      '<svg class="p14-svg" viewBox="0 0 64 64" fill="none">' +
+      '<rect x="11" y="23" width="42" height="29" rx="5" fill="#0C4F82" stroke="#013895" stroke-width="1.8"/>' +
+      '<rect x="37" y="33" width="16" height="9" rx="3" fill="#F5D78E" stroke="#BE9748" stroke-width="1.4"/>' +
+      '<circle cx="42" cy="37.5" r="2" fill="#013895"/>' +
+      '<g class="p14-anim-float">' +
+      '<circle cx="28" cy="15" r="7.5" fill="#F5D78E" stroke="#BE9748" stroke-width="1.6"/>' +
+      '<text x="28" y="18.8" text-anchor="middle" fill="#013895" font-size="10.5" font-weight="700" font-family="sans-serif">¥</text>' +
+      '</g>' +
+      '<path d="M18 33 H30 M18 39 H26" stroke="#A6C8EB" stroke-width="2" stroke-linecap="round"/>' +
+      '</svg>'
+  };
+
+  var P14_LANES = [
+    {
+      cls: "lane--c",
+      no: "01",
+      role: "消费者端",
+      title: "消费者扫码营销",
+      sub: "微信小程序<br>5 步极速领奖",
+      nodes: [
+        { ic: "cScan", t: "扫描瓶盖内码", d: "消费者用微信扫描瓶盖内码" },
+        { ic: "cWheel", t: "跳转小程序抽奖", d: "微信直达品牌抽奖小程序页" },
+        { ic: "cRegion", t: "判断产品与区域", d: "按 SKU 与销售区域精准匹配" },
+        { ic: "cRule", t: "按规则赋奖", d: "依预设策略实时判定奖级" },
+        { ic: "cGift", t: "奖品推送发放", d: "红包直推小程序自主领取" }
+      ]
+    },
+    {
+      cls: "lane--p",
+      no: "02",
+      role: "促销员端",
+      title: "促销员扫码营销",
+      sub: "渠道小程序<br>身份核验激励",
+      nodes: [
+        { ic: "pApp", t: "打开营销小程序", d: "进入渠道促销员小程序" },
+        { ic: "pAuth", t: "验证促销员身份", d: "核验资质与归属门店", badge: "身份门禁" },
+        { ic: "pEntry", t: "选择扫码抽奖", d: "点击「扫码抽奖」入口" },
+        { ic: "pScan", t: "扫描瓶盖内码", d: "调起微信扫码读取内码" },
+        { ic: "pRegion", t: "判断产品与区域", d: "核对 SKU 与销售区域" },
+        { ic: "pRule", t: "按规则赋奖", d: "匹配促销员激励政策" },
+        { ic: "pGift", t: "奖品推送发放", d: "佣金直发账户随时提现" }
+      ]
+    }
+  ];
 
   slides.push({
     page: 14,
@@ -36,113 +193,118 @@
     kicker: "消费者 5 步 · 促销员 7 步，两条链路依次演示",
     html:
       '<div class="p14">' +
-      '<section class="lane lane--c" data-flow>' +
-      '<div class="lane-head" data-fhold><b class="lane-num">①</b>' +
-      '<span class="lane-t">消费者扫码营销流程</span><span class="lane-s">（消费者 · 微信小程序）</span></div>' +
-      '<svg class="lane-svg" viewBox="0 0 1732 270" aria-hidden="true">' +
-      '<path data-fp="2" d="M206 110 H452 M441 104 L452 110 L441 116"/>' +
-      '<path data-fp="3" d="M564 110 H810 M799 104 L810 110 L799 116"/>' +
-      '<path data-fp="4" d="M922 110 H1168 M1157 104 L1168 110 L1157 116"/>' +
-      '<path data-fp="5" d="M1280 110 H1526 M1515 104 L1526 110 L1515 116"/>' +
-      '<path data-ftrack="5" d="M150 110 H1582"/>' +
-      "</svg>" +
-      '<div class="nd" data-fs="1" style="left:0px;top:60px;width:300px">' +
-      '<span class="nd-ic"><img src="assets/media/image54.png" alt=""><b>1</b></span>' +
-      "<h4>扫描瓶盖内码</h4><p>消费者用微信扫瓶盖内码</p></div>" +
-      '<div class="nd" data-fs="2" style="left:358px;top:60px;width:300px">' +
-      '<span class="nd-ic"><img src="assets/media/image48.png" alt=""><b>2</b></span>' +
-      "<h4>跳转小程序抽奖</h4><p>微信小程序直达抽奖页</p></div>" +
-      '<div class="nd" data-fs="3" style="left:716px;top:60px;width:300px">' +
-      '<span class="nd-ic"><img src="assets/media/image63.png" alt=""><b>3</b></span>' +
-      "<h4>判断产品与区域</h4><p>按产品与销售区域匹配活动</p></div>" +
-      '<div class="nd" data-fs="4" style="left:1074px;top:60px;width:300px">' +
-      '<span class="nd-ic"><img src="assets/media/image47.png" alt=""><b>4</b></span>' +
-      "<h4>按规则赋奖</h4><p>依预设规则判定中奖与奖级</p></div>" +
-      '<div class="nd" data-fs="5" style="left:1432px;top:60px;width:300px">' +
-      '<span class="nd-ic"><img src="assets/media/image55.png" alt=""><b>5</b></span>' +
-      "<h4>奖品推送发放</h4><p>奖品推送至小程序自主领取</p></div>" +
-      '<span data-ftoken></span>' +
-      "</section>" +
-      '<div class="p14-sep" data-anim="fade"></div>' +
-      '<section class="lane lane--p" data-flow>' +
-      '<div class="lane-head" data-fhold><b class="lane-num">②</b>' +
-      '<span class="lane-t">促销员扫码营销流程</span><span class="lane-s">（促销员 · 渠道营销小程序）</span></div>' +
-      '<svg class="lane-svg" viewBox="0 0 1732 220" aria-hidden="true">' +
-      '<path data-fp="2" d="M157 88 H310 M299 82 L310 88 L299 94"/>' +
-      '<path data-fp="3" d="M410 88 H563 M552 82 L563 88 L552 94"/>' +
-      '<path data-fp="4" d="M663 88 H816 M805 82 L816 88 L805 94"/>' +
-      '<path data-fp="5" d="M916 88 H1069 M1058 82 L1069 88 L1058 94"/>' +
-      '<path data-fp="6" d="M1169 88 H1322 M1311 82 L1322 88 L1311 94"/>' +
-      '<path data-fp="7" d="M1422 88 H1575 M1564 82 L1575 88 L1564 94"/>' +
-      "</svg>" +
-      '<div class="nd nd--sm" data-fs="1" style="left:0px;top:44px;width:214px">' +
-      '<span class="nd-ic"><img src="assets/media/image54.png" alt=""><b>1</b></span>' +
-      "<h4>打开营销小程序</h4><p>促销员进入渠道小程序</p></div>" +
-      '<div class="nd nd--sm" data-fs="2" style="left:253px;top:44px;width:214px">' +
-      '<span class="nd-ic"><img src="assets/media/image49.png" alt=""><b>2</b></span>' +
-      "<h4>验证促销员身份</h4><p>校验身份，合格后进入</p></div>" +
-      '<div class="nd nd--sm" data-fs="3" style="left:506px;top:44px;width:214px">' +
-      '<span class="nd-ic"><img src="assets/media/image48.png" alt=""><b>3</b></span>' +
-      "<h4>选择扫码抽奖</h4><p>选择「扫码抽奖」入口</p></div>" +
-      '<div class="nd nd--sm" data-fs="4" style="left:759px;top:44px;width:214px">' +
-      '<span class="nd-ic"><img src="assets/media/image54.png" alt=""><b>4</b></span>' +
-      "<h4>扫描瓶盖内码</h4><p>调用微信扫码读取内码</p></div>" +
-      '<div class="nd nd--sm" data-fs="5" style="left:1012px;top:44px;width:214px">' +
-      '<span class="nd-ic"><img src="assets/media/image63.png" alt=""><b>5</b></span>' +
-      "<h4>判断产品与区域</h4><p>匹配产品与销售区域</p></div>" +
-      '<div class="nd nd--sm" data-fs="6" style="left:1265px;top:44px;width:214px">' +
-      '<span class="nd-ic"><img src="assets/media/image47.png" alt=""><b>6</b></span>' +
-      "<h4>按规则赋奖</h4><p>按规则判定中奖与奖级</p></div>" +
-      '<div class="nd nd--sm" data-fs="7" style="left:1518px;top:44px;width:214px">' +
-      '<span class="nd-ic"><img src="assets/media/image55.png" alt=""><b>7</b></span>' +
-      "<h4>奖品推送发放</h4><p>推送小程序，自主领取</p></div>" +
-      "</section>" +
+      P14_LANES.map(function (lane, li) {
+        var isP = li === 1;
+        return (
+          '<section class="p14-lane ' + lane.cls + '" data-flow>' +
+            '<div class="p14-pillar" data-fhold>' +
+              '<div class="p14-pillar-top"><span class="p14-no">' + lane.no + '</span><span class="p14-role">' + lane.role + '</span></div>' +
+              '<h3 class="p14-pillar-t">' + lane.title + '</h3>' +
+              '<p class="p14-pillar-s">' + lane.sub + '</p>' +
+            '</div>' +
+            '<div class="p14-track' + (isP ? ' p14-track--7' : ' p14-track--5') + '">' +
+              lane.nodes.map(function (nd, ni) {
+                var edge = ni === 0 ? " is-first" : (ni === lane.nodes.length - 1 ? " is-last" : "");
+                return (
+                  (ni > 0 ? '<span class="p14-chev" style="--ci:' + (ni - 1) + '" data-fs="' + (ni + 1) + '" aria-hidden="true"><i></i></span>' : "") +
+                  '<article class="p14-card' + edge + (nd.badge ? ' is-gate' : '') + '" data-fs="' + (ni + 1) + '" data-no-advance>' +
+                    '<div class="p14-card-head">' +
+                      '<span class="p14-step">STEP ' + (li + 1) + '.' + (ni + 1) + '</span>' +
+                      (nd.badge ? '<span class="p14-gate-tag">' + nd.badge + '</span>' : '') +
+                    '</div>' +
+                    '<div class="p14-ic-box">' + P14_ICONS[nd.ic] + '</div>' +
+                    '<h4>' + nd.t + '</h4>' +
+                    '<p>' + nd.d + '</p>' +
+                  '</article>'
+                );
+              }).join("") +
+            '</div>' +
+          '</section>'
+        );
+      }).join("") +
       '<div class="p14-foot" data-anim="fade">' +
-      '<p class="p14-hint">消费者链路先播放，促销员链路随后接上</p>' +
-      '<button type="button" class="flow-replay" data-action="replay">' +
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">' +
-      '<path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v5h5"/></svg>重播流程</button>' +
-      "</div></div>",
+        '<div class="p14-sum">' +
+          '<span class="p14-sum-badge">双端共用引擎</span>' +
+          '<p class="p14-hint"><b>消费者 5 步直达</b> 降低领奖门槛<i>·</i><b>促销员前置身份核验</b> 防冒领套利<i>·</i><b>共用区域与规则中台</b> 实时控费防窜</p>' +
+        '</div>' +
+        '<button type="button" class="flow-replay" data-action="replay">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">' +
+        '<path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v5h5"/></svg>重播流程</button>' +
+      '</div></div>',
     css:
-      "#s14 .p14{position:absolute;inset:0}" +
-      "#s14 .lane{position:absolute;left:0;width:1732px}" +
-      "#s14 .lane--c{top:0;height:270px}" +
-      "#s14 .lane--p{top:300px;height:220px}" +
-      "#s14 .lane-svg{position:absolute;left:0;top:0;width:1732px;height:100%;overflow:visible;pointer-events:none}" +
-      "#s14 .lane [data-fp]{stroke-width:1.7}" +
-      "#s14 .lane--c [data-fp]{stroke:rgba(0,71,157,.55)}" +
-      "#s14 .lane--p [data-fp]{stroke:rgba(123,63,160,.55)}" +
-      "#s14 .lane-head{position:absolute;left:0;top:2px;height:32px;display:flex;align-items:center;gap:10px}" +
-      "#s14 .lane-num{font-family:var(--serif);font-size:24px;line-height:1;color:var(--gold)}" +
-      "#s14 .lane-t{font-size:21px;font-weight:700;letter-spacing:.02em;line-height:1}" +
-      "#s14 .lane--c .lane-t{color:var(--blue)}" +
-      "#s14 .lane--p .lane-t{color:#7B3FA0}" +
-      "#s14 .lane-s{font-size:15px;letter-spacing:.02em;color:var(--muted)}" +
-      "#s14 .nd{position:absolute;display:flex;flex-direction:column;align-items:center;text-align:center}" +
-      "#s14 .nd-ic{position:relative;width:100px;height:100px;display:grid;place-items:center;background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 20px rgba(19,43,71,.06)}" +
-      "#s14 .nd-ic img{max-width:64%;max-height:64%;display:block}" +
-      "#s14 .nd-ic b{position:absolute;left:-11px;top:-11px;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;font-family:var(--latin);font-size:12.5px;font-weight:400;color:#fff}" +
-      "#s14 .lane--c .nd-ic b{background:var(--blue)}" +
-      "#s14 .lane--p .nd-ic b{background:#7B3FA0}" +
-      "#s14 .nd h4{margin:15px 0 0;font-size:18px;line-height:1.3;font-weight:700;color:var(--ink)}" +
-      "#s14 .nd p{margin:7px 0 0;font-size:14.5px;line-height:1.55;color:var(--muted);max-width:292px}" +
-      "#s14 .nd--sm .nd-ic{width:88px;height:88px;border-radius:16px}" +
-      "#s14 .nd--sm h4{margin-top:13px;font-size:17.5px}" +
-      "#s14 .nd--sm p{margin-top:6px;font-size:13.5px;max-width:206px}" +
-      "#s14 .nd.is-on .nd-ic{box-shadow:0 12px 28px rgba(0,71,157,.13)}" +
-      "#s14 .lane--p .nd.is-on .nd-ic{box-shadow:0 12px 28px rgba(123,63,160,.15)}" +
-      "#s14 .p14-sep{position:absolute;left:0;top:282px;width:1732px;height:1px;background:linear-gradient(to right,rgba(213,221,228,.95),rgba(213,221,228,.18))}" +
-      "#s14 .p14-foot{position:absolute;left:0;top:580px;width:1732px;display:flex;align-items:center;justify-content:space-between}" +
-      "#s14 .p14-hint{margin:0;display:flex;align-items:center;gap:12px;font-size:14px;letter-spacing:.03em;color:var(--muted)}" +
-      "#s14 .p14-hint::before{content:'';width:26px;height:1px;background:var(--gold)}",
+      "#s14 .p14{position:absolute;inset:0;display:flex;flex-direction:column;gap:20px}" +
+      "#s14 .p14-lane{flex:1;min-height:0;display:flex;align-items:stretch;gap:14px;position:relative}" +
+      "#s14 .p14-lane:hover{z-index:20}" +
+      /* 左侧角色锚点柱 */
+      "#s14 .p14-pillar{flex:0 0 186px;border-radius:10px;padding:22px 18px;display:flex;flex-direction:column;justify-content:center;color:#FFFFFF;position:relative;overflow:hidden;box-shadow:0 12px 26px rgba(1,36,92,.14)}" +
+      "#s14 .lane--c .p14-pillar{background:linear-gradient(155deg,#0B4BB2 0%,#013080 100%)}" +
+      "#s14 .lane--p .p14-pillar{background:linear-gradient(155deg,#13426B 0%,#0A2542 100%)}" +
+      "#s14 .p14-pillar::after{content:'';position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,#F2D086,#BE9748)}" +
+      "#s14 .p14-pillar-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}" +
+      "#s14 .p14-no{font-family:var(--latin);font-size:28px;font-weight:700;line-height:1;color:#F0CE86}" +
+      "#s14 .p14-role{font-size:12px;font-weight:700;letter-spacing:.08em;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.22);color:#FFFFFF}" +
+      "#s14 .p14-pillar-t{margin:0;font-size:20px;font-weight:700;line-height:1.3;letter-spacing:.02em;color:#FFFFFF}" +
+      "#s14 .p14-pillar-s{margin:10px 0 0;font-size:13px;line-height:1.5;color:rgba(226,238,255,.82)}" +
+      /* 节点卡片轨 */
+      "#s14 .p14-track{flex:1;min-width:0;display:flex;align-items:stretch;gap:6px}" +
+      "#s14 .p14-card{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px 14px 16px;background:#FFFFFF;border:1px solid rgba(205,216,228,.92);border-top:3px solid rgba(1,56,149,.22);border-radius:10px;box-shadow:0 6px 18px rgba(19,43,71,.05);cursor:pointer;transform-origin:center center;transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s ease,border-color .24s ease,opacity .22s ease}" +
+      "#s14 .lane--p .p14-card{padding:14px 9px 14px;border-top-color:rgba(190,151,72,.52)}" +
+      "#s14 .p14-card.is-gate{background:linear-gradient(180deg,#FFFDF7 0%,#FFFFFF 100%);border-top-color:#BE9748}" +
+      "#s14 .p14-card.is-first{transform-origin:left center}" +
+      "#s14 .p14-card.is-last{transform-origin:right center}" +
+      "#s14 .p14:has(.p14-card:hover) .p14-card:not(:hover){opacity:.55}" +
+      "#s14 .lane--c .p14-card:hover{z-index:40;transform:scale(1.2);border-color:var(--gold);border-top-color:var(--navy);box-shadow:0 24px 52px rgba(1,36,92,.22)}" +
+      "#s14 .lane--p .p14-card:hover{z-index:40;transform:scale(1.26);border-color:var(--gold);border-top-color:var(--gold);box-shadow:0 24px 52px rgba(1,36,92,.24)}" +
+      "#s14 .p14-card-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:8px}" +
+      "#s14 .p14-step{font-family:var(--latin);font-size:11.5px;font-weight:700;letter-spacing:.1em;color:var(--gold)}" +
+      "#s14 .p14-gate-tag{font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:4px;background:rgba(190,151,72,.16);color:#8A631B;border:1px solid rgba(190,151,72,.45);white-space:nowrap}" +
+      "#s14 .p14-ic-box{width:76px;height:76px;border-radius:16px;display:grid;place-items:center;background:radial-gradient(120% 120% at 25% 15%,#FFFFFF 0%,#F4F8FD 72%,#E7F0FA 100%);border:1px solid rgba(1,56,149,.12);box-shadow:0 6px 14px rgba(1,36,92,.06);margin:4px 0 12px}" +
+      "#s14 .lane--p .p14-ic-box{width:66px;height:66px;border-radius:14px;margin:2px 0 10px}" +
+      "#s14 .p14-svg{width:80%;height:80%;display:block;overflow:visible}" +
+      "#s14 .p14-card h4{margin:0;font-size:19.5px;font-weight:700;color:var(--ink);line-height:1.28;letter-spacing:.01em}" +
+      "#s14 .lane--p .p14-card h4{font-size:17px}" +
+      "#s14 .p14-card p{margin:7px 0 0;font-size:14.5px;line-height:1.5;color:#51647A}" +
+      "#s14 .lane--p .p14-card p{font-size:13.2px;line-height:1.45}" +
+      /* 节点间动态金箭头 */
+      "#s14 .p14-chev{flex:0 0 14px;display:grid;place-items:center;pointer-events:none}" +
+      "#s14 .p14-chev i{width:8px;height:8px;border-top:2px solid var(--gold);border-right:2px solid var(--gold);transform:rotate(45deg);opacity:.85;animation:p14Chev 2.2s ease-in-out calc(var(--ci,0) * .22s) infinite}" +
+      /* 底部总结条与重播按钮 */
+      "#s14 .p14-foot{flex:0 0 48px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 18px;background:#FFFFFF;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:6px;box-shadow:0 4px 14px rgba(19,43,71,.04)}" +
+      "#s14 .p14-sum{display:flex;align-items:center;gap:14px;min-width:0}" +
+      "#s14 .p14-sum-badge{flex:0 0 auto;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:#FFFFFF;background:var(--navy);padding:4px 12px;border-radius:99px}" +
+      "#s14 .p14-hint{margin:0;font-size:14.5px;color:#394C62;letter-spacing:.01em;white-space:nowrap}" +
+      "#s14 .p14-hint b{color:var(--ink);font-weight:700}" +
+      "#s14 .p14-hint i{font-style:normal;color:var(--gold);font-weight:700;margin:0 10px}" +
+      /* 图标专属微动效 */
+      "@keyframes p14Scan{0%,100%{transform:translateY(-5px);opacity:.45}50%{transform:translateY(5px);opacity:1}}" +
+      "@keyframes p14Spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}" +
+      "@keyframes p14Float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3.5px)}}" +
+      "@keyframes p14Radar{0%{transform:scale(.7);opacity:.85}100%{transform:scale(1.22);opacity:0}}" +
+      "@keyframes p14Slide{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}" +
+      "@keyframes p14Slide2{0%,100%{transform:translateX(0)}50%{transform:translateX(-5px)}}" +
+      "@keyframes p14Pulse{0%,100%{transform:scale(.95);opacity:.82}50%{transform:scale(1.06);opacity:1}}" +
+      "@keyframes p14Bar{0%,100%{transform:scaleY(.84)}50%{transform:scaleY(1)}}" +
+      "@keyframes p14Chev{0%,100%{opacity:.45;transform:rotate(45deg) translate(0,0)}50%{opacity:1;transform:rotate(45deg) translate(1.5px,-1.5px)}}" +
+      "#s14 .p14-anim-scan{animation:p14Scan 2.0s ease-in-out infinite}" +
+      "#s14 .p14-anim-spin{animation:p14Spin 8s linear infinite}" +
+      "#s14 .p14-anim-float{animation:p14Float 2.4s ease-in-out infinite}" +
+      "#s14 .p14-anim-radar{animation:p14Radar 2.2s ease-out infinite}" +
+      "#s14 .p14-anim-slide{animation:p14Slide 2.6s ease-in-out infinite}" +
+      "#s14 .p14-anim-slide2{animation:p14Slide2 2.6s ease-in-out infinite}" +
+      "#s14 .p14-anim-pulse{animation:p14Pulse 2.2s ease-in-out infinite}" +
+      "#s14 .p14-anim-bar1{transform-box:fill-box;transform-origin:bottom;animation:p14Bar 2.1s ease-in-out infinite}" +
+      "#s14 .p14-anim-bar2{transform-box:fill-box;transform-origin:bottom;animation:p14Bar 2.1s .3s ease-in-out infinite}" +
+      "#s14 .p14-anim-bar3{transform-box:fill-box;transform-origin:bottom;animation:p14Bar 2.1s .6s ease-in-out infinite}" +
+      "body.no-motion #s14 .p14-svg *,body.no-motion #s14 .p14-chev i{animation:none!important}" +
+      "@media (prefers-reduced-motion:reduce){#s14 .p14-svg *,#s14 .p14-chev i{animation:none!important}}",
     motion: function (el, api) {
       if (api && api.reduced && api.reduced()) { settle(el); return null; }
-      return window.Flow.run(el, { step: 420, flowGap: 1400, tokenDuration: 1000 });
+      return window.Flow.run(el, { step: 360, flowGap: 900, tokenDuration: 700 });
     }
   });
 
   /* ============================================================
-     P15 消费者扫码营销（4 张手机界面）
+     P15 消费者扫码营销（4 张手机界面 + 流向引导）
      ============================================================ */
 
   slides.push({
@@ -158,12 +320,15 @@
       '<button class="shot" type="button" data-action="app" data-kind="consumer" data-state="draw" data-anim="rise" aria-label="打开消费者小程序原型：开奖前">' +
       '<span class="shot-img"><img src="assets/media/image64.png" alt="开奖前界面"></span>' +
       '<span class="shot-cap"><span class="cap-a"><b>01</b>开奖前</span><span class="cap-b">进入原型&nbsp;→</span></span></button>' +
+      '<span class="shot-flow" aria-hidden="true"><i></i></span>' +
       '<button class="shot" type="button" data-action="app" data-kind="consumer" data-state="prize" data-anim="rise" data-anim-i="1" aria-label="打开消费者小程序原型：中奖">' +
       '<span class="shot-img"><img src="assets/media/image65.png" alt="中奖界面"></span>' +
       '<span class="shot-cap"><span class="cap-a"><b>02</b>中奖</span><span class="cap-b">进入原型&nbsp;→</span></span></button>' +
+      '<span class="shot-flow" aria-hidden="true"><i></i></span>' +
       '<button class="shot" type="button" data-action="app" data-kind="consumer" data-state="trace" data-anim="rise" data-anim-i="2" aria-label="打开消费者小程序原型：防伪溯源">' +
       '<span class="shot-img"><img src="assets/media/image66.png" alt="防伪溯源界面"></span>' +
       '<span class="shot-cap"><span class="cap-a"><b>03</b>防伪溯源</span><span class="cap-b">进入原型&nbsp;→</span></span></button>' +
+      '<span class="shot-flow" aria-hidden="true"><i></i></span>' +
       '<button class="shot" type="button" data-action="app" data-kind="consumer" data-state="cashout" data-anim="rise" data-anim-i="3" aria-label="打开消费者小程序原型：提现">' +
       '<span class="shot-img"><img src="assets/media/image67.png" alt="提现界面"></span>' +
       '<span class="shot-cap"><span class="cap-a"><b>04</b>提现</span><span class="cap-b">进入原型&nbsp;→</span></span></button>' +
@@ -171,7 +336,12 @@
     css:
       "#s15 .p15{position:absolute;inset:0}" +
       "#s15 .p15-lead{position:absolute;left:0;top:4px;margin:0;padding-left:18px;border-left:3px solid var(--gold);font-size:18px;line-height:1.5;letter-spacing:.02em;color:var(--ink)}" +
-      "#s15 .p15-row{position:absolute;left:0;top:56px;width:1732px;display:flex;justify-content:center;align-items:flex-start;gap:86px}" +
+      "#s15 .p15-row{position:absolute;left:0;top:56px;width:1732px;display:flex;justify-content:center;align-items:flex-start;gap:24px}" +
+      "#s15 .shot-flow{flex:0 0 38px;height:552px;display:grid;place-items:center;pointer-events:none}" +
+      "#s15 .shot-flow i{width:13px;height:13px;border-top:2px solid var(--gold);border-right:2px solid var(--gold);transform:rotate(45deg);opacity:.72;animation:p15Flow 2.4s ease-in-out infinite}" +
+      "#s15 .shot-flow:nth-of-type(2) i{animation-delay:.35s}#s15 .shot-flow:nth-of-type(3) i{animation-delay:.7s}" +
+      "@keyframes p15Flow{0%,100%{opacity:.4;transform:rotate(45deg) translate(0,0)}50%{opacity:1;transform:rotate(45deg) translate(2px,-2px)}}" +
+      "@keyframes tipBreath{0%,100%{box-shadow:0 0 0 0 rgba(190,151,72,.32)}55%{box-shadow:0 0 0 8px rgba(190,151,72,0)}}" +
       "#s15 .shot{display:block;position:relative;width:279px;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}" +
       "#s15 .shot-img{display:block;position:relative;width:279px;height:552px;border-radius:18px;overflow:hidden;border:1px solid rgba(213,221,228,.95);background:#F6F4ED;box-shadow:0 16px 38px rgba(19,43,71,.10);transition:transform .42s var(--ease-out),box-shadow .42s var(--ease-out),border-color .3s}" +
       "#s15 .shot-img img{width:100%;height:100%;object-fit:cover;display:block}" +
@@ -183,13 +353,14 @@
       "#s15 .shot:hover .cap-b,#s15 .shot:focus-visible .cap-b{opacity:1;transform:none}" +
       "#s15 .shot:hover .shot-img,#s15 .shot:focus-visible .shot-img{transform:translateY(-9px);border-color:var(--gold);box-shadow:0 30px 56px rgba(19,43,71,.20)}" +
       "#s15 .shot:focus-visible{outline:none}" +
-      "#s15 .shot-tip{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 14px;border:1px solid rgba(190,151,72,.42);border-radius:999px;color:#8A6A2C;font-size:13px;letter-spacing:.04em;background:rgba(190,151,72,.06)}" +
+      "#s15 .shot-tip{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 14px;border:1px solid rgba(190,151,72,.5);border-radius:999px;color:#8A6A2C;font-size:13px;letter-spacing:.04em;background:rgba(190,151,72,.08);animation:tipBreath 2.8s ease-out infinite}" +
+      "[data-motion='off'] #s15 .shot-tip,[data-motion='off'] #s15 .shot-flow i{animation:none!important}" +
       "#s15 .shot-tip svg{width:13px;height:13px;flex:none}" +
       "#s15 .p15-tip{position:absolute;right:0;top:2px}"
   });
 
   /* ============================================================
-     P16 数字化营销-促销员扫码促销（5 张手机界面）
+     P16 数字化营销-促销员扫码促销（5 张手机界面 + 流向引导）
      ============================================================ */
 
   slides.push({
@@ -206,15 +377,19 @@
       '<button class="shot" type="button" data-action="app" data-kind="promoter" data-state="reg" data-anim="rise" aria-label="打开促销员小程序原型：注册认证">' +
       '<span class="shot-img"><img src="assets/media/image68.png" alt="推荐官认证界面"></span>' +
       '<span class="shot-cap"><span class="cap-a"><b>01</b>注册认证</span><span class="cap-b">进入原型&nbsp;→</span></span></button>' +
+      '<span class="shot-flow" aria-hidden="true"><i></i></span>' +
       '<button class="shot" type="button" data-action="app" data-kind="promoter" data-state="home" data-anim="rise" data-anim-i="1" aria-label="打开促销员小程序原型：工作台">' +
       '<span class="shot-img"><img src="assets/media/image69.png" alt="工作台界面"></span>' +
       '<span class="shot-cap"><span class="cap-a"><b>02</b>工作台</span><span class="cap-b">进入原型&nbsp;→</span></span></button>' +
+      '<span class="shot-flow" aria-hidden="true"><i></i></span>' +
       '<button class="shot" type="button" data-action="app" data-kind="promoter" data-state="prize" data-anim="rise" data-anim-i="2" aria-label="打开促销员小程序原型：中奖">' +
       '<span class="shot-img"><img src="assets/media/image70.png" alt="中奖界面"></span>' +
       '<span class="shot-cap"><span class="cap-a"><b>03</b>中奖</span><span class="cap-b">进入原型&nbsp;→</span></span></button>' +
+      '<span class="shot-flow" aria-hidden="true"><i></i></span>' +
       '<button class="shot" type="button" data-action="app" data-kind="promoter" data-state="rank" data-anim="rise" data-anim-i="3" aria-label="打开促销员小程序原型：佣金排行">' +
       '<span class="shot-img"><img src="assets/media/image71.png" alt="佣金排行榜界面"></span>' +
       '<span class="shot-cap"><span class="cap-a"><b>04</b>佣金排行</span><span class="cap-b">进入原型&nbsp;→</span></span></button>' +
+      '<span class="shot-flow" aria-hidden="true"><i></i></span>' +
       '<button class="shot" type="button" data-action="app" data-kind="promoter" data-state="verify" data-anim="rise" data-anim-i="4" aria-label="打开促销员小程序原型：终端核销">' +
       '<span class="shot-img"><img src="assets/media/image72.png" alt="终端核销界面"></span>' +
       '<span class="shot-cap"><span class="cap-a"><b>05</b>终端核销</span><span class="cap-b">进入原型&nbsp;→</span></span></button>' +
@@ -222,7 +397,10 @@
     css:
       "#s16 .p16{position:absolute;inset:0}" +
       "#s16 .p16-eyebrow{position:absolute;left:0;top:44px;font-family:var(--latin);font-size:13px;letter-spacing:.26em;color:var(--gold)}" +
-      "#s16 .p16-row{position:absolute;left:0;top:88px;width:1732px;display:flex;justify-content:center;align-items:flex-start;gap:64px}" +
+      "#s16 .p16-row{position:absolute;left:0;top:88px;width:1732px;display:flex;justify-content:center;align-items:flex-start;gap:18px}" +
+      "#s16 .shot-flow{flex:0 0 28px;height:472px;display:grid;place-items:center;pointer-events:none}" +
+      "#s16 .shot-flow i{width:11px;height:11px;border-top:2px solid var(--gold);border-right:2px solid var(--gold);transform:rotate(45deg);opacity:.72;animation:p15Flow 2.4s ease-in-out infinite}" +
+      "#s16 .shot-flow:nth-of-type(2) i{animation-delay:.28s}#s16 .shot-flow:nth-of-type(3) i{animation-delay:.56s}#s16 .shot-flow:nth-of-type(4) i{animation-delay:.84s}" +
       "#s16 .shot{display:block;position:relative;width:236px;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}" +
       "#s16 .shot-img{display:block;position:relative;width:236px;height:472px;border-radius:16px;overflow:hidden;border:1px solid rgba(213,221,228,.95);background:#F7F4ED;box-shadow:0 14px 34px rgba(19,43,71,.09);transition:transform .42s var(--ease-out),box-shadow .42s var(--ease-out),border-color .3s}" +
       "#s16 .shot-img img{width:100%;height:100%;object-fit:cover;display:block}" +
@@ -234,7 +412,8 @@
       "#s16 .shot:hover .cap-b,#s16 .shot:focus-visible .cap-b{opacity:1;transform:none}" +
       "#s16 .shot:hover .shot-img,#s16 .shot:focus-visible .shot-img{transform:translateY(-8px);border-color:var(--gold);box-shadow:0 26px 48px rgba(19,43,71,.19)}" +
       "#s16 .shot:focus-visible{outline:none}" +
-      "#s16 .shot-tip{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 14px;border:1px solid rgba(190,151,72,.42);border-radius:999px;color:#8A6A2C;font-size:13px;letter-spacing:.04em;background:rgba(190,151,72,.06)}" +
+      "#s16 .shot-tip{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 14px;border:1px solid rgba(190,151,72,.5);border-radius:999px;color:#8A6A2C;font-size:13px;letter-spacing:.04em;background:rgba(190,151,72,.08);animation:tipBreath 2.8s ease-out infinite}" +
+      "[data-motion='off'] #s16 .shot-tip,[data-motion='off'] #s16 .shot-flow i{animation:none!important}" +
       "#s16 .shot-tip svg{width:13px;height:13px;flex:none}" +
       "#s16 .p16-tip{position:absolute;right:0;top:33px}"
   });
@@ -368,9 +547,9 @@
         '</div>' +
         /* 右上指标胶囊 */
         '<div class="p17-hud-tr">' +
-          '<div class="p17-stat"><span>预警省份</span><b class="is-hot">6 省</b></div>' +
+          '<div class="p17-stat"><span>预警省份</span><b class="is-hot" data-count-to="6" data-suffix=" 省" data-duration="900">6 省</b></div>' +
           '<div class="p17-stat"><span>高发焦点</span><b>苏 / 鲁 / 粤</b></div>' +
-          '<div class="p17-stat"><span>监测覆盖</span><b class="is-gold">34 省区</b></div>' +
+          '<div class="p17-stat"><span>监测覆盖</span><b class="is-gold" data-count-to="34" data-suffix=" 省区" data-duration="1100">34 省区</b></div>' +
         '</div>' +
         /* 左下瓷白图例卡 */
         '<div class="p17-legend">' +
@@ -679,8 +858,8 @@
           '</div>' +
           '<div class="p18-cov-pill">' +
             '<span class="p18-cov-lbl">示范网格覆盖率</span>' +
-            '<b class="p18-cov-val">76.9%</b>' +
-            '<span class="p18-cov-bar"><i style="width:76.9%"></i></span>' +
+            '<b class="p18-cov-val" data-count-to="76.9" data-decimals="1" data-suffix="%" data-duration="1150">76.9%</b>' +
+            '<span class="p18-cov-bar"><i data-fill="76.9%" style="width:76.9%"></i></span>' +
           '</div>' +
         '</div>' +
         /* 交互式终端作战档案卡（停靠于右下角净空区，绝不遮挡地图内全部 26 个终端点位！） */

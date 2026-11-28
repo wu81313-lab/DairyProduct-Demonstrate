@@ -46,9 +46,9 @@
     html:
       '<div class="p03">' +
       '<div class="p03-collage">' +
-      '<figure class="p03-big" data-anim="zoom"><img src="assets/media/image14.jpg" alt="弥特科技园区"></figure>' +
-      '<figure class="p03-a" data-anim><img src="assets/media/image12.png" alt="生产车间"></figure>' +
-      '<figure class="p03-b" data-anim><img src="assets/media/image13.jpg" alt="办公区"></figure>' +
+      '<figure class="p03-big" data-anim="zoom" data-zoom data-zoom-label="弥特科技总部园区" role="button" tabindex="0"><img src="assets/media/image14.jpg" alt="弥特科技园区"></figure>' +
+      '<figure class="p03-a" data-anim data-zoom data-zoom-label="高速视觉与赋码产线" role="button" tabindex="0"><img src="assets/media/image12.png" alt="生产车间"></figure>' +
+      '<figure class="p03-b" data-anim data-zoom data-zoom-label="广州总部研发办公区" role="button" tabindex="0"><img src="assets/media/image13.jpg" alt="办公区"></figure>' +
       "</div>" +
       '<div class="p03-addr" data-anim="fade"><img src="assets/media/image10.png" alt="">' +
       "<span>广东省广州市黄埔区西成中街10号联东U谷黄埔科技总部港B1栋6楼</span></div>" +
@@ -56,7 +56,7 @@
       '<div class="p03-axis"></div>' +
       P03_ROWS.map(function (row) {
         var body =
-          '<div class="' + (row.hl ? "p03-hl" : "p03-plain") + '">' +
+          '<div class="' + (row.hl ? "p03-hl fx-sheen" : "p03-plain") + '">' +
           '<div class="p03-tt">' + row.title + "</div>" +
           '<p class="p03-d">' + row.desc + "</p>" +
           (row.chips
@@ -77,8 +77,12 @@
     css:
       "#s03 .p03{position:absolute;inset:0}" +
       "#s03 .p03-collage{position:absolute;left:0;top:2px;width:560px;height:536px}" +
-      "#s03 .p03-collage figure{margin:0;overflow:hidden;background:#E4EDF5}" +
-      "#s03 .p03-collage img{width:100%;height:100%;object-fit:cover;display:block}" +
+      "#s03 .p03-collage figure{margin:0;overflow:hidden;background:#E4EDF5;border-radius:6px;border:1px solid rgba(205,216,228,.85);cursor:zoom-in;transition:border-color .28s ease,box-shadow .28s ease}" +
+      "#s03 .p03-collage img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .48s var(--ease-out)}" +
+      "#s03 .p03-collage figure:hover{border-color:var(--gold);box-shadow:0 20px 40px rgba(19,43,71,.18)}" +
+      "#s03 .p03-collage figure:hover img{transform:scale(1.04)}" +
+      "#s03 .p03-collage figure::after{content:'放大';position:absolute;right:10px;bottom:10px;padding:3px 10px;border-radius:999px;background:rgba(9,24,42,.8);color:#FCFAF4;font-size:12px;letter-spacing:.08em;opacity:0;transform:translateY(4px);transition:all .24s ease;pointer-events:none}" +
+      "#s03 .p03-collage figure:hover::after{opacity:1;transform:none}" +
       "#s03 .p03-big{position:absolute;left:0;top:0;width:560px;height:352px;box-shadow:0 14px 30px rgba(19,43,71,.10)}" +
       "#s03 .p03-big img{object-position:50% 44%}" +
       "#s03 .p03-a{position:absolute;left:0;top:364px;width:258px;height:172px;box-shadow:0 10px 24px rgba(19,43,71,.09)}" +
@@ -87,19 +91,29 @@
       "#s03 .p03-addr img{width:36px;height:36px;display:block;flex:0 0 auto;opacity:.92}" +
       "#s03 .p03-addr span{font-size:16px;line-height:1.45;color:var(--muted);letter-spacing:.01em}" +
       "#s03 .p03-tl{position:absolute;left:640px;right:0;top:4px;bottom:4px;display:flex;flex-direction:column;justify-content:space-between}" +
-      "#s03 .p03-axis{position:absolute;left:197px;top:10px;bottom:10px;width:1px;background:linear-gradient(to bottom,rgba(213,221,228,0),var(--line) 7%,var(--line) 93%,rgba(213,221,228,0))}" +
-      "#s03 .p03-row{display:flex;align-items:flex-start}" +
+      "#s03 .p03-axis{position:absolute;left:197px;top:10px;bottom:10px;width:1px;background:linear-gradient(to bottom,rgba(213,221,228,0),var(--line) 7%,var(--line) 93%,rgba(213,221,228,0));transform-origin:top center}" +
+      "@keyframes p03AxisIn{from{transform:scaleY(0);opacity:0}to{transform:scaleY(1);opacity:1}}" +
+      "@keyframes p03NodePulse{0%,100%{box-shadow:0 0 0 5px rgba(190,151,72,.16)}50%{box-shadow:0 0 0 9px rgba(190,151,72,.04)}}" +
+      "#s03.is-active .p03-axis{animation:p03AxisIn 1.1s var(--ease-out) .15s both}" +
+      "#s03 .p03-row{display:flex;align-items:flex-start;transition:transform .24s ease}" +
+      "#s03 .p03-row:hover{transform:translateX(4px)}" +
+      "#s03 .p03-row:hover .p03-node::after{background:var(--navy);box-shadow:0 0 0 6px rgba(1,56,149,.16)}" +
       "#s03 .p03-yr{flex:0 0 180px;text-align:right;padding-right:16px}" +
       "#s03 .p03-year{font-family:var(--latin);font-size:41px;line-height:1;color:var(--blue);letter-spacing:.02em}" +
       "#s03 .p03-month{margin-top:7px;font-family:var(--latin);font-size:12px;letter-spacing:.3em;color:var(--gold)}" +
       "#s03 .p03-node{flex:0 0 34px;position:relative;align-self:stretch}" +
-      "#s03 .p03-node::after{content:'';position:absolute;left:11px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px rgba(190,151,72,.16)}" +
+      "#s03 .p03-node::after{content:'';position:absolute;left:11px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px rgba(190,151,72,.16);transition:all .24s ease;animation:p03NodePulse 3.2s ease-in-out infinite}" +
+      "#s03 .p03-row:nth-of-type(2) .p03-node::after{animation-delay:.55s}" +
+      "#s03 .p03-row:nth-of-type(3) .p03-node::after{animation-delay:1.1s}" +
+      "#s03 .p03-row:nth-of-type(4) .p03-node::after{animation-delay:1.65s}" +
+      "[data-motion='off'] #s03 .p03-axis,[data-motion='off'] #s03 .p03-node::after{animation:none!important}" +
       "#s03 .p03-txt{flex:1;min-width:0;padding-left:6px}" +
       "#s03 .p03-tt{margin:0 0 7px;font-size:23px;font-weight:700;color:var(--blue);letter-spacing:.02em;line-height:1.3}" +
       "#s03 .p03-d{margin:0;font-size:17.5px;line-height:1.78;color:var(--ink)}" +
       "#s03 .p03-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}" +
-      "#s03 .p03-chip{padding:4px 11px;border:1px solid rgba(190,151,72,.45);background:rgba(190,151,72,.09);color:#8A6A22;font-size:15px;letter-spacing:.02em}" +
-      "#s03 .p03-hl{padding:15px 22px 17px;background:var(--navy);border-radius:2px}" +
+      "#s03 .p03-chip{padding:4px 12px;border-radius:999px;border:1px solid rgba(190,151,72,.48);background:rgba(190,151,72,.10);color:#7C5C1D;font-size:14.5px;font-weight:600;letter-spacing:.02em;transition:all .2s ease}" +
+      "#s03 .p03-chip:hover{background:#013895;border-color:#013895;color:#FFFFFF}" +
+      "#s03 .p03-hl{padding:16px 24px 18px;background:linear-gradient(135deg,#013895 0%,#01255E 100%);border-radius:6px;border-left:4px solid var(--gold);box-shadow:0 12px 26px rgba(1,38,104,.16)}" +
       "#s03 .p03-hl .p03-tt{color:var(--paper)}" +
       "#s03 .p03-hl .p03-d{color:rgba(252,250,244,.92)}"
   });
@@ -221,7 +235,10 @@
       /* 底部合作周期可视化时间轴 */
       "#s04 .p04-foot{margin-top:auto;padding:10px 16px 12px;background:#FCFBF8;border-top:1px solid rgba(213,221,228,.55)}" +
       "#s04 .p04-span-track{position:relative;height:4px;border-radius:99px;background:#E5ECF4;overflow:hidden;margin-bottom:7px}" +
-      "#s04 .p04-span-fill{position:absolute;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,var(--navy),#BE9748)}" +
+      "@keyframes p04SpanGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}" +
+      "#s04 .p04-span-fill{position:absolute;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,var(--navy),#BE9748);transform-origin:left center}" +
+      "#s04.is-active .p04-span-fill{animation:p04SpanGrow .95s var(--ease-out) calc(.32s + var(--ci,0) * .065s) both}" +
+      "[data-motion='off'] #s04 .p04-span-fill{animation:none!important}" +
       "#s04 .p04-yr-row{display:flex;align-items:center;justify-content:space-between;gap:8px}" +
       "#s04 .p04-yr{font-family:var(--latin);font-size:14.5px;font-weight:700;letter-spacing:.03em;color:var(--navy)}" +
       "#s04 .p04-live{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:#15803D}" +
@@ -520,9 +537,14 @@
       '<path data-fp="9" marker-end="url(#p07arw)" d="M1282 146 H1436"></path>' +
       '<path data-fp="10" marker-end="url(#p07arw)" d="M1282 422 H1436"></path>' +
       '<path data-ftrack="10" d="M210 100 H340 V320 H1282 V146 H1436"></path>' +
+      /* 持续低饱和流光脉冲轨（随对应分支节点落位后启动流转，不提前悬空） */
+      '<path class="p07-live-stream" data-fs="3" d="M210 100 H340 V320 H374"></path>' +
+      '<path class="p07-live-stream p07-ls2" data-fs="3" d="M210 441 H340 V320 H374"></path>' +
+      '<path class="p07-live-stream p07-ls3" data-fs="9" d="M1252 320 H1282 V146 H1436"></path>' +
+      '<path class="p07-live-stream p07-ls4" data-fs="10" d="M1252 320 H1282 V422 H1436"></path>' +
       "</svg>" +
       '<div class="p07-token" data-ftoken></div>' +
-      '<div class="p07-plat" data-fhold><span class="p07-plat-brand">弥特</span></div>' +
+      '<div class="p07-plat fx-sheen" data-fhold><span class="p07-plat-brand">弥特</span></div>' +
       '<div class="p07-up p07-up1" data-fs="1"><div class="p07-ico-card p07-ico-lg">' + P07_ICONS.factory + '</div>' +
       '<div class="t">生产工厂</div><div class="s">包装采集关联系统</div></div>' +
       '<div class="p07-up p07-up2" data-fs="2"><div class="p07-ico-card p07-ico-lg">' + P07_ICONS.ipc + '</div>' +
@@ -549,12 +571,19 @@
       "#s07 .p07-arch{position:absolute;inset:0}" +
       "#s07 .p07-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}" +
       "#s07 .p07-svg [data-ftrack]{fill:none;stroke:none}" +
+      "@keyframes p07Stream{from{stroke-dashoffset:240}to{stroke-dashoffset:0}}" +
+      "@keyframes p07SysBreath{0%,100%{transform:translateY(0);box-shadow:0 10px 22px rgba(1,22,52,.16)}50%{transform:translateY(-3px);box-shadow:0 16px 30px rgba(1,22,52,.22)}}" +
+      "#s07 .p07-live-stream{fill:none;stroke:#EBC97C;stroke-width:3;stroke-linecap:round;stroke-dasharray:26 214;opacity:0;animation:p07Stream 3.6s linear infinite}" +
+      "#s07 .p07-live-stream.is-on{opacity:.88}" +
+      "#s07 .p07-ls2{animation-delay:.9s}#s07 .p07-ls3{animation-delay:1.8s}#s07 .p07-ls4{animation-delay:2.7s}" +
       "#s07 .p07-plat{position:absolute;left:380px;top:300px;width:870px;height:340px;border-radius:16px;background:radial-gradient(120% 150% at 14% 0%,rgba(72,126,196,.52),transparent 62%),linear-gradient(150deg,#013895,#01255E 80%);box-shadow:0 18px 44px rgba(1,22,52,.16);z-index:2}" +
       "#s07 .p07-plat-brand{position:absolute;right:24px;top:13px;font-family:var(--latin);font-size:11px;letter-spacing:.24em;color:rgba(252,250,244,.48)}" +
-      "#s07 .p07-sys{position:absolute;top:332px;width:250px;height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:10px;background:var(--white);box-shadow:0 10px 22px rgba(1,22,52,.16);z-index:3}" +
-      "#s07 .p07-sys1{left:418px}" +
-      "#s07 .p07-sys2{left:690px}" +
-      "#s07 .p07-sys3{left:962px}" +
+      "#s07 .p07-sys{position:absolute;top:332px;width:250px;height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:10px;background:var(--white);box-shadow:0 10px 22px rgba(1,22,52,.16);z-index:3;animation:p07SysBreath 4.2s ease-in-out infinite}" +
+      "#s07 .p07-sys1{left:418px;animation-delay:0s}" +
+      "#s07 .p07-sys2{left:690px;animation-delay:.85s}" +
+      "#s07 .p07-sys3{left:962px;animation-delay:1.7s}" +
+      "[data-motion='off'] #s07 .p07-live-stream,[data-motion='off'] #s07 .p07-sys{animation:none!important}" +
+      "[data-motion='off'] #s07 .p07-live-stream{opacity:0}" +
       "#s07 .p07-sys b{font-size:22px;font-weight:700;color:var(--blue);letter-spacing:.02em}" +
       "#s07 .p07-sys span{font-family:var(--latin);font-size:19px;letter-spacing:.2em;color:var(--gold)}" +
       "#s07 .p07-plat-name{position:absolute;left:380px;top:536px;width:870px;text-align:center;font-size:37px;font-weight:700;letter-spacing:.07em;color:var(--paper);z-index:3}" +
@@ -622,7 +651,7 @@
     }
   });
 
-  /* ---------------- P08 各级包装赋码方案 ---------------- */
+  /* ---------------- P08 各级包装赋码方案（双层编辑式方案卡 + 实拍放大） ---------------- */
 
   slides.push({
     page: 8,
@@ -632,32 +661,90 @@
     kicker: "PET 瓶与裹包两个层级 · 赋码方式与验证要点",
     html:
       '<div class="p08">' +
-      '<table class="table p08-table">' +
-      '<colgroup><col style="width:150px"><col style="width:400px"><col style="width:470px"><col></colgroup>' +
-      '<thead data-anim="fade"><tr><th>包装</th><th>赋码方案</th><th>照片</th><th>备注</th></tr></thead>' +
-      "<tbody>" +
-      '<tr><td data-anim><div class="p08-pk">PET瓶</div></td>' +
-      '<td data-anim><div class="p08-way">瓶盖内外二维码预印</div></td>' +
-      '<td data-anim="zoom"><figure class="p08-ph"><img src="assets/media/image42.jpg" alt="PET 瓶盖内外码实拍"></figure></td>' +
-      '<td data-anim><p class="p08-note">瓶盖内码与液体直接接触，建议采用UV紫外激光打码</p></td></tr>' +
-      '<tr><td data-anim><div class="p08-pk">裹包</div></td>' +
-      '<td data-anim><div class="p08-way"><i>方式一：包材厂预印</i><i>方式二：在线贴标</i><i>方式三：在线小字符喷码</i></div></td>' +
-      '<td data-anim="zoom"><figure class="p08-ph"><img src="assets/media/image43.jpg" alt="裹包膜赋码实拍"></figure></td>' +
-      '<td data-anim><p class="p08-note">采用包材预印的方式，需要测试裹膜经过热收缩炉导致二维码变形对采集率的影响</p></td></tr>' +
-      "</tbody></table></div>",
+        '<section class="p08-card p08-card--1" data-anim="rise">' +
+          '<div class="p08-pillar">' +
+            '<span class="p08-lvl">LEVEL 01 · 单品级</span>' +
+            '<h3 class="p08-pk">PET 瓶</h3>' +
+            '<p class="p08-pk-sub">瓶盖内外双码<br>消费者互动入口</p>' +
+          '</div>' +
+          '<div class="p08-mid">' +
+            '<div class="p08-label">推荐赋码方案</div>' +
+            '<div class="p08-primary-way">' +
+              '<span class="p08-way-badge">唯一推荐</span>' +
+              '<b>瓶盖内外二维码预印</b>' +
+              '<em>外码用于产线高速采集，内码防提前扫码领奖</em>' +
+            '</div>' +
+            '<div class="p08-callout p08-callout--safe">' +
+              '<span class="p08-callout-tag">工艺安全建议</span>' +
+              '<p>瓶盖内码与液体直接接触，建议采用 <b>UV 紫外激光打码</b></p>' +
+            '</div>' +
+          '</div>' +
+          '<figure class="p08-ph" data-anim="zoom" data-zoom data-zoom-label="PET 瓶盖内外二维码实拍" role="button" tabindex="0">' +
+            '<img src="assets/media/image42.jpg" alt="PET 瓶盖内外码实拍">' +
+            '<span class="p08-ph-cap">实拍样图 · 点击放大查看细节</span>' +
+          '</figure>' +
+        '</section>' +
+        '<section class="p08-card p08-card--2" data-anim="rise" data-anim-i="2">' +
+          '<div class="p08-pillar p08-pillar--2">' +
+            '<span class="p08-lvl">LEVEL 02 · 二级包装</span>' +
+            '<h3 class="p08-pk">裹包</h3>' +
+            '<p class="p08-pk-sub">箱级物流码<br>渠道签收与防窜依据</p>' +
+          '</div>' +
+          '<div class="p08-mid">' +
+            '<div class="p08-label">三种可选赋码方式</div>' +
+            '<div class="p08-ways">' +
+              '<div class="p08-way-pill"><span>方式一</span><b>包材厂预印</b></div>' +
+              '<div class="p08-way-pill"><span>方式二</span><b>在线贴标</b></div>' +
+              '<div class="p08-way-pill"><span>方式三</span><b>在线小字符喷码</b></div>' +
+            '</div>' +
+            '<div class="p08-callout p08-callout--warn">' +
+              '<span class="p08-callout-tag">打样验证要点</span>' +
+              '<p>采用包材预印的方式，需要测试<b>裹膜经过热收缩炉导致二维码变形</b>对采集率的影响</p>' +
+            '</div>' +
+          '</div>' +
+          '<figure class="p08-ph" data-anim="zoom" data-zoom data-zoom-label="裹包膜赋码实拍" role="button" tabindex="0">' +
+            '<img src="assets/media/image43.jpg" alt="裹包膜赋码实拍">' +
+            '<span class="p08-ph-cap">实拍样图 · 点击放大查看细节</span>' +
+          '</figure>' +
+        '</section>' +
+      '</div>',
     css:
-      "#s08 .p08{position:absolute;inset:0}" +
-      "#s08 .p08-table{table-layout:fixed;height:100%;font-size:19px}" +
-      "#s08 .p08-table th{height:58px;padding:0 16px;text-align:center;font-size:20px;letter-spacing:.06em}" +
-      "#s08 .p08-table td{padding:10px 16px;border-bottom:1px solid var(--line);vertical-align:middle;text-align:center}" +
-      "#s08 .p08-table td+td,#s08 .p08-table th+th{border-left:1px solid rgba(255,255,255,.22)}" +
-      "#s08 .p08-table tbody td+td{border-left:1px solid var(--line)}" +
-      "#s08 .p08-pk{font-size:23px;font-weight:700;color:var(--ink);letter-spacing:.06em}" +
-      "#s08 .p08-way{font-size:21px;line-height:1.74;color:var(--ink);letter-spacing:.01em}" +
-      "#s08 .p08-way i{display:block;font-style:normal}" +
-      "#s08 .p08-way i+i{margin-top:7px}" +
-      "#s08 .p08-ph{margin:0;height:262px;display:flex;align-items:center;justify-content:center}" +
-      "#s08 .p08-ph img{max-height:100%;max-width:100%;display:block;box-shadow:0 8px 20px rgba(19,43,71,.14)}" +
-      "#s08 .p08-note{margin:0 auto;max-width:430px;padding:0 6px;text-align:left;font-size:20px;line-height:1.95;color:var(--ink);letter-spacing:.01em;border-left:2px solid rgba(190,151,72,.6);padding-left:14px}"
+      "#s08 .p08{position:absolute;inset:0;display:grid;grid-template-rows:1fr 1fr;gap:24px}" +
+      "#s08 .p08-card{display:grid;grid-template-columns:240px 1fr 486px;background:#FFFFFF;border:1px solid rgba(205,216,228,.92);border-radius:12px;overflow:hidden;box-shadow:0 12px 30px rgba(19,43,71,.06);transition:box-shadow .28s ease,border-color .28s ease}" +
+      "#s08 .p08-card:hover{border-color:rgba(190,151,72,.7);box-shadow:0 18px 40px rgba(1,40,104,.12)}" +
+      /* 左层级锚点柱 */
+      "#s08 .p08-pillar{position:relative;padding:28px 24px;display:flex;flex-direction:column;justify-content:center;color:#FFFFFF;background:linear-gradient(155deg,#0B4BB2 0%,#012E78 100%)}" +
+      "#s08 .p08-pillar--2{background:linear-gradient(155deg,#13426B 0%,#0A2542 100%)}" +
+      "#s08 .p08-pillar::after{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#F2D086,#BE9748)}" +
+      "#s08 .p08-lvl{font-family:var(--latin);font-size:12px;font-weight:700;letter-spacing:.16em;color:#F0CE86;margin-bottom:12px}" +
+      "#s08 .p08-pk{margin:0;font-family:var(--serif);font-size:40px;font-weight:700;line-height:1.15;letter-spacing:.06em;color:#FFFFFF}" +
+      "#s08 .p08-pk-sub{margin:14px 0 0;font-size:14.5px;line-height:1.55;color:rgba(226,238,255,.84)}" +
+      /* 中间赋码工艺与要点区 */
+      "#s08 .p08-mid{padding:26px 34px;display:flex;flex-direction:column;justify-content:center;gap:16px}" +
+      "#s08 .p08-label{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}" +
+      "#s08 .p08-primary-way{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;padding:18px 22px;background:#F7FAFE;border:1px solid rgba(1,56,149,.16);border-left:4px solid var(--navy);border-radius:8px}" +
+      "#s08 .p08-way-badge{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--navy);color:#FFFFFF;letter-spacing:.06em}" +
+      "#s08 .p08-primary-way b{font-size:24px;font-weight:700;color:var(--ink);letter-spacing:.02em}" +
+      "#s08 .p08-primary-way em{flex:1 0 100%;font-style:normal;font-size:14.5px;color:#51647A;margin-top:2px}" +
+      "#s08 .p08-ways{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}" +
+      "#s08 .p08-way-pill{display:flex;flex-direction:column;gap:6px;padding:15px 16px;background:#F8FAFD;border:1px solid rgba(1,56,149,.16);border-top:3px solid var(--navy);border-radius:8px;transition:transform .22s ease,border-color .22s ease}" +
+      "#s08 .p08-way-pill:hover{transform:translateY(-3px);border-color:var(--gold)}" +
+      "#s08 .p08-way-pill span{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--gold)}" +
+      "#s08 .p08-way-pill b{font-size:19px;font-weight:700;color:var(--ink)}" +
+      "#s08 .p08-callout{display:flex;align-items:flex-start;gap:12px;padding:14px 18px;border-radius:8px}" +
+      "#s08 .p08-callout--safe{background:#FBF9F2;border:1px solid rgba(190,151,72,.38)}" +
+      "#s08 .p08-callout--warn{background:#FFF8EE;border:1px solid rgba(212,136,42,.45)}" +
+      "#s08 .p08-callout-tag{flex:0 0 auto;margin-top:2px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:4px;letter-spacing:.04em}" +
+      "#s08 .p08-callout--safe .p08-callout-tag{background:rgba(1,56,149,.10);color:var(--navy)}" +
+      "#s08 .p08-callout--warn .p08-callout-tag{background:rgba(201,106,20,.14);color:#A8520A}" +
+      "#s08 .p08-callout p{margin:0;font-size:16.5px;line-height:1.65;color:#2C3E52}" +
+      "#s08 .p08-callout b{color:var(--navy)}" +
+      /* 右侧实拍放大区 */
+      "#s08 .p08-ph{position:relative;margin:18px 20px 18px 0;border-radius:10px;background:#F6F8FB;border:1px solid rgba(205,216,228,.9);display:flex;align-items:center;justify-content:center;padding:14px;overflow:hidden;cursor:zoom-in;transition:border-color .28s ease,box-shadow .28s ease}" +
+      "#s08 .p08-ph img{max-height:100%;max-width:100%;object-fit:contain;display:block;border-radius:4px;box-shadow:0 8px 20px rgba(19,43,71,.12);transition:transform .42s var(--ease-out)}" +
+      "#s08 .p08-ph:hover{border-color:var(--gold);box-shadow:0 16px 32px rgba(1,40,104,.16)}" +
+      "#s08 .p08-ph:hover img{transform:scale(1.045)}" +
+      "#s08 .p08-ph-cap{position:absolute;right:12px;bottom:10px;padding:4px 11px;border-radius:999px;background:rgba(9,24,42,.80);color:#FCFAF4;font-size:12px;letter-spacing:.06em;opacity:.85;transition:all .24s ease;pointer-events:none}" +
+      "#s08 .p08-ph:hover .p08-ph-cap{opacity:1;background:var(--navy)}"
   });
 })();

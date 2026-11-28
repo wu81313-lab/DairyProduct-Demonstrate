@@ -26,8 +26,7 @@
 
   /* ============================================================
      P09 · 产品追溯—现场采集关联方案流程（瓶-裹包二级关联）
-     3D 产线图 1180 × 664（16:9 满高），5 个步骤标记沿产线依次点亮，
-     金色光点自进料端沿横向路径逐段推进至码垛端。
+     3D 产线图 1180 × 664 + 左右双向交互聚焦 + 雷达工位标定 + 放大镜预览
      ============================================================ */
 
   /* x：标记在 3D 图上的横向像素位；y：该处产线（光轨）纵坐标 */
@@ -36,30 +35,35 @@
       t: "瓶盖码采集",
       x: 283,
       y: 332.5,
+      tag: "工位 01 · 裹包机进料编组",
       d: "裹包机编组完成后，瓶盖采集器采集瓶盖码。"
     },
     {
       t: "热收缩",
       x: 425,
       y: 342.3,
+      tag: "工位 02 · 热收缩炉段",
       d: "整组瓶裹膜后进行热收缩炉收缩。"
     },
     {
       t: "隔膜校验",
       x: 549,
       y: 350.8,
+      tag: "工位 03 · 出口视觉复核",
       d: "裹包机出口处瓶盖采集器隔膜采集校验；校验成功即时打印贴标或喷码。"
     },
     {
       t: "赋码与关联",
       x: 743,
       y: 364.2,
+      tag: "工位 04 · 瓶—裹包关联剔除",
       d: "贴标完成后裹包采集器采集裹包码，采集成功完成瓶—裹包关联；采集失败或关联数据异常由剔除机构剔除。"
     },
     {
       t: "自动码垛",
       x: 1062,
       y: 386.3,
+      tag: "工位 05 · 后端自动码垛",
       d: "正常裹包流至后段进行自动码垛。"
     }
   ];
@@ -74,36 +78,59 @@
       '<div class="p09" data-flow>' +
       '<figure class="p09-stage" data-anim="zoom">' +
       '<img class="p09-img" src="assets/media/image44.jpg" alt="瓶—裹包二级关联 3D 产线示意图">' +
+      '<div class="p09-tools" data-no-advance>' +
+        '<button type="button" class="p09-tool" data-action="replay" title="重播产线流向">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v5h5"/></svg><span>重播产线</span>' +
+        '</button>' +
+        '<span class="p09-tool p09-zoom-btn" data-zoom data-zoom-label="瓶—裹包二级关联 3D 产线示意图" role="button" tabindex="0">' +
+          '<img class="p09-zoom-src" src="assets/media/image44.jpg" alt="瓶—裹包二级关联 3D 产线示意图">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="M20 20 L16.2 16.2 M11 8 V14 M8 11 H14"/></svg><span>放大产线图</span>' +
+        '</span>' +
+      '</div>' +
+      '<div class="p09-hud" data-p09-hud aria-live="polite">' +
+        '<span class="p09-hud-badge" data-p09-tag>交互提示</span>' +
+        '<strong class="p09-hud-title" data-p09-title>移入或点击右侧步骤，聚焦对应 3D 产线工位</strong>' +
+        '<p class="p09-hud-desc" data-p09-desc>瓶盖码采集 → 热收缩 → 隔膜校验 → 赋码关联 → 自动码垛</p>' +
+      '</div>' +
       '<svg class="p09-svg" viewBox="0 0 1180 664" aria-hidden="true">' +
       '<path class="p09-rail" d="M30 315 L1145 392"></path>' +
       P09_STEPS.map(function (s, i) {
-        return '<path data-fp="' + (i + 1) + '" d="M' + s.x + " 421 L" + s.x + " " + s.y + '"></path>';
+        return '<path class="p09-drop" data-p09-drop="' + i + '" data-fp="' + (i + 1) + '" d="M' + s.x + " 430 L" + s.x + " " + s.y + '"></path>';
       }).join("") +
       '<path data-ftrack="1" d="M36 315.4 L425 342.3"></path>' +
       '<path data-ftrack="3" d="M425 342.3 L743 364.3"></path>' +
       '<path data-ftrack="5" d="M743 364.3 L1145 392"></path>' +
       '<circle data-ftoken r="7" cx="0" cy="0" fill="#BE9748"></circle>' +
+      P09_STEPS.map(function (s, i) {
+        return (
+          '<g class="p09-beacon" data-p09-beacon="' + i + '" data-fs="' + (i + 1) + '">' +
+            '<circle class="p09-pulse" cx="' + s.x + '" cy="' + s.y + '" r="16"/>' +
+            '<circle class="p09-dot-ring" cx="' + s.x + '" cy="' + s.y + '" r="9"/>' +
+            '<circle class="p09-dot" cx="' + s.x + '" cy="' + s.y + '" r="4.5"/>' +
+          '</g>'
+        );
+      }).join("") +
       "</svg>" +
       P09_STEPS.map(function (s, i) {
         return (
           '<span class="p09-mark" style="left:' + s.x + 'px">' +
-          '<span class="p09-chip" data-fs="' + (i + 1) + '"><b>' + (i + 1) + "</b>" + s.t + "</span>" +
+          '<button type="button" class="p09-chip" data-p09-idx="' + i + '" data-fs="' + (i + 1) + '" data-no-advance><b>' + (i + 1) + "</b><span>" + s.t + "</span></button>" +
           "</span>"
         );
       }).join("") +
       "</figure>" +
       '<aside class="p09-side">' +
       '<div class="p09-hd" data-fhold>' +
-      '<div class="eyebrow">FIELD COLLECTION</div>' +
+      '<div class="p09-hd-top"><div class="eyebrow">FIELD COLLECTION</div><span class="p09-hd-tip">悬停或点击步骤聚焦工位</span></div>' +
       '<h3 class="p09-h3">从进料到码垛</h3>' +
       '<hr class="p09-rule">' +
       "</div>" +
       '<ol class="p09-list">' +
       P09_STEPS.map(function (s, i) {
         return (
-          '<li class="p09-item" data-fs="' + (i + 1) + '">' +
+          '<li class="p09-item" data-p09-idx="' + i + '" data-fs="' + (i + 1) + '" data-no-advance tabindex="0">' +
           '<span class="p09-n">' + String(i + 1).padStart(2, "0") + "</span>" +
-          '<div><h4 class="p09-t">' + s.t + '</h4><p class="p09-d">' + s.d + "</p></div>" +
+          '<div class="p09-body"><h4 class="p09-t">' + s.t + '</h4><p class="p09-d">' + s.d + "</p></div>" +
           "</li>"
         );
       }).join("") +
@@ -113,26 +140,108 @@
       "</div>",
     css:
       "#s09 .p09{position:absolute;inset:0}" +
-      "#s09 .p09-stage{position:absolute;left:0;top:0;width:1180px;height:664px;margin:0;background:var(--white);border:1px solid var(--line);overflow:hidden}" +
+      "#s09 .p09-stage{position:absolute;left:0;top:0;width:1180px;height:664px;margin:0;background:var(--white);border:1px solid var(--line);box-shadow:0 12px 32px rgba(19,43,71,.07);overflow:hidden}" +
       "#s09 .p09-img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;display:block}" +
+      /* 顶部工具栏 */
+      "#s09 .p09-tools{position:absolute;right:16px;top:16px;z-index:6;display:flex;align-items:center;gap:8px}" +
+      "#s09 .p09-tool{position:relative;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:999px;background:rgba(255,255,255,.94);border:1px solid rgba(1,56,149,.22);color:var(--navy);font-family:inherit;font-size:13px;font-weight:700;letter-spacing:.03em;cursor:pointer;box-shadow:0 6px 16px rgba(1,28,74,.10);transition:all .22s ease}" +
+      "#s09 .p09-tool svg{width:14px;height:14px;flex:none}" +
+      "#s09 .p09-tool:hover{background:#013895;border-color:#013895;color:#FFFFFF}" +
+      "#s09 .p09-zoom-src{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}" +
+      /* 底部右侧留白区悬浮工位解读 HUD（平时隐藏不遮挡产线原标注，聚焦时淡入） */
+      "#s09 .p09-hud{position:absolute;left:492px;right:16px;bottom:14px;z-index:5;padding:11px 18px;border-radius:10px;background:rgba(255,255,255,.96);border:1px solid rgba(190,151,72,.58);border-left:4px solid var(--gold);box-shadow:0 14px 30px rgba(1,28,74,.16);backdrop-filter:blur(6px);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .24s ease,transform .24s ease}" +
+      "#s09 .p09-hud.is-focus{opacity:1;transform:none}" +
+      "#s09 .p09-hud-badge{display:inline-block;font-family:var(--latin);font-size:11.5px;font-weight:700;letter-spacing:.12em;color:var(--gold);background:rgba(190,151,72,.12);padding:2px 8px;border-radius:4px;margin-right:10px;vertical-align:middle}" +
+      "#s09 .p09-hud-title{display:inline;font-size:16.5px;font-weight:700;color:var(--navy);line-height:1.3;vertical-align:middle}" +
+      "#s09 .p09-hud-desc{margin:5px 0 0;font-size:13.5px;line-height:1.48;color:#475B70}" +
+      "#s09 .p09-hd-top{display:flex;align-items:center;justify-content:space-between;gap:8px}" +
+      "#s09 .p09-hd-tip{font-size:12px;letter-spacing:.04em;color:#8A6A2C;background:rgba(190,151,72,.10);border:1px solid rgba(190,151,72,.35);padding:2px 10px;border-radius:999px}" +
+      /* 产线 SVG 与雷达信标 */
       "#s09 .p09-svg{position:absolute;left:0;top:0;width:1180px;height:664px;overflow:visible;pointer-events:none;z-index:2}" +
-      "#s09 .p09-rail{fill:none;stroke:rgba(190,151,72,.46);stroke-width:1.6;stroke-dasharray:1 6;stroke-linecap:round}" +
-      "#s09 .p09-svg [data-fp]{stroke-width:2;stroke-opacity:.95}" +
-      "#s09 .p09-svg [data-ftoken]{position:static;width:auto;height:auto;margin:0;background:none;border-radius:0;box-shadow:none;filter:drop-shadow(0 0 6px rgba(190,151,72,.95))}" +
-      "#s09 .p09-mark{position:absolute;top:421px;transform:translateX(-50%);z-index:3}" +
-      "#s09 .p09-chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 4px;background:rgba(8,28,52,.93);border:1px solid rgba(190,151,72,.82);border-radius:3px;color:var(--paper);font-size:13px;line-height:1.15;letter-spacing:.02em;white-space:nowrap;box-shadow:0 6px 14px rgba(5,18,36,.26)}" +
-      "#s09 .p09-chip b{display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--gold);color:#251B08;font-family:var(--latin);font-size:11px;font-weight:400;line-height:1}" +
-      "#s09 .p09-side{position:absolute;left:1232px;top:0;width:500px;height:664px}" +
-      "#s09 .p09-h3{margin:10px 0 0;font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.28;letter-spacing:.03em;color:var(--ink)}" +
-      "#s09 .p09-rule{width:86px;height:2px;background:var(--gold);border:0;margin:16px 0 8px}" +
-      "#s09 .p09-list{list-style:none;margin:0;padding:0}" +
-      "#s09 .p09-item{display:flex;gap:14px;padding:13px 0 14px;border-bottom:1px solid var(--line)}" +
-      "#s09 .p09-item:first-child{border-top:1px solid var(--line)}" +
-      "#s09 .p09-n{flex:0 0 auto;padding-top:3px;font-family:var(--latin);font-size:14px;letter-spacing:.1em;color:var(--gold)}" +
-      "#s09 .p09-t{margin:0 0 5px;font-size:17px;font-weight:700;color:var(--blue);letter-spacing:.02em;line-height:1.3}" +
-      "#s09 .p09-d{margin:0;font-size:15px;line-height:1.62;color:var(--ink)}" +
-      "#s09 .p09-note{position:absolute;left:0;bottom:0;width:100%;margin:0;padding:13px 16px 13px 15px;background:#F1F4F6;border-left:2px solid var(--gold);font-size:13.5px;line-height:1.7;color:var(--muted)}",
+      "@keyframes p09RailFlow{from{stroke-dashoffset:32}to{stroke-dashoffset:0}}" +
+      "#s09 .p09-rail{fill:none;stroke:rgba(190,151,72,.68);stroke-width:2.2;stroke-dasharray:6 10;stroke-linecap:round;animation:p09RailFlow 1.6s linear infinite}" +
+      "[data-motion='off'] #s09 .p09-rail,[data-motion='off'] #s09 .p09-pulse{animation:none!important}" +
+      "#s09 .p09-svg [data-fp]{stroke-width:2.2;stroke-opacity:.92;transition:opacity .24s,stroke-width .24s}" +
+      "#s09 .p09-svg [data-ftoken]{position:static;width:auto;height:auto;margin:0;background:none;border-radius:0;box-shadow:none;filter:drop-shadow(0 0 8px rgba(190,151,72,.95))}" +
+      "#s09 .p09-beacon{transition:opacity .24s ease}" +
+      "#s09 .p09-dot{fill:#013895;stroke:#FFFFFF;stroke-width:1.8}" +
+      "#s09 .p09-dot-ring{fill:rgba(190,151,72,.22);stroke:#BE9748;stroke-width:1.6}" +
+      "#s09 .p09-pulse{fill:none;stroke:#BE9748;stroke-width:1.8;opacity:0;transform-box:fill-box;transform-origin:center}" +
+      "@keyframes p09Radar{0%{transform:scale(.6);opacity:.95}100%{transform:scale(2.1);opacity:0}}" +
+      "#s09 .p09-beacon.is-active .p09-dot{fill:#BE9748}" +
+      "#s09 .p09-beacon.is-active .p09-dot-ring{fill:rgba(1,56,149,.26);stroke:#013895;stroke-width:2.2}" +
+      "#s09 .p09-beacon.is-active .p09-pulse{animation:p09Radar 1.5s ease-out infinite}" +
+      "#s09 .p09.has-focus .p09-beacon:not(.is-active){opacity:.32}" +
+      "#s09 .p09.has-focus .p09-drop:not(.is-active){opacity:.26}" +
+      "#s09 .p09-drop.is-active{stroke:#013895;stroke-width:3}" +
+      /* 产线工位标签（放大清晰，可点击） */
+      "#s09 .p09-mark{position:absolute;top:430px;transform:translateX(-50%);z-index:4}" +
+      "#s09 .p09-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 6px;background:rgba(10,33,66,.94);border:1.5px solid rgba(190,151,72,.88);border-radius:999px;color:#FCFAF4;font-family:inherit;font-size:14.5px;font-weight:700;line-height:1.15;letter-spacing:.02em;white-space:nowrap;cursor:pointer;box-shadow:0 8px 20px rgba(5,18,36,.28);transition:transform .24s cubic-bezier(.22,1,.36,1),background .22s,box-shadow .22s,opacity .22s}" +
+      "#s09 .p09-chip b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#1E1606;font-family:var(--latin);font-size:12px;font-weight:700;line-height:1}" +
+      "#s09 .p09-chip:hover,#s09 .p09-chip.is-active{background:#013895;border-color:#F2D086;transform:translateY(-4px) scale(1.1);box-shadow:0 14px 28px rgba(1,56,149,.36)}" +
+      "#s09 .p09.has-focus .p09-chip:not(.is-active){opacity:.42}" +
+      /* 右侧步骤清单（双向联动高亮） */
+      "#s09 .p09-side{position:absolute;left:1214px;top:0;width:518px;height:664px}" +
+      "#s09 .p09-h3{margin:8px 0 0;font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.25;letter-spacing:.03em;color:var(--ink)}" +
+      "#s09 .p09-rule{width:86px;height:2px;background:var(--gold);border:0;margin:14px 0 10px}" +
+      "#s09 .p09-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}" +
+      "#s09 .p09-item{display:flex;gap:12px;padding:11px 14px;border-radius:8px;border:1px solid rgba(213,221,228,.75);border-left:3px solid transparent;background:rgba(255,255,255,.72);cursor:pointer;transition:all .22s ease}" +
+      "#s09 .p09-item:hover,#s09 .p09-item.is-active{background:#FFFFFF;border-color:rgba(190,151,72,.68);border-left-color:var(--navy);box-shadow:0 8px 22px rgba(1,44,114,.10);transform:translateX(-4px)}" +
+      "#s09 .p09-item.is-active .p09-n{background:var(--navy);color:#F0CE86}" +
+      "#s09 .p09-n{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;margin-top:1px;background:rgba(190,151,72,.14);font-family:var(--latin);font-size:13px;font-weight:700;letter-spacing:.04em;color:#8A631B;transition:all .22s}" +
+      "#s09 .p09-body{min-width:0;flex:1}" +
+      "#s09 .p09-t{margin:0 0 3px;font-size:16.5px;font-weight:700;color:var(--blue);letter-spacing:.02em;line-height:1.3}" +
+      "#s09 .p09-d{margin:0;font-size:14px;line-height:1.54;color:var(--ink)}" +
+      "#s09 .p09-note{position:absolute;left:0;bottom:0;width:100%;margin:0;padding:11px 15px;background:#F1F4F6;border-left:3px solid var(--gold);border-radius:0 6px 6px 0;font-size:13.5px;line-height:1.62;color:var(--muted)}" +
+      "body.no-motion #s09 .p09-pulse{animation:none!important}",
     motion: function (el, api) {
+      var wrap = el.querySelector(".p09");
+      var items = Array.prototype.slice.call(el.querySelectorAll(".p09-item"));
+      var chips = Array.prototype.slice.call(el.querySelectorAll(".p09-chip"));
+      var beacons = Array.prototype.slice.call(el.querySelectorAll(".p09-beacon"));
+      var drops = Array.prototype.slice.call(el.querySelectorAll(".p09-drop"));
+      var hud = el.querySelector("[data-p09-hud]");
+      var hudTag = el.querySelector("[data-p09-tag]");
+      var hudTitle = el.querySelector("[data-p09-title]");
+      var hudDesc = el.querySelector("[data-p09-desc]");
+      var locked = -1;
+
+      function focusStep(idx) {
+        var active = idx >= 0 && idx < P09_STEPS.length;
+        if (wrap) wrap.classList.toggle("has-focus", active);
+        items.forEach(function (n, k) { n.classList.toggle("is-active", k === idx); });
+        chips.forEach(function (n, k) { n.classList.toggle("is-active", k === idx); });
+        beacons.forEach(function (n, k) { n.classList.toggle("is-active", k === idx); });
+        drops.forEach(function (n, k) { n.classList.toggle("is-active", k === idx); });
+        if (hud) hud.classList.toggle("is-focus", active);
+        if (active) {
+          var st = P09_STEPS[idx];
+          if (hudTag) hudTag.textContent = st.tag;
+          if (hudTitle) hudTitle.textContent = "0" + (idx + 1) + " · " + st.t;
+          if (hudDesc) hudDesc.textContent = st.d;
+        } else {
+          if (hudTag) hudTag.textContent = "交互提示";
+          if (hudTitle) hudTitle.textContent = "移入或点击右侧步骤，聚焦对应 3D 产线工位";
+          if (hudDesc) hudDesc.textContent = "瓶盖码采集 → 热收缩 → 隔膜校验 → 赋码关联 → 自动码垛";
+        }
+      }
+
+      if (!el.dataset.p09Bound) {
+        el.dataset.p09Bound = "1";
+        items.concat(chips).forEach(function (node) {
+          var idx = Number(node.getAttribute("data-p09-idx"));
+          node.addEventListener("mouseenter", function () { focusStep(idx); });
+          node.addEventListener("mouseleave", function () { focusStep(locked); });
+          node.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            locked = (locked === idx) ? -1 : idx;
+            focusStep(locked);
+          });
+        });
+      }
+
+      locked = -1;
+      focusStep(-1);
       if (api.reduced()) {
         revealAll(el);
         return null;
@@ -479,7 +588,7 @@
                     "</div>" +
                     '<p class="p11-d">' + st.d + "</p>" +
                   "</article>" +
-                  (si < 4 ? '<span class="p11-chev" aria-hidden="true"><i></i></span>' : "")
+                  (si < 4 ? '<span class="p11-chev" style="--ci:' + si + '" aria-hidden="true"><i></i></span>' : "")
                 );
               }).join("") +
             "</div>" +
@@ -537,7 +646,7 @@
       "#s11 .p11-d{margin:12px 0 0;padding-top:11px;border-top:1px solid rgba(213,221,228,.68);font-size:16px;line-height:1.54;color:#283C52;letter-spacing:.01em;text-align:left}" +
       /* 步间流光箭头 */
       "#s11 .p11-chev{flex:0 0 14px;display:flex;align-items:center;justify-content:center}" +
-      "#s11 .p11-chev i{width:8px;height:8px;border-top:2px solid var(--gold);border-right:2px solid var(--gold);transform:rotate(45deg);opacity:.85;animation:p11Chev 2.2s ease-in-out infinite}" +
+      "#s11 .p11-chev i{width:8px;height:8px;border-top:2px solid var(--gold);border-right:2px solid var(--gold);transform:rotate(45deg);opacity:.85;animation:p11Chev 2.2s ease-in-out calc(var(--ci,0) * .26s) infinite}" +
       /* 底部总结条 */
       "#s11 .p11-summary{flex:0 0 46px;display:flex;align-items:center;gap:14px;padding:0 20px;background:#FFFFFF;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:6px;box-shadow:0 4px 14px rgba(19,43,71,.04)}" +
       "#s11 .p11-sum-badge{flex:0 0 auto;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:#FFFFFF;background:var(--navy);padding:4px 12px;border-radius:99px}" +

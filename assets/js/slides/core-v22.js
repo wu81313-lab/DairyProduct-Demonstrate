@@ -30,7 +30,7 @@
       '<hr class="cover-rule" data-anim="line">' +
       '<p class="cover-line" data-anim="rise">弥特 · 云码知® 数字化追溯营销平台</p>' +
       '<p class="cover-ver" data-anim="fade">V2.2&nbsp;&nbsp;/&nbsp;&nbsp;2026.11.26</p>' +
-      '<figure class="cover-panel" data-anim="zoom">' +
+      '<figure class="cover-panel fx-sheen" data-anim="zoom">' +
       '<img src="assets/img/cover-product.jpg" alt="兰格格 24 菌补充瓶产品">' +
       "</figure>" +
       '<canvas class="cover-net" width="520" height="470" aria-hidden="true"></canvas>' +
@@ -38,7 +38,10 @@
       "</div>",
     css:
       "#s01 .cover{position:absolute;inset:0;background:var(--paper);overflow:hidden}" +
-      "#s01 .cover-glow{position:absolute;inset:0;background:radial-gradient(circle at 20% 16%,rgba(0,71,157,.06),transparent 44%),radial-gradient(circle at 84% 86%,rgba(190,151,72,.09),transparent 46%)}" +
+      "@keyframes coverBreath{0%,100%{transform:scale(1) translate(0,0);opacity:.9}50%{transform:scale(1.06) translate(-12px,8px);opacity:1}}" +
+      "@keyframes coverKenBurns{0%{transform:scale(1)}100%{transform:scale(1.055)}}" +
+      "@keyframes hintNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}" +
+      "#s01 .cover-glow{position:absolute;inset:-40px;background:radial-gradient(circle at 20% 16%,rgba(0,71,157,.07),transparent 44%),radial-gradient(circle at 84% 86%,rgba(190,151,72,.11),transparent 46%);animation:coverBreath 14s ease-in-out infinite}" +
       "#s01 .cover-logo{position:absolute;left:95px;top:60px;height:126px;width:auto}" +
       "#s01 .cover-eyebrow{position:absolute;left:99px;top:228px;font-family:var(--latin);font-size:14px;letter-spacing:.42em;color:var(--gold)}" +
       "#s01 .cover-org{position:absolute;left:97px;top:268px;margin:0;font-family:var(--serif);font-size:52px;letter-spacing:.06em;color:var(--blue)}" +
@@ -47,12 +50,13 @@
       "#s01 .cover-rule{position:absolute;left:100px;top:634px;width:720px;height:2px;background:var(--gold);border:0;transform-origin:left center}" +
       "#s01 .cover-line{position:absolute;left:100px;top:672px;margin:0;font-size:25px;letter-spacing:.04em;color:var(--blue)}" +
       "#s01 .cover-ver{position:absolute;left:100px;top:724px;margin:0;font-family:var(--latin);font-size:20px;letter-spacing:.14em;color:var(--muted)}" +
-      "#s01 .cover-panel{position:absolute;left:1200px;top:120px;width:560px;height:800px;margin:0;background:var(--navy);overflow:hidden}" +
-      "#s01 .cover-panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}" +
+      "#s01 .cover-panel{position:absolute;left:1200px;top:120px;width:560px;height:800px;margin:0;background:var(--navy);overflow:hidden;box-shadow:0 28px 72px rgba(1,32,84,.22)}" +
+      "#s01 .cover-panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;animation:coverKenBurns 18s ease-in-out infinite alternate}" +
       "#s01 .cover-panel::after{content:'';position:absolute;inset:0;background:linear-gradient(200deg,rgba(1,56,149,.3),transparent 42%,rgba(1,20,45,.36))}" +
       "#s01 .cover-net{position:absolute;left:790px;top:520px;width:260px;height:235px;opacity:.9;pointer-events:none}" +
       "#s01 .cover-hint{position:absolute;left:96px;bottom:52px;font-size:15px;letter-spacing:.12em;color:var(--muted);display:flex;align-items:center;gap:12px}" +
-      "#s01 .cover-hint-key{display:inline-grid;place-items:center;width:26px;height:26px;border:1px solid var(--line);border-radius:50%;color:var(--gold);font-family:var(--latin)}",
+      "#s01 .cover-hint-key{display:inline-grid;place-items:center;width:26px;height:26px;border:1px solid rgba(190,151,72,.55);border-radius:50%;color:var(--gold);font-family:var(--latin);animation:hintNudge 2.2s ease-in-out infinite}" +
+      "[data-motion='off'] #s01 .cover-glow,[data-motion='off'] #s01 .cover-panel img,[data-motion='off'] #s01 .cover-hint-key{animation:none!important}",
     motion: function (el, api) {
       var canvas = el.querySelector(".cover-net");
       if (!canvas) return null;
@@ -147,28 +151,37 @@
     ".v22-toc-gold{position:absolute;left:94px;top:306px;width:120px;height:2px;background:var(--gold);transform-origin:left center}" +
     ".v22-toc-rule{position:absolute;left:94px;top:372px;width:1732px;height:1px;background:var(--line);transform-origin:left center}" +
     ".v22-toc-list{position:absolute;left:94px;top:372px;width:1732px;margin:0;padding:0;list-style:none}" +
-    ".v22-toc-row{position:relative;display:grid;grid-template-columns:84px 1fr auto;align-items:baseline;height:190px;padding:46px 0 0 30px;border-bottom:1px solid var(--line)}" +
+    ".v22-toc-row{position:relative;display:grid;grid-template-columns:84px 1fr auto;align-items:baseline;height:190px;padding:46px 26px 0 30px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .24s ease,padding-left .24s ease}" +
+    ".v22-toc-row:hover{background:linear-gradient(90deg,rgba(1,56,149,.045),rgba(190,151,72,.04) 70%,transparent);padding-left:40px}" +
+    ".v22-toc-row:hover .v22-toc-h{color:var(--navy)}" +
+    ".v22-toc-row:hover .v22-toc-go{opacity:1;transform:translateX(0)}" +
     ".v22-toc-n{font-family:var(--latin);font-size:24px;line-height:1;letter-spacing:.1em;color:var(--gold)}" +
     ".v22-toc-main{min-width:0}" +
-    ".v22-toc-h{margin:0;font-family:var(--serif);font-weight:400;font-size:48px;line-height:1.12;letter-spacing:.02em;color:var(--ink)}" +
+    ".v22-toc-h{margin:0;font-family:var(--serif);font-weight:400;font-size:48px;line-height:1.12;letter-spacing:.02em;color:var(--ink);transition:color .22s}" +
     ".v22-toc-k{margin:15px 0 0;font-size:17px;line-height:1.5;letter-spacing:.05em;color:var(--muted)}" +
     ".v22-toc-meta{display:flex;align-items:center;gap:14px;white-space:nowrap}" +
     ".v22-toc-r{font-family:var(--latin);font-size:15px;letter-spacing:.1em;color:var(--muted)}" +
     ".v22-toc-meta i{width:1px;height:12px;background:var(--line)}" +
     ".v22-toc-c{font-size:12.5px;letter-spacing:.12em;color:rgba(105,122,141,.75)}" +
+    ".v22-toc-go{margin-left:8px;font-size:16px;color:var(--gold);opacity:.45;transform:translateX(-4px);transition:all .24s ease}" +
     ".v22-toc-row.is-cur .v22-toc-h{color:var(--navy)}" +
     ".v22-toc-row.is-cur .v22-toc-r{color:var(--navy)}" +
-    ".v22-toc-row.is-cur::before{content:'';position:absolute;left:0;top:44px;width:4px;height:96px;background:var(--gold)}";
+    "@keyframes tocMarkIn{from{transform:scaleY(0);opacity:0}to{transform:scaleY(1);opacity:1}}" +
+    "@keyframes tocArrow{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}" +
+    ".v22-toc-row.is-cur .v22-toc-go{opacity:1;animation:tocArrow 2.2s ease-in-out infinite}" +
+    ".v22-toc-row.is-cur::before{content:'';position:absolute;left:0;top:44px;width:4px;height:96px;background:linear-gradient(180deg,#E8C77B,var(--gold));transform-origin:top center}" +
+    ".slide.is-active .v22-toc-row.is-cur::before{animation:tocMarkIn .78s var(--ease-out) .28s both}" +
+    "[data-motion='off'] .v22-toc-row.is-cur::before,[data-motion='off'] .v22-toc-row.is-cur .v22-toc-go{animation:none!important}";
 
   PARTS.forEach(function (item, order) {
     var rows = PARTS.map(function (sec, i) {
-      return '<li class="v22-toc-row' + (i + 1 === item.index ? " is-cur" : "") + '" data-anim="rise" data-anim-i="' + (i + 3) + '">' +
+      return '<li class="v22-toc-row' + (i + 1 === item.index ? " is-cur" : "") + '" data-toc-idx="' + i + '" data-no-advance role="button" tabindex="0" data-anim="rise" data-anim-i="' + (i + 3) + '">' +
         '<span class="v22-toc-n">' + String(i + 1).padStart(2, "0") + "</span>" +
         '<div class="v22-toc-main">' +
         '<h3 class="v22-toc-h">' + sec.label + "</h3>" +
         '<p class="v22-toc-k">' + sec.topics + "</p>" +
         "</div>" +
-        '<div class="v22-toc-meta"><span class="v22-toc-r">' + sec.range + '</span><i></i><span class="v22-toc-c">' + sec.count + " 页</span></div>" +
+        '<div class="v22-toc-meta"><span class="v22-toc-r">' + sec.range + '</span><i></i><span class="v22-toc-c">' + sec.count + ' 页</span><span class="v22-toc-go" aria-hidden="true">→</span></div>' +
         "</li>";
     }).join("");
 
@@ -191,14 +204,34 @@
         '<div class="v22-toc-rule" data-anim="line"></div>' +
         '<ol class="v22-toc-list">' + rows + "</ol>" +
         "</div>",
-      css: order === 0 ? dividerCss : ""
+      css: order === 0 ? dividerCss : "",
+      motion: function (el) {
+        if (!el.dataset.tocBound) {
+          el.dataset.tocBound = "1";
+          Array.prototype.forEach.call(el.querySelectorAll("[data-toc-idx]"), function (row) {
+            var jump = function (ev) {
+              ev.stopPropagation();
+              var idx = Number(row.getAttribute("data-toc-idx"));
+              var target = PARTS[idx];
+              if (!target || !window.Deck) return;
+              if (target.page === item.page) window.Deck.next();
+              else window.Deck.go(target.page);
+            };
+            row.addEventListener("click", jump);
+            row.addEventListener("keydown", function (ev) {
+              if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); jump(ev); }
+            });
+          });
+        }
+        return null;
+      }
     });
   });
 
 
   /* ---------------- P19 码的安全性保障措施 ---------------- */
   /* 七条措施按「攻击面」归并为三层纵深：生成印制 → 接口访问 → 实物激活。
-     版式：左盾牌徽记 + 右侧三条分层的横向条目带，编号 01–07 保持原稿顺序。 */
+     升级：左侧盾牌动态防护光环 + 7 卡片悬停聚焦 + 两次激活流光校验条。 */
 
   var SECURITY = [
     ["码规则", "以数字+字母+特殊符号生成营销码，大幅提升营销码的防破解安全性。"],
@@ -219,11 +252,11 @@
   var SEC_GATE =
     '<div class="sec-gate" data-anim="fade">' +
     '<div class="gate-row">' +
-    '<span class="gate-chip"><em>第 一 次</em><b>包装采集</b></span>' +
-    '<span class="gate-arrow"><svg viewBox="0 0 28 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h23"/><path d="M18 1.5 23 6l-5 4.5"/></svg></span>' +
-    '<span class="gate-chip"><em>第 二 次</em><b>经销商扫码签收</b></span>' +
-    '<span class="gate-arrow"><svg viewBox="0 0 28 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h23"/><path d="M18 1.5 23 6l-5 4.5"/></svg></span>' +
-    '<span class="gate-out">可参与营销活动</span>' +
+    '<span class="gate-chip"><em>GATE 01 · 第一次激活</em><b>包装产线采集关联</b></span>' +
+    '<span class="gate-arrow" aria-hidden="true"><svg viewBox="0 0 38 14" fill="none"><path class="gate-dash" d="M2 7h29" stroke="#BE9748" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/><path d="M27 2.5 33 7l-6 4.5" stroke="#BE9748" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+    '<span class="gate-chip"><em>GATE 02 · 第二次激活</em><b>经销商扫码签收</b></span>' +
+    '<span class="gate-arrow" aria-hidden="true"><svg viewBox="0 0 38 14" fill="none"><path class="gate-dash" d="M2 7h29" stroke="#BE9748" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/><path d="M27 2.5 33 7l-6 4.5" stroke="#BE9748" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+    '<span class="gate-out fx-sheen"><i class="gate-ok">✓</i><span>可参与营销活动</span></span>' +
     "</div>" +
     '<p class="gate-note">两次验证缺一不可；未进入生产与发货的码无法参与营销活动。</p>' +
     "</div>";
@@ -237,8 +270,15 @@
     html:
       '<div class="sec">' +
       '<aside class="sec-seal" data-anim="zoom">' +
-      '<img src="assets/img/shield.png" alt="码安全盾牌">' +
+      '<div class="sec-shield-box">' +
+        '<svg class="sec-aura" viewBox="0 0 240 240" aria-hidden="true">' +
+          '<circle class="sec-ring-out" cx="120" cy="120" r="108" fill="none" stroke="rgba(190,151,72,.45)" stroke-width="1.4" stroke-dasharray="6 6"/>' +
+          '<circle class="sec-ring-in" cx="120" cy="120" r="92" fill="rgba(1,56,149,.035)" stroke="rgba(1,56,149,.18)" stroke-width="1.2"/>' +
+        '</svg>' +
+        '<img src="assets/img/shield.png" alt="码安全盾牌">' +
+      '</div>' +
       '<p>7&nbsp;SECURITY<br>LAYERS</p>' +
+      '<span class="sec-seal-pill">全链路防伪防刷</span>' +
       "</aside>" +
       '<div class="sec-bands">' +
       SEC_GROUPS.map(function (g) {
@@ -259,37 +299,56 @@
       }).join("") +
       "</div></div>",
     css:
-      "#s19 .sec{position:absolute;inset:0;display:grid;grid-template-columns:236px 1fr;column-gap:46px}" +
-      "#s19 .sec-seal{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}" +
-      "#s19 .sec-seal img{width:192px;height:auto;display:block;filter:drop-shadow(0 16px 28px rgba(19,43,71,.16))}" +
-      "#s19 .sec-seal p{margin:0;font-family:var(--latin);font-size:10.5px;line-height:2.1;letter-spacing:.26em;color:var(--gold);text-align:center}" +
+      "#s19 .sec{position:absolute;inset:0;display:grid;grid-template-columns:252px 1fr;column-gap:42px}" +
+      "#s19 .sec-seal{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}" +
+      "#s19 .sec-shield-box{position:relative;width:236px;height:236px;display:grid;place-items:center}" +
+      "#s19 .sec-aura{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}" +
+      "@keyframes secSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}" +
+      "@keyframes secPulse{0%,100%{transform:scale(.96);opacity:.65}50%{transform:scale(1.03);opacity:1}}" +
+      "@keyframes secDash{from{stroke-dashoffset:14}to{stroke-dashoffset:0}}" +
+      "#s19 .sec-ring-out{transform-origin:120px 120px;animation:secSpin 26s linear infinite}" +
+      "#s19 .sec-ring-in{transform-origin:120px 120px;animation:secPulse 3.6s ease-in-out infinite}" +
+      "#s19 .sec-seal img{position:relative;z-index:2;width:176px;height:auto;display:block;filter:drop-shadow(0 16px 28px rgba(19,43,71,.18))}" +
+      "#s19 .sec-seal p{margin:0;font-family:var(--latin);font-size:11px;line-height:1.95;letter-spacing:.26em;color:var(--gold);text-align:center}" +
+      "#s19 .sec-seal-pill{padding:4px 13px;border-radius:999px;background:rgba(1,56,149,.07);border:1px solid rgba(1,56,149,.18);color:var(--navy);font-size:12.5px;font-weight:700;letter-spacing:.08em}" +
       "#s19 .sec-bands{display:flex;flex-direction:column;justify-content:center}" +
-      "#s19 .sec-band{position:relative;border-top:1px solid var(--line);padding:24px 0 26px;display:grid;grid-template-columns:200px 1fr;column-gap:26px}" +
+      "#s19 .sec-band{position:relative;border-top:1px solid var(--line);padding:22px 0 24px;display:grid;grid-template-columns:196px 1fr;column-gap:26px}" +
       "#s19 .sec-band:last-child{border-bottom:1px solid var(--line)}" +
-      "#s19 .sec-band::before{content:'';position:absolute;left:0;top:-3px;width:7px;height:7px;border-radius:50%;background:var(--gold)}" +
+      "#s19 .sec-band::before{content:'';position:absolute;left:0;top:-3.5px;width:7px;height:7px;border-radius:50%;background:var(--gold)}" +
       "#s19 .sec-stage{position:relative;padding:2px 0 0 20px}" +
       "#s19 .sec-stage::before{content:'';position:absolute;left:0;top:4px;width:2px;height:46px;background:var(--gold)}" +
-      "#s19 .sec-name{margin:0;font-family:var(--serif);font-size:30px;font-weight:400;color:var(--navy);letter-spacing:.05em;line-height:1.25}" +
-      "#s19 .sec-tag{display:table;margin:15px 0 0;padding:4px 10px 5px;background:rgba(190,151,72,.10);border:1px solid rgba(190,151,72,.42);color:#8A6A22;font-size:11px;letter-spacing:.08em;line-height:1.35}" +
+      "#s19 .sec-name{margin:0;font-family:var(--serif);font-size:29px;font-weight:400;color:var(--navy);letter-spacing:.05em;line-height:1.25}" +
+      "#s19 .sec-tag{display:table;margin:14px 0 0;padding:4px 10px 5px;background:rgba(190,151,72,.10);border:1px solid rgba(190,151,72,.42);border-radius:4px;color:#8A6A22;font-size:11.5px;font-weight:600;letter-spacing:.08em;line-height:1.35}" +
       "#s19 .sec-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}" +
-      "#s19 .sec-band--gate .sec-tiles{grid-template-columns:396px 1fr;column-gap:26px;align-items:center}" +
-      "#s19 .sec-tile{background:var(--white);border:1px solid var(--line);border-radius:2px;padding:21px 22px 23px}" +
-      "#s19 .sec-n{display:block;font-family:var(--latin);font-size:12px;letter-spacing:.18em;color:var(--gold)}" +
-      "#s19 .sec-tile h4{margin:10px 0 0;font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.03em;line-height:1.3}" +
-      "#s19 .sec-tile p{margin:10px 0 0;font-size:14.5px;line-height:1.74;color:#4A5D71;min-height:3.48em}" +
-      "#s19 .sec-gate{display:flex;flex-direction:column;gap:15px}" +
+      "#s19 .sec-band--gate .sec-tiles{grid-template-columns:366px 1fr;column-gap:24px;align-items:center}" +
+      "#s19 .sec-tile{background:var(--white);border:1px solid var(--line);border-top:3px solid rgba(1,56,149,.18);border-radius:8px;padding:19px 22px 21px;box-shadow:0 6px 18px rgba(19,43,71,.04);transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}" +
+      "#s19 .sec-tile:hover{transform:translateY(-4px);border-color:rgba(190,151,72,.75);border-top-color:var(--navy);box-shadow:0 16px 32px rgba(1,40,104,.12)}" +
+      "#s19 .sec-n{display:block;font-family:var(--latin);font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--gold)}" +
+      "#s19 .sec-tile h4{margin:9px 0 0;font-size:20.5px;font-weight:700;color:var(--ink);letter-spacing:.03em;line-height:1.3}" +
+      "#s19 .sec-tile p{margin:9px 0 0;font-size:14.5px;line-height:1.72;color:#4A5D71;min-height:3.44em}" +
+      "#s19 .sec-gate{display:flex;flex-direction:column;gap:14px;padding:16px 18px;background:rgba(255,255,255,.78);border:1px solid rgba(190,151,72,.38);border-radius:10px}" +
       "#s19 .gate-row{display:flex;align-items:stretch}" +
-      "#s19 .gate-chip{flex:1;display:flex;flex-direction:column;justify-content:center;background:var(--white);border:1px solid var(--line);border-radius:2px;padding:11px 18px}" +
-      "#s19 .gate-chip em{font-style:normal;font-family:var(--latin);font-size:10px;letter-spacing:.16em;color:var(--gold);margin-bottom:6px}" +
-      "#s19 .gate-chip b{font-size:16px;font-weight:700;color:var(--ink);letter-spacing:.03em}" +
-      "#s19 .gate-arrow{flex:0 0 42px;display:grid;place-items:center;color:var(--gold)}" +
-      "#s19 .gate-arrow svg{width:28px;height:12px;display:block}" +
-      "#s19 .gate-out{flex:0 0 186px;display:grid;place-items:center;background:var(--navy);color:var(--paper);font-size:15px;font-weight:700;letter-spacing:.05em;border-radius:2px;padding:0 12px}" +
-      "#s19 .gate-note{position:relative;margin:0;padding-left:14px;font-size:13px;line-height:1.6;color:var(--muted);letter-spacing:.02em}" +
-      "#s19 .gate-note::before{content:'';position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--gold)}"
+      "#s19 .gate-chip{flex:1;display:flex;flex-direction:column;justify-content:center;background:#FFFFFF;border:1px solid rgba(1,56,149,.18);border-left:3px solid var(--gold);border-radius:6px;padding:12px 16px;box-shadow:0 4px 12px rgba(19,43,71,.05)}" +
+      "#s19 .gate-chip em{font-style:normal;font-family:var(--latin);font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--gold);margin-bottom:5px}" +
+      "#s19 .gate-chip b{font-size:16px;font-weight:700;color:var(--ink);letter-spacing:.02em}" +
+      "#s19 .gate-arrow{flex:0 0 42px;display:grid;place-items:center}" +
+      "#s19 .gate-arrow svg{width:36px;height:14px;display:block}" +
+      "#s19 .gate-dash{animation:secDash 1.1s linear infinite}" +
+      "#s19 .gate-out{flex:0 0 198px;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#0B4BB2,#012D75);color:var(--paper);font-size:15px;font-weight:700;letter-spacing:.04em;border-radius:6px;padding:0 14px;box-shadow:0 8px 20px rgba(1,44,114,.20)}" +
+      "#s19 .gate-ok{font-style:normal;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#18A979;color:#FFFFFF;font-size:12px;font-weight:700}" +
+      "#s19 .gate-note{position:relative;margin:0;padding-left:14px;font-size:13.5px;line-height:1.58;color:#4B5E73;letter-spacing:.02em}" +
+      "#s19 .gate-note::before{content:'';position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--gold)}" +
+      "body.no-motion #s19 .sec-ring-out,body.no-motion #s19 .sec-ring-in,body.no-motion #s19 .gate-dash{animation:none!important}"
   });
 
-  /* ---------------- P20 营销奖品投放的合规性 ---------------- */
+  /* ---------------- P20 营销奖品投放的合规性（5 元税务标尺 + 三场景合规矩阵） ---------------- */
+
+  var P20_ICO_CASH =
+    '<svg viewBox="0 0 44 44" fill="none"><rect x="6" y="10" width="32" height="24" rx="5" fill="#EBF6F2" stroke="#188C64" stroke-width="1.8"/><circle cx="22" cy="22" r="6.5" fill="#188C64"/><text x="22" y="25.8" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="sans-serif">¥</text></svg>';
+  var P20_ICO_REPEAT =
+    '<svg viewBox="0 0 44 44" fill="none"><rect x="6" y="10" width="32" height="24" rx="5" fill="#EDF4FC" stroke="#013895" stroke-width="1.8"/><path d="M15 20 A8 8 0 0 1 29 19 M29 24 A8 8 0 0 1 15 25" stroke="#013895" stroke-width="2" stroke-linecap="round"/><path d="M27.5 16.5 L30.2 19.6 L26.3 20.5 M16.5 27.5 L13.8 24.4 L17.7 23.5" fill="#BE9748"/></svg>';
+  var P20_ICO_TAX =
+    '<svg viewBox="0 0 44 44" fill="none"><path d="M22 7 L35 12 V22 C35 30 29.2 35.4 22 38 C14.8 35.4 9 30 9 22 V12 Z" fill="#FFF7E6" stroke="#BE9748" stroke-width="1.8"/><path d="M17 22.5 L20.5 26 L28 18.2" stroke="#013895" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   slides.push({
     page: 20,
@@ -300,46 +359,100 @@
     note: "以下为原稿税费口径说明，具体执行以财务与税务顾问确认为准。",
     html:
       '<div class="cmp">' +
-      '<div class="cmp-axis" data-anim="fade">' +
-      '<div class="axis-side"><b>红包金额 &lt; 5 元</b><span>无需缴纳所得税；发放方仍需进行税务申报</span></div>' +
-      '<div class="axis-mark"><i></i><em>5 元</em><i></i></div>' +
-      '<div class="axis-side axis-right"><b>红包金额 &gt; 5 元</b><span>领取时提交个人信息，由服务商代扣代缴个人所得税</span></div>' +
-      "</div>" +
-      '<div class="cmp-cards">' +
-      '<section class="cmp-card" data-anim="rise">' +
-      '<div class="cmp-head"><span class="eyebrow">01&nbsp;&nbsp;/&nbsp;&nbsp;CASH</span><h3>现金红包奖品</h3></div>' +
-      '<ul>' +
-      '<li>大部份设置为红包金额低于 5 元，依法获奖用户无需缴纳所得税，但发放方依然需要进行税务申报。</li>' +
-      '<li>可以设置复购现金红包方式，则此红包的发放具有价格折让特性，不缴纳个人偶然所得税。</li>' +
-      '<li>对于大于 5 元、确需缴纳个人所得税的现金红包，要求用户在领取奖品时提交相关个人信息，由服务商代扣代缴个人所得税。</li>' +
-      "</ul></section>" +
-      '<section class="cmp-card" data-anim="rise" data-anim-i="2">' +
-      '<div class="cmp-head"><span class="eyebrow">02&nbsp;&nbsp;/&nbsp;&nbsp;PHYSICAL</span><h3>实物奖品</h3></div>' +
-      '<ul><li>获得实物奖品应税价值高于 5 元的，要求用户在领取奖品时提交相关个人信息，由服务商代扣代缴个人所得税。</li></ul>' +
-      '<p class="cmp-note">奖品价值、发放方式与代扣代缴口径，按活动方案逐项确认。</p>' +
-      "</section></div></div>",
+      '<div class="cmp-ruler" data-anim="fade">' +
+        '<div class="cmp-zone cmp-zone--low">' +
+          '<span class="cmp-zone-tag">普惠免扣缴区间</span>' +
+          '<b>红包金额 &lt; 5 元</b>' +
+          '<span>用户无需缴纳个税 · 发放方按规税务申报</span>' +
+        '</div>' +
+        '<div class="cmp-pivot">' +
+          '<div class="cmp-pivot-line"></div>' +
+          '<div class="cmp-pivot-badge fx-sheen"><em>税务分界点</em><strong>5 元</strong></div>' +
+          '<div class="cmp-pivot-line"></div>' +
+        '</div>' +
+        '<div class="cmp-zone cmp-zone--high">' +
+          '<span class="cmp-zone-tag">依法代扣代缴区间</span>' +
+          '<b>红包 / 实物价值 &gt; 5 元</b>' +
+          '<span>领奖提交个人信息 · 由服务商统一代扣代缴</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="cmp-grid">' +
+        '<article class="cmp-col cmp-col--1" data-anim="rise">' +
+          '<div class="cmp-col-top">' +
+            '<span class="cmp-ic">' + P20_ICO_CASH + '</span>' +
+            '<span class="cmp-badge cmp-badge--green">用户免税 · 常规申报</span>' +
+          '</div>' +
+          '<div class="cmp-col-eyebrow">01 · CASH &lt; ¥5</div>' +
+          '<h3>小额现金红包</h3>' +
+          '<p class="cmp-col-body">大部份设置为红包金额低于 <b>5 元</b>，依法获奖用户无需缴纳所得税，但发放方依然需要进行税务申报。</p>' +
+          '<div class="cmp-col-foot">适用：高频普惠扫码红包、拉新动销</div>' +
+        '</article>' +
+        '<article class="cmp-col cmp-col--2" data-anim="rise" data-anim-i="1">' +
+          '<div class="cmp-col-top">' +
+            '<span class="cmp-ic">' + P20_ICO_REPEAT + '</span>' +
+            '<span class="cmp-badge cmp-badge--blue">价格折让 · 免偶得税</span>' +
+          '</div>' +
+          '<div class="cmp-col-eyebrow">02 · REPURCHASE DISCOUNT</div>' +
+          '<h3>复购现金红包</h3>' +
+          '<p class="cmp-col-body">可以设置<b>复购现金红包</b>方式，则此红包的发放具有价格折让特性，不缴纳个人偶然所得税。</p>' +
+          '<div class="cmp-col-foot">适用：回头客复购激励、阶梯满购返现</div>' +
+        '</article>' +
+        '<article class="cmp-col cmp-col--3" data-anim="rise" data-anim-i="2">' +
+          '<div class="cmp-col-top">' +
+            '<span class="cmp-ic">' + P20_ICO_TAX + '</span>' +
+            '<span class="cmp-badge cmp-badge--gold">实名领奖 · 代扣代缴</span>' +
+          '</div>' +
+          '<div class="cmp-col-eyebrow">03 · CASH &amp; PHYSICAL &gt; ¥5</div>' +
+          '<h3>大额红包与实物奖品</h3>' +
+          '<ul class="cmp-list">' +
+            '<li><b>现金红包 &gt; 5 元：</b>确需缴纳个人所得税的，要求用户在领取奖品时提交相关个人信息，由服务商代扣代缴个人所得税。</li>' +
+            '<li><b>实物奖品 &gt; 5 元：</b>获得实物奖品应税价值高于 5 元的，领取时提交个人信息，由服务商代扣代缴个人所得税。</li>' +
+          '</ul>' +
+          '<div class="cmp-col-foot">奖品价值、发放方式与代扣代缴口径，按活动方案逐项确认。</div>' +
+        '</article>' +
+      '</div></div>',
     css:
-      "#s20 .cmp{position:absolute;inset:0;display:flex;flex-direction:column;gap:26px}" +
-      "#s20 .cmp-axis{flex:0 0 auto;display:flex;align-items:center;gap:22px;padding:18px 26px;background:var(--white);border:1px solid var(--line);border-top:2px solid var(--gold)}" +
-      "#s20 .axis-side{flex:1;display:flex;flex-direction:column;gap:6px}" +
-      "#s20 .axis-side b{font-size:17px;color:var(--blue);letter-spacing:.02em}" +
-      "#s20 .axis-side span{font-size:14.5px;color:var(--muted);line-height:1.6}" +
-      "#s20 .axis-right{text-align:right;align-items:flex-end}" +
-      "#s20 .axis-mark{flex:0 0 150px;display:flex;align-items:center;gap:8px;justify-content:center}" +
-      "#s20 .axis-mark i{flex:1;height:1px;background:var(--line)}" +
-      "#s20 .axis-mark em{font-style:normal;font-family:var(--latin);font-size:19px;letter-spacing:.06em;color:var(--gold);white-space:nowrap}" +
-      "#s20 .cmp-cards{flex:1;display:grid;grid-template-columns:1.32fr 1fr;gap:34px;align-items:center}" +
-      "#s20 .cmp-card{position:relative;background:var(--white);border:1px solid var(--line);padding:34px 38px}" +
-      "#s20 .cmp-card::before{content:'';position:absolute;left:0;top:0;width:44px;height:2px;background:var(--gold)}" +
-      "#s20 .cmp-head{margin-bottom:22px}" +
-      "#s20 .cmp-head h3{margin:10px 0 0;font-family:var(--serif);font-size:30px;font-weight:400;color:var(--blue);letter-spacing:.03em}" +
-      "#s20 .cmp-card ul{margin:0;padding-left:20px}" +
-      "#s20 .cmp-card li{font-size:17.5px;line-height:1.86;color:var(--ink);margin-bottom:14px}" +
-      "#s20 .cmp-card li::marker{color:var(--gold)}" +
-      "#s20 .cmp-note{margin:22px 0 0;font-size:15px;line-height:1.7;color:var(--muted)}"
+      "#s20 .cmp{position:absolute;inset:0;display:flex;flex-direction:column;gap:24px}" +
+      /* 顶部 5 元税务标尺 */
+      "#s20 .cmp-ruler{flex:0 0 auto;display:grid;grid-template-columns:1fr 236px 1fr;align-items:center;padding:18px 28px;background:#FFFFFF;border:1px solid rgba(205,216,228,.95);border-radius:12px;box-shadow:0 10px 26px rgba(19,43,71,.06)}" +
+      "#s20 .cmp-zone{display:flex;flex-direction:column;gap:5px}" +
+      "#s20 .cmp-zone--high{align-items:flex-end;text-align:right}" +
+      "#s20 .cmp-zone-tag{display:inline-block;width:fit-content;font-size:12px;font-weight:700;letter-spacing:.08em;padding:3px 10px;border-radius:999px}" +
+      "#s20 .cmp-zone--low .cmp-zone-tag{background:#E8F6F0;color:#147553}" +
+      "#s20 .cmp-zone--high .cmp-zone-tag{background:#FFF4DF;color:#9A6314}" +
+      "#s20 .cmp-zone b{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.02em;margin-top:2px}" +
+      "#s20 .cmp-zone span{font-size:14.5px;color:#52657A}" +
+      "#s20 .cmp-pivot{display:flex;align-items:center;justify-content:center;gap:10px}" +
+      "#s20 .cmp-pivot-line{flex:1;height:2px;background:linear-gradient(90deg,rgba(24,140,100,.35),var(--gold),rgba(190,151,72,.35))}" +
+      "#s20 .cmp-pivot-badge{display:flex;flex-direction:column;align-items:center;justify-content:center;width:118px;height:66px;border-radius:12px;background:linear-gradient(145deg,#0B4BB2,#012D75);color:#FFFFFF;box-shadow:0 10px 22px rgba(1,44,114,.22);border:1.5px solid #F0CE86}" +
+      "#s20 .cmp-pivot-badge em{font-style:normal;font-size:11px;letter-spacing:.1em;color:#F0CE86}" +
+      "#s20 .cmp-pivot-badge strong{font-family:var(--latin);font-size:24px;line-height:1.15;letter-spacing:.04em}" +
+      /* 下方三场景平衡矩阵 */
+      "#s20 .cmp-grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr 1.18fr;gap:24px}" +
+      "#s20 .cmp-col{position:relative;display:flex;flex-direction:column;background:#FFFFFF;border:1px solid rgba(205,216,228,.95);border-top:4px solid var(--navy);border-radius:12px;padding:26px 28px 22px;box-shadow:0 10px 26px rgba(19,43,71,.05);transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}" +
+      "#s20 .cmp-col--1{border-top-color:#188C64}" +
+      "#s20 .cmp-col--2{border-top-color:#013895}" +
+      "#s20 .cmp-col--3{border-top-color:#BE9748}" +
+      "#s20 .cmp-col:hover{transform:translateY(-5px);box-shadow:0 20px 42px rgba(1,40,104,.12)}" +
+      "#s20 .cmp-col-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}" +
+      "#s20 .cmp-ic{width:48px;height:48px;display:grid;place-items:center}" +
+      "#s20 .cmp-ic svg{width:44px;height:44px;display:block}" +
+      "#s20 .cmp-badge{font-size:12.5px;font-weight:700;letter-spacing:.05em;padding:5px 12px;border-radius:999px}" +
+      "#s20 .cmp-badge--green{background:#E8F6F0;color:#147553;border:1px solid rgba(24,140,100,.25)}" +
+      "#s20 .cmp-badge--blue{background:#EAF2FC;color:#013895;border:1px solid rgba(1,56,149,.22)}" +
+      "#s20 .cmp-badge--gold{background:#FFF5E2;color:#8E5F15;border:1px solid rgba(190,151,72,.38)}" +
+      "#s20 .cmp-col-eyebrow{font-family:var(--latin);font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--gold)}" +
+      "#s20 .cmp-col h3{margin:8px 0 14px;font-family:var(--serif);font-size:29px;font-weight:700;color:var(--ink);letter-spacing:.02em;line-height:1.25}" +
+      "#s20 .cmp-col-body{margin:0;font-size:17px;line-height:1.88;color:#33475C}" +
+      "#s20 .cmp-col-body b{color:var(--navy)}" +
+      "#s20 .cmp-list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:12px}" +
+      "#s20 .cmp-list li{font-size:15.5px;line-height:1.74;color:#33475C}" +
+      "#s20 .cmp-list li::marker{color:var(--gold)}" +
+      "#s20 .cmp-list b{color:var(--ink)}" +
+      "#s20 .cmp-col-foot{margin-top:auto;padding-top:14px;border-top:1px dashed rgba(205,216,228,.95);font-size:13.5px;line-height:1.55;color:#62758A}"
   });
 
-  /* ---------------- P21 封底 ---------------- */
+  /* ---------------- P21 封底（呼应封面节点暗纹 + 三大价值支柱收束） ---------------- */
 
   slides.push({
     page: 21,
@@ -349,22 +462,82 @@
     title: "营销系统全链路数字化助力销售增长",
     html:
       '<div class="end">' +
+      '<canvas class="end-net" width="680" height="580" aria-hidden="true"></canvas>' +
       '<img class="end-logo" src="assets/img/logo-blue.png" alt="弥特">' +
       '<p class="end-eyebrow" data-anim="fade">THANK&nbsp;YOU&nbsp;&nbsp;·&nbsp;&nbsp;2026</p>' +
       '<h2 class="end-title"><span data-anim="mask">营销系统全链路数字化</span><span data-anim="mask">助力销售增长</span></h2>' +
       '<hr class="end-rule" data-anim="line">' +
       '<p class="end-thanks" data-anim="rise">谢谢聆听</p>' +
-      
+      '<div class="end-pillars" data-anim="rise" data-anim-i="2">' +
+        '<div class="end-pillar"><b>01</b><div><strong>全链追溯</strong><span>瓶—裹包二级关联与渠道透明流转</span></div></div>' +
+        '<div class="end-pillar"><b>02</b><div><strong>智能防窜</strong><span>扫码即稽查 · 实时定位异常流通</span></div></div>' +
+        '<div class="end-pillar"><b>03</b><div><strong>精准营销</strong><span>消费者与促销员双端激励闭环</span></div></div>' +
+      '</div>' +
       '<div class="end-meta" data-anim="fade"><span>内蒙古兰格格乳业&nbsp;&nbsp;·&nbsp;&nbsp;追溯营销项目方案&nbsp;&nbsp;V2.2</span><span>广州弥特智能科技有限公司</span></div>' +
       "</div>",
     css:
-      "#s21 .end{position:absolute;inset:0;background:radial-gradient(58% 62% at 96% 96%,rgba(0,71,157,.07),transparent 62%),radial-gradient(46% 52% at 82% 12%,rgba(190,151,72,.08),transparent 60%),var(--paper);overflow:hidden}" +
+      "#s21 .end{position:absolute;inset:0;background:radial-gradient(58% 62% at 96% 96%,rgba(0,71,157,.07),transparent 62%),radial-gradient(46% 52% at 82% 12%,rgba(190,151,72,.09),transparent 60%),var(--paper);overflow:hidden}" +
+      "#s21 .end-net{position:absolute;right:84px;top:210px;width:520px;height:445px;opacity:.92;pointer-events:none}" +
       "#s21 .end-logo{position:absolute;right:104px;top:62px;height:112px;width:auto}" +
-      "#s21 .end-eyebrow{position:absolute;left:104px;top:264px;margin:0;font-family:var(--latin);font-size:13px;letter-spacing:.4em;color:var(--gold)}" +
-      "#s21 .end-title{position:absolute;left:100px;top:312px;margin:0;font-family:var(--serif);font-weight:400;font-size:72px;line-height:1.46;letter-spacing:.03em;color:var(--ink);max-width:1320px}" +
+      "#s21 .end-eyebrow{position:absolute;left:104px;top:206px;margin:0;font-family:var(--latin);font-size:13px;letter-spacing:.4em;color:var(--gold)}" +
+      "#s21 .end-title{position:absolute;left:100px;top:254px;margin:0;font-family:var(--serif);font-weight:400;font-size:74px;line-height:1.42;letter-spacing:.03em;color:var(--ink);max-width:1160px}" +
       "#s21 .end-title span{display:block;overflow:hidden}" +
-      "#s21 .end-rule{position:absolute;left:106px;top:664px;width:150px;height:2px;background:var(--gold);border:0;transform-origin:left center}" +
-      "#s21 .end-thanks{position:absolute;left:106px;top:702px;margin:0;font-family:var(--serif);font-size:30px;letter-spacing:.3em;color:var(--blue)}" +
-      "#s21 .end-meta{position:absolute;left:104px;right:104px;bottom:78px;display:flex;justify-content:space-between;font-size:14px;letter-spacing:.2em;color:var(--muted);border-top:1px solid var(--line);padding-top:22px}"
+      "#s21 .end-rule{position:absolute;left:106px;top:510px;width:150px;height:2px;background:var(--gold);border:0;transform-origin:left center}" +
+      "#s21 .end-thanks{position:absolute;left:106px;top:544px;margin:0;font-family:var(--serif);font-size:32px;letter-spacing:.3em;color:var(--blue)}" +
+      "#s21 .end-pillars{position:absolute;left:104px;right:104px;bottom:164px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}" +
+      "#s21 .end-pillar{display:flex;align-items:center;gap:16px;padding:18px 22px;background:rgba(255,255,255,.82);border:1px solid rgba(205,216,228,.88);border-left:3px solid var(--gold);border-radius:8px;box-shadow:0 8px 22px rgba(19,43,71,.04)}" +
+      "#s21 .end-pillar b{font-family:var(--latin);font-size:24px;font-weight:700;color:var(--gold);line-height:1}" +
+      "#s21 .end-pillar strong{display:block;font-size:19px;font-weight:700;color:var(--navy);letter-spacing:.04em}" +
+      "#s21 .end-pillar span{display:block;margin-top:4px;font-size:14px;color:var(--muted)}" +
+      "#s21 .end-meta{position:absolute;left:104px;right:104px;bottom:68px;display:flex;justify-content:space-between;font-size:14px;letter-spacing:.2em;color:var(--muted);border-top:1px solid var(--line);padding-top:22px}",
+    motion: function (el, api) {
+      var canvas = el.querySelector(".end-net");
+      if (!canvas) return null;
+      var ctx = canvas.getContext("2d");
+      var w = canvas.width, h = canvas.height;
+      var nodes = [], links = [], raf = 0, started = 0;
+      for (var i = 0; i < 24; i++) {
+        nodes.push({
+          x: 50 + ((i * 173 + 67) % (w - 100)),
+          y: 50 + ((i * 131 + 43) % (h - 100)),
+          r: 2.5 + (i % 4) * 1.1,
+          phase: i * 0.72
+        });
+      }
+      nodes.forEach(function (a, i) {
+        nodes.slice(i + 1).forEach(function (b) {
+          var d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d < 185) links.push([a, b, d]);
+        });
+      });
+      function draw(t) {
+        ctx.clearRect(0, 0, w, h);
+        links.forEach(function (l) {
+          var alpha = .09 + .16 * (1 - l[2] / 185);
+          ctx.strokeStyle = "rgba(1,56,149," + alpha.toFixed(3) + ")";
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.moveTo(l[0].x, l[0].y);
+          ctx.lineTo(l[1].x, l[1].y);
+          ctx.stroke();
+        });
+        nodes.forEach(function (n, i) {
+          var pulse = .55 + .45 * Math.sin(t * 1.5 + n.phase);
+          var r = n.r * (1 + .16 * pulse);
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, r, 0, 6.2832);
+          ctx.fillStyle = i % 3 === 0 ? "rgba(190,151,72," + (.52 + .35 * pulse).toFixed(3) + ")" : "rgba(1,56,149," + (.30 + .28 * pulse).toFixed(3) + ")";
+          ctx.fill();
+        });
+      }
+      if (api && api.reduced && api.reduced()) { draw(0.8); return null; }
+      function frame(now) {
+        if (!started) started = now;
+        draw((now - started) / 1000);
+        raf = requestAnimationFrame(frame);
+      }
+      raf = requestAnimationFrame(frame);
+      return function () { cancelAnimationFrame(raf); };
+    }
   });
 })();

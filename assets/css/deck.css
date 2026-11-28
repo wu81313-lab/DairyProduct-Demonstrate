@@ -73,30 +73,35 @@ body.is-busy { cursor: progress; }
 
 .slide.is-active {
   visibility: visible;
-  animation: slide-in .66s var(--ease-out) both;
+  animation: slide-in .76s var(--ease-out) both;
 }
 
 .slide.is-leaving {
   visibility: visible;
   pointer-events: none;
-  animation: slide-out .40s var(--ease) both;
+  animation: slide-out .44s var(--ease) both;
 }
 
 @keyframes slide-in {
-  from { opacity: 0; transform: translate3d(var(--enter-x, 28px), 0, 0) scale(.996); }
+  from { opacity: 0; transform: translate3d(var(--enter-x, 36px), 0, 0) scale(.988); }
   to   { opacity: 1; transform: none; }
 }
 @keyframes slide-out {
-  from { opacity: 1; }
-  to   { opacity: 0; }
+  from { opacity: 1; transform: none; }
+  to   { opacity: 0; transform: translate3d(calc(var(--enter-x, 36px) * -.35), 0, 0) scale(.986); }
 }
 
-/* 章节页使用更强的“幕布”过渡 */
+/* 章节与目录页：更具仪式感的编辑式幕布切场 */
 .slide[data-layout="chapter"].is-active { animation: chapter-in .92s var(--ease-out) both; }
+.slide[data-layout="section-divider"].is-active { animation: divider-in .88s var(--ease-out) both; }
 @keyframes chapter-in {
   from { opacity: 0; clip-path: inset(0 100% 0 0); }
   55%  { opacity: 1; }
   to   { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+@keyframes divider-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0) scale(.992); }
+  to   { opacity: 1; transform: none; }
 }
 
 /* ---------- 标准页框 ---------- */
@@ -123,6 +128,14 @@ body.is-busy { cursor: progress; }
   left: 0; right: 0; top: 106px;
   height: 1px;
   background: linear-gradient(to right, var(--line), rgba(213, 221, 228, .25));
+  transform-origin: left center;
+}
+.slide.is-active .head-rule {
+  animation: head-rule-in .85s var(--ease-out) .06s both;
+}
+@keyframes head-rule-in {
+  from { transform: scaleX(0); opacity: 0; }
+  to   { transform: scaleX(1); opacity: 1; }
 }
 
 .head-title {
@@ -136,6 +149,13 @@ body.is-busy { cursor: progress; }
   letter-spacing: .005em;
   color: var(--ink);
 }
+.slide.is-active .head-title {
+  animation: head-title-in .78s var(--ease-out) .08s both;
+}
+@keyframes head-title-in {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+  to   { opacity: 1; transform: none; }
+}
 
 .head-kicker {
   display: none;
@@ -146,7 +166,15 @@ body.is-busy { cursor: progress; }
   position: absolute;
   left: -26px; top: 162px;
   width: 3px; height: 44px;
-  background: var(--gold);
+  background: linear-gradient(180deg, #E8C77B, var(--gold));
+  transform-origin: top center;
+}
+.slide.is-active .head-mark {
+  animation: head-mark-in .68s var(--ease-out) .04s both;
+}
+@keyframes head-mark-in {
+  from { transform: scaleY(0); opacity: 0; }
+  to   { transform: scaleY(1); opacity: 1; }
 }
 
 .body {
@@ -168,10 +196,64 @@ body.is-busy { cursor: progress; }
   position: absolute;
   left: 0; top: 88px;
   height: 2px;
-  background: var(--gold);
+  background: linear-gradient(90deg, var(--gold) 0%, #F0D28B 65%, var(--gold) 100%);
   width: calc((100% ) * var(--p, 0));
-  transition: width .6s var(--ease);
+  transition: width .7s var(--ease-out);
+  overflow: hidden;
 }
+.foot-progress::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: -35%;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .85), transparent);
+  animation: progress-glint 4.2s ease-in-out infinite;
+}
+@keyframes progress-glint {
+  0%, 60% { left: -35%; opacity: 0; }
+  72%     { opacity: 1; }
+  100%    { left: 115%; opacity: 0; }
+}
+
+/* ---------- 全局高阶金属流光与鼠标追光 ---------- */
+.fx-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.fx-sheen::before {
+  content: "";
+  position: absolute;
+  inset: -20% -60%;
+  background: linear-gradient(112deg, transparent 42%, rgba(255, 248, 226, .22) 50%, transparent 58%);
+  transform: translateX(-55%);
+  pointer-events: none;
+  z-index: 4;
+  animation: fx-sheen-sweep 6.8s cubic-bezier(.4, 0, .2, 1) infinite;
+}
+@keyframes fx-sheen-sweep {
+  0%, 58% { transform: translateX(-55%); opacity: 0; }
+  66%     { opacity: 1; }
+  94%     { transform: translateX(55%); opacity: 1; }
+  100%    { transform: translateX(60%); opacity: 0; }
+}
+
+/* 鼠标跟随香槟金高光（由 motion.js 实时注入 --mx / --my） */
+.fx-spot {
+  --mx: 50%;
+  --my: 50%;
+}
+.fx-spot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(320px circle at var(--mx) var(--my), rgba(190, 151, 72, .13), rgba(1, 56, 149, .04) 42%, transparent 72%);
+  opacity: 0;
+  transition: opacity .32s ease;
+  pointer-events: none;
+  z-index: 3;
+}
+.fx-spot:hover::after { opacity: 1; }
 
 .foot-left,
 .foot-right {
@@ -646,14 +728,24 @@ kbd {
 [data-motion="off"] .slide.is-active,
 [data-motion="off"] .slide.is-leaving,
 [data-motion="off"] .chapter-curtain,
-[data-motion="off"] [data-anim] {
+[data-motion="off"] .head-rule,
+[data-motion="off"] .head-title,
+[data-motion="off"] .head-mark,
+[data-motion="off"] .foot-progress::after,
+[data-motion="off"] .fx-sheen::before,
+[data-motion="off"] [data-anim],
+[data-motion="off"] [data-fs],
+[data-motion="off"] [data-fhold] {
   animation: none !important;
   transition: none !important;
 }
 [data-motion="off"] .slide { opacity: 0; }
 [data-motion="off"] .slide.is-active { opacity: 1; visibility: visible; }
-[data-motion="off"] [data-anim] { opacity: 1; }
+[data-motion="off"] [data-anim],
+[data-motion="off"] [data-fs],
+[data-motion="off"] [data-fhold] { opacity: 1 !important; transform: none !important; }
 [data-motion="off"] .is-anim-only { display: none !important; }
+[data-motion="off"] .fx-spot::after { display: none !important; }
 
 @media (prefers-reduced-motion: reduce) {
   .slide.is-active { animation-duration: .01s; }

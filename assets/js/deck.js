@@ -255,6 +255,9 @@
   function playMotion(item) {
     stopMotion(item);
     var result = null;
+    if (window.DECK_MOTION && typeof window.DECK_MOTION.enter === "function") {
+      try { window.DECK_MOTION.enter(item.el, item.page); } catch (e) { /* 忽略通用动效异常 */ }
+    }
     if (typeof item.motion === "function") {
       try { result = item.motion(item.el, api); } catch (e) { /* 动效失败不阻断演示 */ }
     } else if (window.DECK_MOTION) {
