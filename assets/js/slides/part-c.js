@@ -196,71 +196,256 @@
 
   /* ============================================================
      P11 · 全链条追溯——从工厂发货到经销商签收业务流程
-     三条泳道（各 5 步，全部 HTML 重绘）+ 折返连线 + 光点走完整条链
+     三条差异化架构泳道 + 15 枚语义精准微动效矢量图标 + 步间流光箭头
      ============================================================ */
+
+  var P11_ICONS = {
+    /* 1-1 出库单建单：单据与同步箭头 */
+    order:
+      '<svg class="p11-svg-ic" viewBox="0 0 56 56" fill="none">' +
+        '<rect x="11" y="8" width="28" height="38" rx="4" fill="#FFFFFF" stroke="#013895" stroke-width="1.8"/>' +
+        '<rect x="18" y="5" width="14" height="6" rx="2" fill="#013895"/>' +
+        '<rect x="16" y="17" width="16" height="3" rx="1.5" fill="#013895"/>' +
+        '<rect class="p11-anim-bar1" x="16" y="24" width="18" height="2.6" rx="1.3" fill="#8AA8CC"/>' +
+        '<rect class="p11-anim-bar2" x="16" y="30" width="13" height="2.6" rx="1.3" fill="#8AA8CC"/>' +
+        '<rect x="16" y="36" width="10" height="2.6" rx="1.3" fill="#BE9748"/>' +
+        '<g class="p11-anim-spin" style="transform-origin:42px 39px">' +
+          '<circle cx="42" cy="39" r="9" fill="#013895" stroke="#FFFFFF" stroke-width="2"/>' +
+          '<path d="M38.5 39 A3.8 3.8 0 1 1 44.5 42" stroke="#F0CE86" stroke-width="2" stroke-linecap="round"/>' +
+          '<path d="M44.8 39.2 L44.8 42.6 L41.4 42.2" stroke="#F0CE86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '</g>' +
+      '</svg>',
+
+    /* 1-2 免扫码出库：整箱直通快箭 */
+    fastout:
+      '<svg class="p11-svg-ic" viewBox="0 0 56 56" fill="none">' +
+        '<rect x="10" y="18" width="26" height="24" rx="3.5" fill="#E9C79B" stroke="#8C6233" stroke-width="1.6"/>' +
+        '<path d="M10 26 H36" stroke="#8C6233" stroke-width="1.4"/>' +
+        '<rect x="19" y="18" width="8" height="8" fill="#F8EAD4"/>' +
+        '<g class="p11-anim-slide">' +
+          '<path d="M28 14 H44" stroke="#013895" stroke-width="2.6" stroke-linecap="round"/>' +
+          '<path d="M40 9.5 L45.5 14 L40 18.5" stroke="#013895" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<path d="M33 34 H47" stroke="#BE9748" stroke-width="2.8" stroke-linecap="round"/>' +
+          '<path d="M43 29.5 L48.5 34 L43 38.5" stroke="#BE9748" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '</g>' +
+      '</svg>',
+
+    /* 1-3 绑定经销商：单据与经销商锁链互联 */
+    bind:
+      '<svg class="p11-svg-ic" viewBox="0 0 56 56" fill="none">' +
+        '<rect x="7" y="14" width="18" height="24" rx="3" fill="#FFFFFF" stroke="#013895" stroke-width="1.7"/>' +
+        '<rect x="11" y="20" width="10" height="2.4" rx="1.2" fill="#013895"/>' +
+        '<rect x="11" y="26" width="8" height="2.4" rx="1.2" fill="#8AA8CC"/>' +
+        '<circle cx="41" cy="20" r="6" fill="#0A4BA8"/>' +
+        '<path d="M32 38 C32 31 36 28 41 28 C46 28 50 31 50 38 Z" fill="#013895"/>' +
+        '<g class="p11-anim-pulse" style="transform-origin:28px 28px">' +
+          '<rect x="21" y="24" width="14" height="8" rx="4" fill="#F2CE82" stroke="#8C641C" stroke-width="1.5"/>' +
+          '<line x1="25" y1="28" x2="31" y2="28" stroke="#013895" stroke-width="2" stroke-linecap="round"/>' +
+        '</g>' +
+      '</svg>',
+
+    /* 1-4 随货直发：行驶冷链物流车 */
+    ship:
+      '<svg class="p11-svg-ic" viewBox="0 0 56 56" fill="none">' +
+        '<g class="p11-anim-slide" stroke="#BE9748" stroke-width="2" stroke-linecap="round">' +
+          '<line x1="4" y1="22" x2="10" y2="22"/><line x1="2" y1="28" x2="9" y2="28" opacity=".65"/>' +
+        '</g>' +
+        '<g class="p11-anim-bounce">' +
+          '<rect x="11" y="15" width="24" height="21" rx="3" fill="#FFFFFF" stroke="#013895" stroke-width="1.7"/>' +
+          '<rect x="11" y="21" width="24" height="6" fill="#013895"/>' +
+          '<rect x="11" y="27" width="24" height="2" fill="#BE9748"/>' +
+          '<path d="M35 20 H44 C46 20 48 22 49 24 L51 30 V36 H35 Z" fill="#0A4BA8"/>' +
+          '<path d="M38 23 H44 L46.5 28 H38 Z" fill="#D5E8FF"/>' +
+        '</g>' +
+        '<circle cx="20" cy="39" r="5" fill="#1C2A3E"/><circle cx="20" cy="39" r="2.2" fill="#DCE6F2"/>' +
+        '<circle cx="43" cy="39" r="5" fill="#1C2A3E"/><circle cx="43" cy="39" r="2.2" fill="#DCE6F2"/>' +
+      '</svg>',
+
+    /* 1-5 置待签收：待签收状态时钟 */
+    wait:
+      '<svg class="p11-svg-ic" viewBox="0 0 56 56" fill="none">' +
+        '<rect x="10" y="9" width="27" height="36" rx="4" fill="#FFFFFF" stroke="#013895" stroke-width="1.7"/>' +
+        '<rect x="15" y="17" width="16" height="2.8" rx="1.4" fill="#013895"/>' +
+        '<rect x="15" y="24" width="12" height="2.4" rx="1.2" fill="#9BB3CE"/>' +
+        '<rect x="15" y="31" width="10" height="2.4" rx="1.2" fill="#9BB3CE"/>' +
+        '<circle cx="39" cy="37" r="11" fill="#FFF8E8" stroke="#BE9748" stroke-width="2"/>' +
+        '<line x1="39" y1="37" x2="39" y2="31" stroke="#013895" stroke-width="2" stroke-linecap="round"/>' +
+        '<line class="p11-anim-clock" style="transform-origin:39px 37px" x1="39" y1="37" x2="44.5" y2="37" stroke="#BE9748" stroke-width="2" stroke-linecap="round"/>' +
+        '<circle cx="39" cy="37" r="1.8" fill="#013895"/>' +
+      '</svg>',
+
+    /* 2-1 微信小程序登录：手机+微信绿认证 */
+    wxlogin:
+      '<svg class="p11-svg-ic" viewBox="0 0 56 56" fill="none">' +
+        '<rect x="14" y="6" width="24" height="44" rx="5" fill="#0D264C" stroke="#013895" stroke-width="1.6"/>' +
+        '<rect x="17" y="11" width="18" height="33" rx="2" fill="#F2F7FD"/>' +
+        '<circle cx="26" cy="23" r="5" fill="#0A4BA8"/>' +
+        '<path d="M19.5 34 C19.5 30 22 28.5 26 28.5 C30 28.5 32.5 30 32.5 34 Z" fill="#0A4BA8"/>' +
+        '<g class="p11-anim-float">' +
+          '<circle cx="40" cy="18" r="9.5" fill="#16A34A" stroke="#FFFFFF" stroke-width="2"/>' +
+          '<circle cx="37.2" cy="17.5" r="1.4" fill="#FFFFFF"/><circle cx="42.8" cy="17.5" r="1.4" fill="#FFFFFF"/>' +
+          '<path d="M36.5 21.5 Q40 24 43.5 21.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>' +
+        '</g>' +
+      '</svg>',
+
+    /* 2-2 查看待签收单：清单+放大镜聚焦 */
+    list:
+      '<svg class="p11-svg-ic" viewBox="0 0 56 56" fill="none">' +
+        '<rect x="9" y="8" width="32" height="39" rx="4" fill="#FFFFFF" stroke="#013895" stroke-width="1.7"/>' +
+        '<rect x="14" y="15" width="22" height="5" rx="2" fill="#EBF3FC"/>' +
+        '<rect x="14" y="24" width="22" height="5" rx="2" fill="#EBF3FC"/>' +
+        '<rect x="14" y="33" width="16" height="5" rx="2" fill="#FFF4DC"/>' +
+        '<circle cx="17" cy="17.5" r="1.6" fill="#013895"/><circle cx="17" cy="26.5" r="1.6" fill="#013895"/><circle cx="17" cy="35.5" r="1.6" fill="#BE9748"/>' +
+        '<g class="p11-anim-float">' +
+          '<circle cx="39" cy="36" r="8.5" fill="#FFFFFF" stroke="#0A4BA8" stroke-width="2.2"/>' +
+          '<line x1="45" y1="42" x2="50" y2="47" stroke="#BE9748" stroke-width="3" stroke-linecap="round"/>' +
+        '</g>' +
+      '</svg>',
+
+    /* 2-3 逐箱扫码：箱码与激光扫描线 */
+    scanbox:
+      '<svg class="p11-svg-ic" viewBox="0 0 56 56" fill="none">' +
+        '<rect x="12" y="12" width="32" height="32" rx="4" fill="#E4C193" stroke="#8C6233" stroke-width="1.6"/>' +
+        '<rect x="18" y="18" width="20" height="20" rx="2.5" fill="#FFFFFF"/>' +
+        '<g fill="#013895">' +
+          '<rect x="21" y="21" width="5" height="5"/><rect x="30" y="21" width="5" height="5"/>' +
+          '<rect x="21" y="30" width="5" height="5"/><rect x="30" y="30" width="2.4" height="2.4"/><rect x="33" y="33" width="2.4" height="2.4"/>' +
+        '</g>' +
+        '<path d="M8 16 V10 H14 M48 16 V10 H42 M8 40 V46 H14 M48 40 V46 H42" stroke="#013895" stroke-width="2.2" stroke-linecap="round"/>' +
+        '<line class="p11-anim-scan" x1="10" y1="28" x2="46" y2="28" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round"/>' +
+      '</svg>',
+
+    /* 2-4 异常留痕：手录数字码/扫瓶盖外码补救 */
+    fallback:
+      '<svg class="p11-svg-ic" viewBox="0 0 56 56" fill="none">' +
+        '<rect x="9" y="12" width="26" height="32" rx="4" fill="#FFFFFF" stroke="#013895" stroke-width="1.7"/>' +
+        '<rect x="14" y="18" width="16" height="7" rx="2" fill="#EBF3FC" stroke="#0A4BA8" stroke-width="1.2"/>' +
+        '<line class="p11-anim-blink" x1="25" y1="19.8" x2="25" y2="23.2" stroke="#013895" stroke-width="1.8"/>' +
+        '<g fill="#7C96B4">' +
+          '<circle cx="16.5" cy="30.5" r="2"/><circle cx="22" cy="30.5" r="2"/><circle cx="27.5" cy="30.5" r="2"/>' +
+          '<circle cx="16.5" cy="36.5" r="2"/><circle cx="22" cy="36.5" r="2"/><circle cx="27.5" cy="36.5" r="2"/>' +
+        '</g>' +
+        '<g class="p11-anim-pulse" style="transform-origin:41px 35px">' +
+          '<circle cx="41" cy="35" r="9.5" fill="#0B4EB2" stroke="#FFFFFF" stroke-width="2"/>' +
+          '<rect x="37" y="31" width="8" height="8" rx="1.2" fill="#FFFFFF"/>' +
+          '<rect x="39" y="33" width="4" height="4" fill="#0B4EB2"/>' +
+        '</g>' +
+      '</svg>',
+
+    /* 2-5 确认收货：绿勾上传回传云端 */
+    confirm:
+      '<svg class="p11-svg-ic" viewBox="0 0 56 56" fill="none">' +
+        '<path d="M16 36 H41 C45.5 36 49 32.8 49 28.5 C49 24.5 46 21.3 42.2 21 C41 14.5 35.4 10 28.6 10 C21.2 10 15.2 15.6 14.7 22.8 C10.8 23.4 8 26.7 8 30.6 C8 33.7 11.4 36 16 36 Z" fill="#EBF3FC" stroke="#013895" stroke-width="1.7"/>' +
+        '<g class="p11-anim-float">' +
+          '<circle cx="28.5" cy="24" r="9.5" fill="#16A34A"/>' +
+          '<path d="M24 24 L27.2 27.2 L33.5 20.8" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '</g>' +
+        '<path class="p11-anim-up" d="M28.5 48 V39 M24.5 42.5 L28.5 38.5 L32.5 42.5" stroke="#BE9748" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '</svg>',
+
+    /* 3-1 签收数据归集：多层数据库汇聚 */
+    db:
+      '<svg class="p11-svg-ic" viewBox="0 0 56 56" fill="none">' +
+        '<ellipse cx="28" cy="16" rx="16" ry="6" fill="#0A4BA8"/>' +
+        '<path d="M12 16 V26 C12 29.3 19.2 32 28 32 C36.8 32 44 29.3 44 26 V16" fill="#EBF3FC" stroke="#013895" stroke-width="1.7"/>' +
+        '<path d="M12 26 V35 C12 38.3 19.2 41 28 41 C36.8 41 44 38.3 44 35 V26" fill="#DCE9FA" stroke="#013895" stroke-width="1.7"/>' +
+        '<path d="M12 35 V43 C12 46.3 19.2 49 28 49 C36.8 49 44 46.3 44 43 V35" fill="#013895"/>' +
+        '<g class="p11-anim-pulse" style="transform-origin:28px 16px">' +
+          '<ellipse cx="28" cy="16" rx="11" ry="3.2" fill="#F0CE86" opacity=".9"/>' +
+        '</g>' +
+        '<circle cx="38" cy="43" r="2" fill="#4EE8B2"/>' +
+      '</svg>',
+
+    /* 3-2 窜货稽查：地图定位与雷达预警波 */
+    alert:
+      '<svg class="p11-svg-ic" viewBox="0 0 56 56" fill="none">' +
+        '<circle class="p11-anim-radar" style="transform-origin:28px 34px" cx="28" cy="34" r="14" stroke="#DC2626" stroke-width="1.8" opacity=".55"/>' +
+        '<ellipse cx="28" cy="44" rx="15" ry="4.5" fill="#013895" opacity=".12"/>' +
+        '<path d="M28 9 C19.5 9 13 15.5 13 23.8 C13 34 28 45 28 45 C28 45 43 34 43 23.8 C43 15.5 36.5 9 28 9 Z" fill="#013895"/>' +
+        '<circle cx="28" cy="23.5" r="7.5" fill="#FFFFFF"/>' +
+        '<rect x="26.8" y="18.8" width="2.4" height="6" rx="1.2" fill="#DC2626"/>' +
+        '<circle cx="28" cy="27.3" r="1.4" fill="#DC2626"/>' +
+      '</svg>',
+
+    /* 3-3 扫码营销：红包礼盒与漂浮金币 */
+    promo:
+      '<svg class="p11-svg-ic" viewBox="0 0 56 56" fill="none">' +
+        '<rect x="11" y="23" width="34" height="24" rx="3.5" fill="#D9383A" stroke="#9B1C1E" stroke-width="1.5"/>' +
+        '<rect x="9" y="18" width="38" height="7.5" rx="2.5" fill="#EF4444"/>' +
+        '<rect x="25" y="18" width="6" height="29" fill="#F2CE82"/>' +
+        '<g class="p11-anim-float">' +
+          '<circle cx="28" cy="11" r="7.5" fill="#F2CE82" stroke="#BE9748" stroke-width="1.5"/>' +
+          '<text x="28" y="14.5" text-anchor="middle" fill="#784C0C" font-size="10" font-weight="700" font-family="sans-serif">¥</text>' +
+        '</g>' +
+      '</svg>',
+
+    /* 3-4 签收率统计：动态增长柱图与趋势线 */
+    stats:
+      '<svg class="p11-svg-ic" viewBox="0 0 56 56" fill="none">' +
+        '<rect x="9" y="10" width="38" height="36" rx="4" fill="#FFFFFF" stroke="#013895" stroke-width="1.7"/>' +
+        '<rect class="p11-anim-bar1" x="15" y="28" width="6" height="12" rx="1.5" fill="#8FB8E8"/>' +
+        '<rect class="p11-anim-bar2" x="25" y="22" width="6" height="18" rx="1.5" fill="#0A4BA8"/>' +
+        '<rect class="p11-anim-bar3" x="35" y="16" width="6" height="24" rx="1.5" fill="#BE9748"/>' +
+        '<path d="M15 24 L26 18 L38 13" stroke="#013895" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<circle cx="38" cy="13" r="2.2" fill="#BE9748"/>' +
+      '</svg>',
+
+    /* 3-5 分级返利：阶梯奖台与闪耀勋章 */
+    rebate:
+      '<svg class="p11-svg-ic" viewBox="0 0 56 56" fill="none">' +
+        '<rect x="9" y="34" width="12" height="13" rx="2" fill="#9BB5D4"/>' +
+        '<rect x="22" y="26" width="12" height="21" rx="2" fill="#013895"/>' +
+        '<rect x="35" y="30" width="12" height="17" rx="2" fill="#0A4BA8"/>' +
+        '<g class="p11-anim-float">' +
+          '<circle cx="28" cy="15" r="8.5" fill="#F2CE82" stroke="#BE9748" stroke-width="1.6"/>' +
+          '<path d="M28 10.5 L29.4 13.4 L32.6 13.8 L30.3 16 L30.8 19.2 L28 17.6 L25.2 19.2 L25.7 16 L23.4 13.8 L26.6 13.4 Z" fill="#FFFFFF"/>' +
+        '</g>' +
+      '</svg>'
+  };
 
   var P11_LANES = [
     {
-      n: "1",
+      n: "01",
       name: "工厂仓库出库",
-      tag: "发货方 · 不扫码直发",
+      role: "发货方",
+      tag: "不扫码直发 · 省工时",
+      theme: "lane-1",
       steps: [
-        { icon: "image46.png", t: "出库单建单", d: "同步 ERP / WMS 出库单，按经销商客户编码建立发货单" },
-        { icon: "image47.png", t: "免扫码出库", d: "出库不做逐箱扫码，按单据整单发货省仓储工时" },
-        { icon: "image48.png", t: "绑定经销商", d: "出库单与经销商一一绑定，作为后续签收核对的唯一依据" },
-        { icon: "image49.png", t: "随货直发", d: "整箱随车直发，产品身份码暂不落经销商" },
-        { icon: "image50.png", t: "置待签收", d: "单据状态置为已发货未签收，等待经销商确认收货" }
+        { icon: "order", t: "出库单建单", d: "同步 ERP / WMS 出库单，按经销商编码建单" },
+        { icon: "fastout", t: "免扫码出库", d: "出库免逐箱扫码，按单整单发货省仓储工时" },
+        { icon: "bind", t: "绑定经销商", d: "出库单与经销商一一绑定，作签收核对依据" },
+        { icon: "ship", t: "随货直发", d: "整箱随车直发，产品身份码暂不落经销商" },
+        { icon: "wait", t: "置待签收", d: "单据置为已发货未签收，等待经销商确认收货" }
       ]
     },
     {
-      n: "2",
+      n: "02",
       name: "经销商收货签收",
-      tag: "收货方 · 微信小程序",
+      role: "收货方",
+      tag: "微信小程序 · 确权属",
+      theme: "lane-2",
       steps: [
-        { icon: "image51.png", t: "微信小程序登录", d: "经销商收货员微信授权登录，自动绑定所属经销商" },
-        { icon: "image52.png", t: "查看待签收单", d: "自动列出本经销商全部待签收发货单" },
-        { icon: "image53.png", t: "逐箱扫码", d: "逐箱扫描箱码计入已签收数量" },
-        { icon: "image54.png", t: "异常留痕", d: "无法扫码的膜包码录入数字码或扫描瓶盖外码签收" },
-        { icon: "image55.png", t: "确认收货", d: "录入实收数量完成签收，签收数据实时回传追溯平台" }
+        { icon: "wxlogin", t: "微信小程序登录", d: "收货员微信授权登录，自动绑定所属经销商" },
+        { icon: "list", t: "查看待签收单", d: "自动列出本经销商全部待签收发货单列表" },
+        { icon: "scanbox", t: "逐箱扫码", d: "逐箱扫描箱码并自动计入已签收数量" },
+        { icon: "fallback", t: "异常留痕", d: "难扫膜包码支持手录数字码或扫瓶盖外码" },
+        { icon: "confirm", t: "确认收货", d: "核对实收数量确认签收，数据实时回传平台" }
       ]
     },
     {
-      n: "3",
+      n: "03",
       name: "平台数据应用",
-      tag: "追溯平台 · 稽查 / 营销 / 返利",
+      role: "追溯平台",
+      tag: "稽查 · 营销 · 分级返利",
+      theme: "lane-3",
       steps: [
-        { icon: "image47.png", t: "签收数据归集", d: "签收记录入库，成为产品流向与渠道归属的权威数据源" },
-        { icon: "image56.png", t: "窜货稽查", d: "扫码地与签收经销商区域不符，自动触发窜货预警" },
-        { icon: "image57.png", t: "扫码营销", d: "按签收归属匹配活动策略，奖励直达并防跨区领取" },
-        { icon: "image54.png", t: "签收率统计", d: "统计各经销商发货与签收量，算出月度发货签收率" },
-        { icon: "image51.png", t: "分级返利", d: "按签收率分档定级，系统按等级比例自动核发返利" }
+        { icon: "db", t: "签收数据归集", d: "签收记录入库，成为产品流向权威数据源" },
+        { icon: "alert", t: "窜货稽查", d: "扫码地与签收区域不符，自动触发窜货预警" },
+        { icon: "promo", t: "扫码营销", d: "按签收归属匹配活动策略，防跨区套利领奖" },
+        { icon: "stats", t: "签收率统计", d: "统计各经销商发货与签收量，核算月签收率" },
+        { icon: "rebate", t: "分级返利", d: "按签收率分档定级，系统按比例自动核发返利" }
       ]
     }
-  ];
-
-  function p11Arrow(id) {
-    return (
-      '<defs><marker id="' + id + '" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6" markerHeight="6" orient="auto">' +
-      '<path d="M0 0 L10 5 L0 10 Z" fill="#BE9748"></path></marker></defs>'
-    );
-  }
-
-  var P11_SVG = [
-    /* ① 末 → ② 首（折返连线），在泳道 ① 第 5 步时绘制 */
-    '<svg class="p11-svg" viewBox="0 0 1732 665" aria-hidden="true">' +
-      p11Arrow("p11arw1") +
-      '<path data-fp="5" marker-end="url(#p11arw1)" d="M1698 118 H1718 V207 H11 V218"></path>' +
-      "</svg>",
-    /* ② 末 → ③ 首（折返连线）+ 整条链的三段光轨与光点 */
-    '<svg class="p11-svg" viewBox="0 0 1732 665" aria-hidden="true">' +
-      p11Arrow("p11arw2") +
-      '<path data-fp="5" marker-end="url(#p11arw2)" d="M1698 338 H1718 V427 H11 V438"></path>' +
-      '<path data-ftrack="1" d="M24 36 H1690"></path>' +
-      '<path data-ftrack="3" d="M24 256 H1690"></path>' +
-      '<path data-ftrack="5" d="M24 476 H1690"></path>' +
-      '<circle data-ftoken r="7" cx="0" cy="0" fill="#BE9748"></circle>' +
-      "</svg>",
-    ""
   ];
 
   slides.push({
@@ -268,66 +453,131 @@
     chapter: 2,
     layout: "three-lane-flow",
     title: "全链条追溯——从工厂发货到经销商签收业务流程",
-    kicker: "三条泳道 · 十五个业务节点 · 发货方 / 收货方 / 平台三端协同",
+    kicker: "三条协同泳道 · 十五个标准业务节点 · 发货方 / 收货方 / 平台全闭环",
     html:
       '<div class="p11">' +
       '<div class="p11-lanes">' +
       P11_LANES.map(function (lane, li) {
         return (
-          '<section class="p11-lane" data-flow>' +
-          '<header class="p11-head" data-anim="fade" data-anim-i="' + li * 2 + '">' +
-          '<span class="p11-dot">' + lane.n + "</span>" +
-          "<h3>" + lane.name + "</h3>" +
-          '<span class="p11-tag">' + lane.tag + "</span>" +
-          "</header>" +
-          '<div class="p11-row">' +
-          lane.steps.map(function (st, si) {
-            return (
-              '<article class="p11-card" data-fs="' + (si + 1) + '">' +
-              '<span class="p11-ic"><img src="assets/media/' + st.icon + '" alt=""></span>' +
-              '<h4 class="p11-t"><b class="p11-n">' + (si + 1) + "</b>" + st.t + "</h4>" +
-              '<p class="p11-d">' + st.d + "</p>" +
-              "</article>"
-            );
-          }).join("") +
-          "</div>" +
-          P11_SVG[li] +
+          '<section class="p11-lane ' + lane.theme + '" data-flow>' +
+            '<aside class="p11-pillar" data-anim="fade" data-anim-i="' + li * 2 + '">' +
+              '<div class="p11-p-top"><span class="p11-p-num">' + lane.n + '</span><span class="p11-p-role">' + lane.role + "</span></div>" +
+              '<h3 class="p11-p-name">' + lane.name + "</h3>" +
+              '<div class="p11-p-tag">' + lane.tag + "</div>" +
+              (li < 2 ? '<div class="p11-p-down" aria-hidden="true"><span></span></div>' : "") +
+            "</aside>" +
+            '<div class="p11-track">' +
+              lane.steps.map(function (st, si) {
+                return (
+                  '<article class="p11-card" data-fs="' + (si + 1) + '">' +
+                    '<div class="p11-card-top">' +
+                      '<span class="p11-ic">' + P11_ICONS[st.icon] + "</span>" +
+                      '<div class="p11-meta">' +
+                        '<span class="p11-step-no">STEP ' + (li + 1) + "." + (si + 1) + "</span>" +
+                        '<h4 class="p11-t">' + st.t + "</h4>" +
+                      "</div>" +
+                    "</div>" +
+                    '<p class="p11-d">' + st.d + "</p>" +
+                  "</article>" +
+                  (si < 4 ? '<span class="p11-chev" aria-hidden="true"><i></i></span>' : "")
+                );
+              }).join("") +
+            "</div>" +
           "</section>"
         );
       }).join("") +
       "</div>" +
-      '<p class="p11-foot" data-anim="fade">' +
-      '<span class="p11-dash"></span>发货方不扫码直发 → 收货方扫码签收 → 平台归集数据用于稽查、营销与返利' +
-      "</p>" +
+      '<div class="p11-summary" data-anim="fade">' +
+        '<span class="p11-sum-badge">全链协同机制</span>' +
+        '<p class="p11-sum-txt"><b>发货方不扫码直发</b>（零额外仓储工时）<i>→</i><b>收货方逐箱扫码签收</b>（锁定渠道权属）<i>→</i><b>平台归集数据</b>（驱动窜货稽查、精准营销与分级返利）</p>' +
+      "</div>" +
       "</div>",
     css:
-      "#s11 .p11{position:absolute;inset:0}" +
-      "#s11 .p11-lanes{display:flex;flex-direction:column;gap:30px;padding-top:2px}" +
-      "#s11 .p11-lane{display:flex;flex-direction:column;gap:16px;height:190px}" +
-      "#s11 .p11-svg{position:absolute;left:0;top:0;width:1732px;height:665px;overflow:visible;pointer-events:none;z-index:4}" +
-      "#s11 .p11-svg [data-fp]{stroke-width:2.2}" +
-      "#s11 .p11-svg [data-ftoken]{position:static;width:auto;height:auto;margin:0;background:none;border-radius:0;box-shadow:none;filter:drop-shadow(0 0 6px rgba(190,151,72,.95))}" +
-      "#s11 .p11-head{display:flex;align-items:center;gap:11px;height:26px;padding-left:1px}" +
-      "#s11 .p11-dot{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#251B08;display:grid;place-items:center;font-family:var(--latin);font-size:12px;line-height:1;box-shadow:0 0 0 4px rgba(190,151,72,.14)}" +
-      "#s11 .p11-head h3{margin:0;font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.03em}" +
-      "#s11 .p11-tag{margin-left:3px;padding-left:12px;border-left:1px solid var(--line);font-size:15px;line-height:1.3;color:var(--muted);letter-spacing:.03em}" +
-      "#s11 .p11-row{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;width:1698px;height:148px}" +
-      "#s11 .p11-card{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;height:148px;padding:10px 12px 6px;text-align:center;background:var(--white);border:1px solid var(--line);border-radius:2px;overflow:hidden}" +
-      "#s11 .p11-card::before{content:'';position:absolute;left:0;top:0;width:0;height:2px;background:var(--gold);transition:width .5s var(--ease)}" +
+      "#s11 .p11{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px}" +
+      "#s11 .p11-lanes{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;gap:16px;overflow:visible}" +
+      /* 单条泳道：左侧角色柱 + 右侧 5 步卡片流 */
+      "#s11 .p11-lane{position:relative;z-index:1;flex:1;min-height:0;display:flex;align-items:stretch;gap:16px;overflow:visible}" +
+      "#s11 .p11-lane:has(.p11-card:hover){z-index:25}" +
+      "#s11 .p11-pillar{position:relative;flex:0 0 202px;display:flex;flex-direction:column;justify-content:center;padding:16px 18px;border-radius:10px;color:#FFFFFF;box-shadow:0 10px 24px rgba(1,28,72,.12)}" +
+      "#s11 .lane-1 .p11-pillar{background:linear-gradient(145deg,#013895,#0A4EB2);border-top:3px solid #E8C27A}" +
+      "#s11 .lane-2 .p11-pillar{background:linear-gradient(145deg,#0B529E,#136CC4);border-top:3px solid #7DD3FC}" +
+      "#s11 .lane-3 .p11-pillar{background:linear-gradient(145deg,#132847,#1E3B66);border-top:3px solid #E8C27A}" +
+      "#s11 .p11-p-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}" +
+      "#s11 .p11-p-num{font-family:var(--latin);font-size:26px;font-weight:700;line-height:1;color:#F0CE86;letter-spacing:.02em}" +
+      "#s11 .p11-p-role{font-size:12px;font-weight:700;letter-spacing:.08em;color:rgba(255,255,255,.92);background:rgba(255,255,255,.15);padding:3px 9px;border-radius:99px}" +
+      "#s11 .p11-p-name{margin:0;font-size:22px;font-weight:700;line-height:1.25;letter-spacing:.02em;color:#FFFFFF}" +
+      "#s11 .p11-p-tag{margin-top:8px;font-size:13px;line-height:1.35;color:rgba(225,238,255,.86)}" +
+      /* 泳道间垂直流向连接点 */
+      "#s11 .p11-p-down{position:absolute;left:50%;bottom:-16px;width:2px;height:16px;background:var(--gold);transform:translateX(-50%);z-index:5}" +
+      "#s11 .p11-p-down span{position:absolute;left:50%;bottom:-1px;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid var(--gold);transform:translateX(-50%)}" +
+      /* 右侧 5 步流光轨道（允许悬停放大越界浮起） */
+      "#s11 .p11-track{flex:1;min-width:0;display:flex;align-items:stretch;gap:8px;overflow:visible}" +
+      "#s11 .p11-card{position:relative;z-index:1;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-start;padding:15px 14px 13px;background:#FFFFFF;border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 18px rgba(19,43,71,.045);cursor:pointer;transform-origin:center center;transition:transform .32s cubic-bezier(.16,1,.3,1),box-shadow .32s var(--ease),border-color .25s var(--ease),opacity .26s var(--ease);will-change:transform}" +
+      "#s11 .lane-1 .p11-card{transform-origin:50% 24%}" +
+      "#s11 .lane-3 .p11-card{transform-origin:50% 76%}" +
+      "#s11 .p11-card:first-of-type{transform-origin:16% 50%}" +
+      "#s11 .p11-card:last-of-type{transform-origin:84% 50%}" +
+      "#s11 .lane-1 .p11-card:first-of-type{transform-origin:16% 24%}" +
+      "#s11 .lane-1 .p11-card:last-of-type{transform-origin:84% 24%}" +
+      "#s11 .lane-3 .p11-card:first-of-type{transform-origin:16% 76%}" +
+      "#s11 .lane-3 .p11-card:last-of-type{transform-origin:84% 76%}" +
+      "#s11 .p11-card::before{content:'';position:absolute;left:0;top:0;width:0;height:3px;border-radius:10px 10px 0 0;background:linear-gradient(90deg,var(--navy),var(--gold));transition:width .52s var(--ease)}" +
       "#s11 .p11-card.is-on::before{width:100%}" +
-      "#s11 .p11-ic{flex:0 0 auto;width:58px;height:58px;display:flex;align-items:center;justify-content:center}" +
-      "#s11 .p11-ic img{max-width:58px;max-height:58px;width:auto;height:auto;display:block}" +
-      "#s11 .p11-t{margin:4px 0 0;font-size:17px;font-weight:700;color:var(--blue);letter-spacing:.01em;line-height:1.3;white-space:nowrap}" +
-      "#s11 .p11-n{display:inline-grid;place-items:center;width:16px;height:16px;margin-right:5px;border-radius:50%;background:rgba(190,151,72,.16);color:#8A6A22;font-family:var(--latin);font-size:11px;font-weight:400;line-height:1;vertical-align:2px}" +
-      "#s11 .p11-d{margin:4px 0 0;font-size:15px;line-height:1.44;color:var(--ink);letter-spacing:0}" +
-      "#s11 .p11-foot{position:absolute;left:1px;top:642px;display:flex;align-items:center;gap:12px;margin:0;font-size:14.5px;line-height:1.3;color:var(--muted);letter-spacing:.02em}" +
-      "#s11 .p11-dash{flex:0 0 auto;width:26px;height:2px;background:var(--gold)}",
+      /* 悬停聚光放大效果 */
+      "#s11 .p11-lanes:has(.p11-card:hover) .p11-card:not(:hover){opacity:.54}" +
+      "#s11 .p11-card:hover{z-index:40;transform:scale(1.28);border-color:var(--gold);background:#FFFFFF;box-shadow:0 28px 64px rgba(1,32,84,.26),0 0 0 2.5px rgba(190,151,72,.35)}" +
+      "#s11 .p11-card:hover::before{height:4px}" +
+      "#s11 .p11-card-top{display:flex;align-items:center;gap:11px}" +
+      "#s11 .p11-ic{flex:0 0 58px;width:58px;height:58px;border-radius:13px;display:grid;place-items:center;background:radial-gradient(120% 120% at 25% 18%,#FFFFFF 0%,#F2F6FC 85%,#E7EFF9 100%);border:1px solid rgba(1,56,149,.12);box-shadow:0 4px 12px rgba(1,40,104,.07);transition:transform .28s var(--ease),border-color .28s var(--ease)}" +
+      "#s11 .p11-card:hover .p11-ic{transform:scale(1.06);border-color:rgba(190,151,72,.55)}" +
+      "#s11 .p11-svg-ic{width:46px;height:46px;display:block;overflow:visible}" +
+      "#s11 .p11-meta{min-width:0;display:flex;flex-direction:column;gap:3px}" +
+      "#s11 .p11-step-no{font-family:var(--latin);font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--gold)}" +
+      "#s11 .p11-t{margin:0;font-size:22px;font-weight:700;color:var(--navy);line-height:1.22;white-space:nowrap;letter-spacing:.01em}" +
+      "#s11 .p11-d{margin:12px 0 0;padding-top:11px;border-top:1px solid rgba(213,221,228,.68);font-size:16px;line-height:1.54;color:#283C52;letter-spacing:.01em;text-align:left}" +
+      /* 步间流光箭头 */
+      "#s11 .p11-chev{flex:0 0 14px;display:flex;align-items:center;justify-content:center}" +
+      "#s11 .p11-chev i{width:8px;height:8px;border-top:2px solid var(--gold);border-right:2px solid var(--gold);transform:rotate(45deg);opacity:.85;animation:p11Chev 2.2s ease-in-out infinite}" +
+      /* 底部总结条 */
+      "#s11 .p11-summary{flex:0 0 46px;display:flex;align-items:center;gap:14px;padding:0 20px;background:#FFFFFF;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:6px;box-shadow:0 4px 14px rgba(19,43,71,.04)}" +
+      "#s11 .p11-sum-badge{flex:0 0 auto;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:#FFFFFF;background:var(--navy);padding:4px 12px;border-radius:99px}" +
+      "#s11 .p11-sum-txt{margin:0;font-size:14.5px;color:#394C62;letter-spacing:.01em}" +
+      "#s11 .p11-sum-txt b{color:var(--ink);font-weight:700}" +
+      "#s11 .p11-sum-txt i{font-style:normal;color:var(--gold);font-weight:700;margin:0 10px}" +
+      /* 15 枚图标专属微动效 */
+      "@keyframes p11Spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}" +
+      "@keyframes p11Slide{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}" +
+      "@keyframes p11Bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}" +
+      "@keyframes p11Float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3.5px)}}" +
+      "@keyframes p11Scan{0%,100%{transform:translateY(-8px);opacity:.55}50%{transform:translateY(8px);opacity:1}}" +
+      "@keyframes p11Pulse{0%,100%{transform:scale(.94);opacity:.78}50%{transform:scale(1.06);opacity:1}}" +
+      "@keyframes p11Radar{0%{transform:scale(.68);opacity:.85}100%{transform:scale(1.18);opacity:0}}" +
+      "@keyframes p11Clock{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}" +
+      "@keyframes p11Blink{0%,49%{opacity:1}50%,100%{opacity:.15}}" +
+      "@keyframes p11Up{0%,100%{transform:translateY(2px);opacity:.5}50%{transform:translateY(-2px);opacity:1}}" +
+      "@keyframes p11Bar{0%,100%{transform:scaleY(.82)}50%{transform:scaleY(1)}}" +
+      "@keyframes p11Chev{0%,100%{opacity:.45;transform:rotate(45deg) translate(0,0)}50%{opacity:1;transform:rotate(45deg) translate(1.5px,-1.5px)}}" +
+      "#s11 .p11-anim-spin{animation:p11Spin 7s linear infinite}" +
+      "#s11 .p11-anim-slide{animation:p11Slide 1.8s ease-in-out infinite}" +
+      "#s11 .p11-anim-bounce{animation:p11Bounce 1.5s ease-in-out infinite}" +
+      "#s11 .p11-anim-float{animation:p11Float 2.4s ease-in-out infinite}" +
+      "#s11 .p11-anim-scan{animation:p11Scan 2.0s ease-in-out infinite}" +
+      "#s11 .p11-anim-pulse{animation:p11Pulse 2.2s ease-in-out infinite}" +
+      "#s11 .p11-anim-radar{animation:p11Radar 2.2s ease-out infinite}" +
+      "#s11 .p11-anim-clock{animation:p11Clock 6s linear infinite}" +
+      "#s11 .p11-anim-blink{animation:p11Blink 1.1s steps(1) infinite}" +
+      "#s11 .p11-anim-up{animation:p11Up 1.8s ease-in-out infinite}" +
+      "#s11 .p11-anim-bar1{transform-box:fill-box;transform-origin:bottom;animation:p11Bar 2.1s ease-in-out infinite}" +
+      "#s11 .p11-anim-bar2{transform-box:fill-box;transform-origin:bottom;animation:p11Bar 2.1s .3s ease-in-out infinite}" +
+      "#s11 .p11-anim-bar3{transform-box:fill-box;transform-origin:bottom;animation:p11Bar 2.1s .6s ease-in-out infinite}" +
+      "body.no-motion #s11 .p11-svg-ic *,body.no-motion #s11 .p11-chev i{animation:none!important}" +
+      "@media (prefers-reduced-motion:reduce){#s11 .p11-svg-ic *,#s11 .p11-chev i{animation:none!important}}",
     motion: function (el, api) {
       if (api.reduced()) {
         revealAll(el);
         return null;
       }
-      return window.Flow.run(el, { step: 420, flowGap: 1100, tokenDuration: 900 });
+      return window.Flow.run(el, { step: 340, flowGap: 720, tokenDuration: 700 });
     }
   });
 

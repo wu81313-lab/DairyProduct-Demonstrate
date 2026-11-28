@@ -127,7 +127,7 @@ body.is-busy { cursor: progress; }
 
 .head-title {
   position: absolute;
-  left: 0; right: 0; top: 138px;
+  left: 0; right: 0; top: 158px;
   margin: 0;
   font-family: var(--sans);
   font-weight: 700;
@@ -138,17 +138,13 @@ body.is-busy { cursor: progress; }
 }
 
 .head-kicker {
-  position: absolute;
-  left: 0; right: 0; top: 214px;
-  font-size: 19px;
-  letter-spacing: .05em;
-  color: var(--muted);
+  display: none;
 }
 
 /* 英文/数字标记，用于标题左侧竖线 */
 .head-mark {
   position: absolute;
-  left: -26px; top: 141px;
+  left: -26px; top: 162px;
   width: 3px; height: 44px;
   background: var(--gold);
 }

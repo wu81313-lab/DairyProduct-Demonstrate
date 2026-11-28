@@ -108,7 +108,6 @@
         '<div class="head-rule"></div>' +
         (record.mark === false || record.hideTitle ? "" : '<div class="head-mark"></div>') +
         (record.hideTitle ? "" : '<h1 class="head-title">' + esc(record.title) + "</h1>") +
-        (record.kicker && !record.hideTitle ? '<p class="head-kicker">' + esc(record.kicker) + "</p>" : "") +
         "</div>" +
         '<div class="body">' + (record.html || "") + "</div>" +
         '<div class="foot">' +

@@ -104,7 +104,7 @@
       "#s03 .p03-hl .p03-d{color:rgba(252,250,244,.92)}"
   });
 
-  /* ---------------- P04 弥特部分乳品行业项目案例 ---------------- */
+  /* ---------------- P04 弥特部分乳品行业项目案例（品牌 Logo + 合作跨度可视化 + 交互筛选） ---------------- */
 
   var P04_KPIS = [
     { value: "20", suffix: "+", label: "乳品企业客户" },
@@ -112,17 +112,24 @@
     { value: "", suffix: "", label: "十多年合作跨度", text: "2014—2026" }
   ];
 
+  var P04_FILTERS = [
+    { id: "all", label: "全部客户", count: 10 },
+    { id: "group", label: "头部乳企与厂级追溯", count: 4 },
+    { id: "dairy", label: "液态奶与冻品营销", count: 3 },
+    { id: "global", label: "婴配奶粉与海外工厂", count: 3 }
+  ];
+
   var P04_CLIENTS = [
-    { name: "伊利", full: "内蒙古伊利实业集团", points: ["与 TTS 平台数据对接", "礼盒—箱—垛全链关联"], year: "2014—2026" },
-    { name: "蒙牛", full: "内蒙古蒙牛乳业（集团）股份有限公司", points: ["与 SAP / WMS / MID 对接", "厂级追溯平台建设"], year: "2023—2026" },
-    { name: "风行", full: "广州风行乳制品有限公司", points: ["液态奶防窜货", "扫码营销"], year: "2021—2026" },
-    { name: "天润", full: "新疆天润生物科技股份有限公司", points: ["人工包装产线追溯", "礼盒—箱—垛关联"], year: "2022—2023" },
-    { name: "纽奶乐", full: "新西兰纽奶乐乳业有限公司", points: ["婴幼儿奶粉防窜货", "扫码营销"], year: "2021—2026" },
-    { name: "越秀", full: "广州越秀乳业集团（辉山乳业）", points: ["覆盖越秀辉山乳业", "防窜货与质量追溯"], year: "2019—2026" },
-    { name: "NZ PURE", full: "New Zealand Pure Dairy Products Ltd", points: ["海外工厂现场实施", "SAP 对接与出库扫码"], year: "2023—2026" },
-    { name: "荷仕兰", full: "荷仕兰（中国）乳业有限公司", points: ["前序系统实施失败", "由弥特重新实施成功"], year: "2022—2024" },
-    { name: "新希望", full: "四川新希望乳业有限公司", points: ["5 条全自动化产线", "礼盒—箱—垛关联"], year: "2019—2024" },
-    { name: "五羊", full: "广东五羊冷冻食品有限公司", points: ["2 厂 5 线全链追溯", "冷冻食品防窜货"], year: "2016—2026" }
+    { name: "伊利", full: "内蒙古伊利实业集团", logo: "assets/img/logos/yili.png", cat: "group", tag: "12年长伴", accent: "#0072C6", start: 2014, end: 2026, active: true, points: ["与 TTS 平台数据对接", "礼盒—箱—垛全链关联"], year: "2014—2026" },
+    { name: "蒙牛", full: "内蒙古蒙牛乳业（集团）股份有限公司", logo: "assets/img/logos/mengniu.png", cat: "group", tag: "厂级平台", accent: "#00A651", start: 2023, end: 2026, active: true, points: ["与 SAP / WMS / MID 对接", "厂级追溯平台建设"], year: "2023—2026" },
+    { name: "风行", full: "广州风行乳制品有限公司", logo: "assets/img/logos/fengxing.png", cat: "dairy", tag: "液态奶营销", accent: "#E86C1F", start: 2021, end: 2026, active: true, points: ["液态奶防窜货", "扫码营销"], year: "2021—2026" },
+    { name: "天润", full: "新疆天润生物科技股份有限公司", logo: "assets/img/logos/tianrun.png", cat: "dairy", tag: "新疆标杆", accent: "#0052A8", start: 2022, end: 2023, active: false, points: ["人工包装产线追溯", "礼盒—箱—垛关联"], year: "2022—2023" },
+    { name: "纽奶乐", full: "新西兰纽奶乐乳业有限公司", logo: "assets/img/logos/newmilk.png", cat: "global", tag: "进口婴配", accent: "#1284D4", start: 2021, end: 2026, active: true, points: ["婴幼儿奶粉防窜货", "扫码营销"], year: "2021—2026" },
+    { name: "越秀", full: "广州越秀乳业集团（辉山乳业）", logo: "assets/img/logos/yuexiu.png", cat: "group", tag: "越秀辉山", accent: "#E88412", start: 2019, end: 2026, active: true, points: ["覆盖越秀辉山乳业", "防窜货与质量追溯"], year: "2019—2026" },
+    { name: "NZ PURE", full: "New Zealand Pure Dairy Products Ltd", logo: "assets/img/logos/nzpure.png", cat: "global", tag: "海外现场", accent: "#233245", start: 2023, end: 2026, active: true, points: ["海外工厂现场实施", "SAP 对接与出库扫码"], year: "2023—2026" },
+    { name: "荷仕兰", full: "荷仕兰（中国）乳业有限公司", logo: "assets/img/logos/hoeslandt.png", cat: "global", tag: "重塑成功", accent: "#2A3E99", start: 2022, end: 2024, active: false, points: ["前序系统实施失败", "由弥特重新实施成功"], year: "2022—2024" },
+    { name: "新希望", full: "四川新希望乳业有限公司", logo: "assets/img/logos/newhope.png", cat: "group", tag: "5条全自动线", accent: "#0098C8", start: 2019, end: 2024, active: false, points: ["5 条全自动化产线", "礼盒—箱—垛关联"], year: "2019—2024" },
+    { name: "五羊", full: "广东五羊冷冻食品有限公司", logo: "assets/img/logos/wuyang.png", cat: "dairy", tag: "10年合作", accent: "#D3242B", start: 2016, end: 2026, active: true, points: ["2 厂 5 线全链追溯", "冷冻食品防窜货"], year: "2016—2026" }
   ];
 
   slides.push({
@@ -130,56 +137,366 @@
     chapter: 1,
     layout: "case-grid",
     title: "弥特部分乳品行业项目案例",
-    kicker: "选取十家代表性乳品客户 · 覆盖产线赋码到厂级追溯",
+    kicker: "选取十家代表性乳品客户 · 覆盖产线赋码、防窜营销到海外厂级追溯",
     html:
       '<div class="p04">' +
-      '<div class="p04-kpis">' +
-      P04_KPIS.map(function (kpi, i) {
-        var head = kpi.value
-          ? '<span class="p04-kv" data-count-to="' + kpi.value + '" data-suffix="' + kpi.suffix + '">' + kpi.value + kpi.suffix + "</span>"
-          : '<span class="p04-kv p04-kv-range">' + kpi.text + "</span>";
-        return (
-          '<div class="p04-kpi" data-anim>' + head +
-          '<span class="p04-kl">' + kpi.label + "</span></div>"
-        );
-      }).join("") +
+      '<div class="p04-bar">' +
+        '<div class="p04-kpis">' +
+        P04_KPIS.map(function (kpi) {
+          var head = kpi.value
+            ? '<span class="p04-kv" data-count-to="' + kpi.value + '" data-suffix="' + kpi.suffix + '">' + kpi.value + kpi.suffix + "</span>"
+            : '<span class="p04-kv p04-kv-range">' + kpi.text + "</span>";
+          return '<div class="p04-kpi" data-anim>' + head + '<span class="p04-kl">' + kpi.label + "</span></div>";
+        }).join("") +
+        "</div>" +
+        '<div class="p04-filters" role="tablist" aria-label="客户分类筛选">' +
+        P04_FILTERS.map(function (f, fi) {
+          return '<button type="button" class="p04-flt' + (fi === 0 ? " is-on" : "") + '" data-flt="' + f.id + '">' + f.label + '<i>' + f.count + "</i></button>";
+        }).join("") +
+        "</div>" +
       "</div>" +
       '<div class="p04-grid">' +
-      P04_CLIENTS.map(function (c) {
+      P04_CLIENTS.map(function (c, idx) {
+        var leftPct = ((c.start - 2014) / 12 * 100).toFixed(1);
+        var widthPct = Math.max(12, ((c.end - c.start) / 12 * 100)).toFixed(1);
         return (
-          '<article class="p04-card" data-anim>' +
-          '<div class="p04-nm">' + c.name + "</div>" +
-          '<div class="p04-full">' + c.full + "</div>" +
-          '<div class="p04-rule"></div>' +
-          '<ul class="p04-pts">' + c.points.map(function (p) {
-            return "<li>" + p + "</li>";
-          }).join("") + "</ul>" +
-          '<div class="p04-yr">' + c.year + "</div>" +
+          '<article class="p04-card" data-anim data-cat="' + c.cat + '" style="--accent:' + c.accent + ';--ci:' + idx + '">' +
+            '<div class="p04-logo-box">' +
+              '<img class="p04-logo" src="' + c.logo + '" alt="' + c.name + ' Logo">' +
+            "</div>" +
+            '<div class="p04-head">' +
+              '<div class="p04-nm-row"><div class="p04-nm">' + c.name + '</div><span class="p04-tag">' + c.tag + "</span></div>" +
+              '<div class="p04-full" title="' + c.full + '">' + c.full + "</div>" +
+            "</div>" +
+            '<ul class="p04-pts">' + c.points.map(function (p) {
+              return "<li>" + p + "</li>";
+            }).join("") + "</ul>" +
+            '<div class="p04-foot">' +
+              '<div class="p04-span-track" aria-hidden="true"><span class="p04-span-fill" style="left:' + leftPct + '%;width:' + widthPct + '%"></span></div>' +
+              '<div class="p04-yr-row">' +
+                '<span class="p04-yr">' + c.year + "</span>" +
+                (c.active ? '<span class="p04-live"><i></i>持续合作</span>' : '<span class="p04-done">验收交付</span>') +
+              "</div>" +
+            "</div>" +
           "</article>"
         );
       }).join("") +
       "</div></div>",
     css:
-      "#s04 .p04{position:absolute;inset:0}" +
-      "#s04 .p04-kpis{position:absolute;left:0;right:0;top:0;height:92px;display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}" +
-      "#s04 .p04-kpi{display:flex;align-items:center;align-self:stretch;gap:12px;min-width:0}" +
-      "#s04 .p04-kpi+.p04-kpi{border-left:1px solid var(--line);padding-left:32px}" +
-      "#s04 .p04-kv{font-family:var(--latin);font-size:43px;line-height:1;color:var(--blue);letter-spacing:.01em;white-space:nowrap}" +
-      "#s04 .p04-kv-range{font-size:38px;letter-spacing:.02em}" +
-      "#s04 .p04-kl{font-size:16.5px;line-height:1.45;color:var(--muted);letter-spacing:.03em}" +
-      "#s04 .p04-grid{position:absolute;left:0;right:0;top:110px;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:1fr 1fr;gap:15px}" +
-      "#s04 .p04-card{position:relative;display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);padding:22px 19px 16px}" +
-      "#s04 .p04-card::before{content:'';position:absolute;left:0;top:0;width:100%;height:4px;background:var(--navy)}" +
-      "#s04 .p04-nm{font-size:27px;font-weight:700;line-height:1.15;color:var(--ink);letter-spacing:.01em}" +
-      "#s04 .p04-full{margin-top:7px;min-height:41px;font-size:14px;line-height:1.5;color:var(--muted)}" +
-      "#s04 .p04-rule{height:1px;background:var(--line);margin:9px 0 10px}" +
-      "#s04 .p04-pts{list-style:none;margin:0;padding:0}" +
-      "#s04 .p04-pts li{position:relative;padding-left:13px;font-size:16px;line-height:1.62;color:var(--ink)}" +
-      "#s04 .p04-pts li::before{content:'';position:absolute;left:0;top:10px;width:5px;height:5px;border-radius:50%;background:var(--gold)}" +
-      "#s04 .p04-yr{margin-top:auto;padding-top:8px;font-family:var(--latin);font-size:17px;letter-spacing:.02em;color:var(--blue)}"
+      "#s04 .p04{position:absolute;inset:0;display:flex;flex-direction:column;gap:18px}" +
+      /* 顶部指标与交互筛选栏 */
+      "#s04 .p04-bar{flex:0 0 80px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 24px;background:#FFFFFF;border:1px solid var(--line);border-left:4px solid var(--gold);box-shadow:0 6px 20px rgba(19,43,71,.04)}" +
+      "#s04 .p04-kpis{display:flex;align-items:center;gap:28px}" +
+      "#s04 .p04-kpi{display:flex;align-items:baseline;gap:10px}" +
+      "#s04 .p04-kpi+.p04-kpi{padding-left:28px;border-left:1px solid var(--line)}" +
+      "#s04 .p04-kv{font-family:var(--latin);font-size:38px;font-weight:700;line-height:1;color:var(--navy);letter-spacing:.01em;white-space:nowrap}" +
+      "#s04 .p04-kv-range{font-size:32px;letter-spacing:.02em}" +
+      "#s04 .p04-kl{font-size:15px;color:var(--muted);letter-spacing:.02em;white-space:nowrap}" +
+      "#s04 .p04-filters{display:flex;align-items:center;gap:8px}" +
+      "#s04 .p04-flt{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px;font-family:inherit;font-size:13.5px;font-weight:600;color:var(--ink);background:#F8F6F0;border:1px solid var(--line);border-radius:99px;cursor:pointer;transition:all .24s var(--ease)}" +
+      "#s04 .p04-flt i{font-style:normal;font-family:var(--latin);font-size:12px;color:var(--muted);background:rgba(19,43,71,.07);padding:1px 6px;border-radius:99px}" +
+      "#s04 .p04-flt:hover{border-color:var(--navy);color:var(--navy);background:#FFFFFF}" +
+      "#s04 .p04-flt.is-on{background:#013895;border-color:#013895;color:#FFFFFF;box-shadow:0 6px 16px rgba(1,56,149,.20)}" +
+      "#s04 .p04-flt.is-on i{background:rgba(255,255,255,.20);color:#F0CE86}" +
+      /* 5×2 品牌案例卡片墙 */
+      "#s04 .p04-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:1fr 1fr;gap:16px}" +
+      "#s04 .p04-card{position:relative;display:flex;flex-direction:column;background:#FFFFFF;border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 8px 22px rgba(19,43,71,.05);transition:transform .32s var(--ease),box-shadow .32s var(--ease),border-color .32s var(--ease),opacity .32s var(--ease)}" +
+      "#s04 .p04-card::before{content:'';position:absolute;left:0;top:0;right:0;height:3.5px;background:linear-gradient(90deg,var(--accent,var(--navy)),#BE9748);opacity:.92;z-index:2}" +
+      "#s04 .p04-card:hover{transform:translateY(-6px);border-color:rgba(190,151,72,.82);box-shadow:0 18px 36px rgba(1,40,104,.13)}" +
+      "#s04 .p04-card.is-dim{opacity:.24;transform:scale(.97);filter:grayscale(.65)}" +
+      "#s04 .p04-card.is-hit{border-color:var(--gold);box-shadow:0 14px 32px rgba(1,56,149,.12)}" +
+      /* Logo 展示台（纯净无遮挡） */
+      "#s04 .p04-logo-box{position:relative;height:80px;display:flex;align-items:center;justify-content:center;padding:14px 20px 10px;background:radial-gradient(85% 95% at 50% 45%,#FFFFFF 0%,#F7FAFD 78%,#EEF3F9 100%);border-bottom:1px solid rgba(213,221,228,.7)}" +
+      "#s04 .p04-logo{max-height:54px;max-width:86%;width:auto;height:auto;object-fit:contain;display:block;transition:transform .34s var(--ease)}" +
+      "#s04 .p04-card:hover .p04-logo{transform:scale(1.07)}" +
+      /* 品牌名与亮点 */
+      "#s04 .p04-head{padding:11px 16px 6px}" +
+      "#s04 .p04-nm-row{display:flex;align-items:center;justify-content:space-between;gap:8px}" +
+      "#s04 .p04-nm{font-size:18.5px;font-weight:700;line-height:1.2;color:var(--ink);letter-spacing:.02em}" +
+      "#s04 .p04-tag{flex:0 0 auto;font-size:11.5px;font-weight:700;letter-spacing:.03em;color:var(--navy);background:rgba(1,56,149,.07);border:1px solid rgba(1,56,149,.16);padding:2px 8px;border-radius:99px}" +
+      "#s04 .p04-full{margin-top:3px;font-size:12.5px;line-height:1.35;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+      "#s04 .p04-pts{list-style:none;margin:4px 0 0;padding:0 16px;display:flex;flex-direction:column;gap:4px}" +
+      "#s04 .p04-pts li{position:relative;padding-left:13px;font-size:14.5px;line-height:1.48;color:#273B52}" +
+      "#s04 .p04-pts li::before{content:'';position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:1px;transform:rotate(45deg);background:var(--gold)}" +
+      /* 底部合作周期可视化时间轴 */
+      "#s04 .p04-foot{margin-top:auto;padding:10px 16px 12px;background:#FCFBF8;border-top:1px solid rgba(213,221,228,.55)}" +
+      "#s04 .p04-span-track{position:relative;height:4px;border-radius:99px;background:#E5ECF4;overflow:hidden;margin-bottom:7px}" +
+      "#s04 .p04-span-fill{position:absolute;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,var(--navy),#BE9748)}" +
+      "#s04 .p04-yr-row{display:flex;align-items:center;justify-content:space-between;gap:8px}" +
+      "#s04 .p04-yr{font-family:var(--latin);font-size:14.5px;font-weight:700;letter-spacing:.03em;color:var(--navy)}" +
+      "#s04 .p04-live{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:#15803D}" +
+      "@keyframes p04Live{0%,100%{box-shadow:0 0 0 0 rgba(22,163,74,.45)}60%{box-shadow:0 0 0 5px rgba(22,163,74,0)}}" +
+      "#s04 .p04-live i{width:6px;height:6px;border-radius:50%;background:#16A34A;animation:p04Live 2.2s ease-out infinite}" +
+      "#s04 .p04-done{font-size:11.5px;color:var(--muted)}" +
+      "body.no-motion #s04 .p04-live i{animation:none}",
+    motion: function (el) {
+      if (el.dataset.p04Bound) return null;
+      el.dataset.p04Bound = "1";
+      var flts = Array.prototype.slice.call(el.querySelectorAll("[data-flt]"));
+      var cards = Array.prototype.slice.call(el.querySelectorAll(".p04-card"));
+      flts.forEach(function (btn) {
+        btn.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          var target = btn.getAttribute("data-flt");
+          flts.forEach(function (b) { b.classList.toggle("is-on", b === btn); });
+          cards.forEach(function (card) {
+            var match = target === "all" || card.getAttribute("data-cat") === target;
+            card.classList.toggle("is-dim", !match);
+            card.classList.toggle("is-hit", target !== "all" && match);
+          });
+        });
+      });
+      return null;
+    }
   });
 
-  /* ---------------- P07 整体项目的组成（Flow 动态构建） ---------------- */
+  /* ---------------- P07 整体项目的组成（Flow 动态构建 + 2.5D 生动微动效图标） ---------------- */
+
+  var P07_ICONS = {
+    factory:
+      '<svg class="p07-ico-svg p07-ico-factory" viewBox="0 0 112 112" fill="none">' +
+        '<defs>' +
+          '<linearGradient id="pf-wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#E3ECF6"/></linearGradient>' +
+          '<linearGradient id="pf-navy" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1458BF"/><stop offset="100%" stop-color="#013080"/></linearGradient>' +
+          '<linearGradient id="pf-silo" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#CBD8E8"/><stop offset="45%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#9EB4CD"/></linearGradient>' +
+          '<linearGradient id="pf-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F2D086"/><stop offset="100%" stop-color="#BE9748"/></linearGradient>' +
+        '</defs>' +
+        /* 地面柔影 */
+        '<ellipse cx="56" cy="96" rx="44" ry="9" fill="#013895" opacity=".10"/>' +
+        /* 柔和蒸汽微动效 */
+        '<g class="p07-steam">' +
+          '<circle cx="29" cy="22" r="4.5" fill="#DCE8F8" opacity=".85"/>' +
+          '<circle cx="34" cy="14" r="3.2" fill="#E8F1FC" opacity=".65"/>' +
+        '</g>' +
+        /* 左侧不锈钢储奶罐 */
+        '<rect x="19" y="34" width="18" height="48" rx="4" fill="url(#pf-silo)" stroke="#7F99B8" stroke-width="1.4"/>' +
+        '<path d="M19 37 C19 30 37 30 37 37 Z" fill="#E9F1FA" stroke="#7F99B8" stroke-width="1.3"/>' +
+        '<rect x="19" y="48" width="18" height="4" fill="#0A4BA8" opacity=".85"/>' +
+        '<path d="M37 44 H44" stroke="#7F99B8" stroke-width="2.6" stroke-linecap="round"/>' +
+        /* 主智能厂房（锯齿天窗+深蓝檐口） */
+        '<path d="M40 46 L54 34 V46 L68 34 V46 L82 34 V46 L94 46 V86 H40 Z" fill="url(#pf-wall)" stroke="#013895" stroke-width="1.6" stroke-linejoin="round"/>' +
+        '<path d="M40 46 L54 34 V46 L68 34 V46 L82 34 V46 H94 V51 H40 Z" fill="url(#pf-navy)"/>' +
+        '<rect x="40" y="51" width="54" height="2.6" fill="url(#pf-gold)"/>' +
+        /* 玻璃幕墙 */
+        '<rect x="46" y="58" width="17" height="12" rx="2" fill="#B8D6F8" stroke="#013895" stroke-width="1.2"/>' +
+        '<path d="M54.5 58 V70 M46 64 H63" stroke="#FFFFFF" stroke-width="1" opacity=".8"/>' +
+        /* 敞开产线月台与动态扫码光束 */
+        '<rect x="68" y="59" width="21" height="27" rx="2" fill="#0B2D66"/>' +
+        '<rect x="70" y="61" width="17" height="6" fill="#D5E3F4" opacity=".85"/>' +
+        '<rect x="73" y="75" width="11" height="9" rx="1.5" fill="url(#pf-gold)" stroke="#8A6520" stroke-width="1"/>' +
+        '<line class="p07-scanbar" x1="70" y1="73" x2="87" y2="73" stroke="#4EE8B2" stroke-width="2.2" stroke-linecap="round"/>' +
+        /* 基座 */
+        '<rect x="15" y="84" width="82" height="6" rx="3" fill="#013895"/>' +
+      '</svg>',
+
+    ipc:
+      '<svg class="p07-ico-svg p07-ico-ipc" viewBox="0 0 112 112" fill="none">' +
+        '<defs>' +
+          '<linearGradient id="pi-scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0E4DB0"/><stop offset="100%" stop-color="#041F52"/></linearGradient>' +
+          '<linearGradient id="pi-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#DCE6F2"/></linearGradient>' +
+          '<linearGradient id="pi-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F5D78E"/><stop offset="100%" stop-color="#BE9748"/></linearGradient>' +
+        '</defs>' +
+        '<ellipse cx="56" cy="97" rx="40" ry="8" fill="#013895" opacity=".10"/>' +
+        /* 工控机机身 */
+        '<rect x="18" y="18" width="56" height="44" rx="6" fill="url(#pi-body)" stroke="#013895" stroke-width="1.8"/>' +
+        '<rect x="23" y="23" width="46" height="31" rx="3" fill="url(#pi-scr)"/>' +
+        /* 屏内微二维码与动态激光扫描线 */
+        '<g fill="#FFFFFF" opacity=".92">' +
+          '<rect x="29" y="28" width="8" height="8" rx="1"/><rect x="31" y="30" width="4" height="4" fill="#0E4DB0"/>' +
+          '<rect x="41" y="28" width="8" height="8" rx="1"/><rect x="43" y="30" width="4" height="4" fill="#0E4DB0"/>' +
+          '<rect x="29" y="40" width="8" height="8" rx="1"/><rect x="31" y="42" width="4" height="4" fill="#0E4DB0"/>' +
+          '<rect x="41" y="40" width="3.5" height="3.5"/><rect x="46" y="40" width="3.5" height="3.5"/>' +
+          '<rect x="41" y="45" width="3.5" height="3.5"/><rect x="46" y="45" width="3.5" height="3.5"/>' +
+        '</g>' +
+        '<rect x="54" y="29" width="11" height="3" rx="1.5" fill="#F0CE86"/>' +
+        '<rect x="54" y="35" width="8" height="2.5" rx="1.2" fill="#8CC4FF" opacity=".8"/>' +
+        '<rect x="54" y="41" width="10" height="2.5" rx="1.2" fill="#8CC4FF" opacity=".6"/>' +
+        '<line class="p07-scanbar" x1="25" y1="38" x2="67" y2="38" stroke="#4EE8B2" stroke-width="2" stroke-linecap="round"/>' +
+        /* 工控底座 */
+        '<path d="M36 62 H56 L60 72 H32 Z" fill="#C7D6E8" stroke="#013895" stroke-width="1.5"/>' +
+        '<rect x="24" y="72" width="44" height="6" rx="3" fill="#013895"/>' +
+        /* 右侧 UV 激光打码喷头 + 动态金光束 + 蓝瓶盖 */
+        '<path d="M74 34 H87 V50 H80 V39 H74 Z" fill="#013895"/>' +
+        '<rect x="78" y="49" width="11" height="9" rx="2" fill="url(#pi-gold)" stroke="#8A6520" stroke-width="1.2"/>' +
+        '<polygon class="p07-laser" points="83.5,58 76,77 91,77" fill="#F0CE86" opacity=".55"/>' +
+        '<ellipse cx="83.5" cy="83" rx="13" ry="5" fill="#0B4BB2" stroke="#012E78" stroke-width="1.4"/>' +
+        '<path d="M70.5 76 V83 C70.5 86 96.5 86 96.5 83 V76 Z" fill="#0E56C0" stroke="#012E78" stroke-width="1.4"/>' +
+        '<ellipse cx="83.5" cy="76" rx="13" ry="4.5" fill="#2A75E3" stroke="#012E78" stroke-width="1.2"/>' +
+        '<rect x="79.5" y="74.2" width="8" height="3.6" rx=".8" fill="#FFFFFF"/>' +
+      '</svg>',
+
+    consumer:
+      '<svg class="p07-ico-svg p07-ico-person" viewBox="0 0 96 96" fill="none">' +
+        '<defs>' +
+          '<linearGradient id="pc-coat" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E58454"/><stop offset="100%" stop-color="#C2592B"/></linearGradient>' +
+          '<linearGradient id="pc-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F6D88E"/><stop offset="100%" stop-color="#C4963D"/></linearGradient>' +
+        '</defs>' +
+        '<ellipse cx="46" cy="84" rx="28" ry="6" fill="#013895" opacity=".10"/>' +
+        /* 头部与发型 */
+        '<circle cx="42" cy="28" r="12" fill="#FAD7BE" stroke="#C79270" stroke-width="1.4"/>' +
+        '<path d="M30 27 C30 16 54 16 54 27 C50 21 34 21 30 27 Z" fill="#2B211B"/>' +
+        '<circle cx="38.5" cy="29" r="1.4" fill="#2B211B"/><circle cx="45.5" cy="29" r="1.4" fill="#2B211B"/>' +
+        '<path d="M39.5 33.5 Q42 36 44.5 33.5" stroke="#B86B4B" stroke-width="1.5" stroke-linecap="round"/>' +
+        /* 身体与服饰 */
+        '<path d="M23 76 C23 53 31 44 42 44 C53 44 61 53 61 76 Z" fill="url(#pc-coat)"/>' +
+        '<path d="M36 44 L42 54 L48 44 Z" fill="#FFF8EE"/>' +
+        /* 举起的扫码手机 */
+        '<rect x="57" y="42" width="16" height="27" rx="3.5" fill="#0D2447" stroke="#013895" stroke-width="1.4"/>' +
+        '<rect x="59.5" y="45.5" width="11" height="20" rx="1.5" fill="#EBF4FF"/>' +
+        '<rect x="61.5" y="49" width="7" height="7" rx="1" fill="#0A4BA8"/>' +
+        '<rect x="62" y="59" width="6" height="2.5" rx="1" fill="#BE9748"/>' +
+        /* 漂浮红包奖励气泡（生动微浮动） */
+        '<g class="p07-float">' +
+          '<rect x="62" y="14" width="22" height="22" rx="6" fill="url(#pc-gold)" stroke="#FFFFFF" stroke-width="1.6"/>' +
+          '<text x="73" y="29" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700" font-family="sans-serif">¥</text>' +
+        '</g>' +
+      '</svg>',
+
+    store:
+      '<svg class="p07-ico-svg p07-ico-store" viewBox="0 0 96 96" fill="none">' +
+        '<defs>' +
+          '<linearGradient id="ps-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#E8F0F9"/></linearGradient>' +
+          '<linearGradient id="ps-win" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFF5D9"/><stop offset="100%" stop-color="#F7DC9E"/></linearGradient>' +
+        '</defs>' +
+        '<ellipse cx="48" cy="84" rx="34" ry="6.5" fill="#013895" opacity=".11"/>' +
+        /* 门店主体 */
+        '<rect x="19" y="34" width="58" height="46" rx="4" fill="url(#ps-wall)" stroke="#013895" stroke-width="1.7"/>' +
+        /* 暖光橱窗与陈列小奶瓶 */
+        '<rect class="p07-glow" x="42" y="46" width="29" height="24" rx="2.5" fill="url(#ps-win)" stroke="#013895" stroke-width="1.4"/>' +
+        '<rect x="46" y="57" width="5" height="10" rx="2" fill="#FFFFFF" stroke="#0A4BA8" stroke-width="1"/>' +
+        '<rect x="54" y="57" width="5" height="10" rx="2" fill="#FFFFFF" stroke="#0A4BA8" stroke-width="1"/>' +
+        '<rect x="62" y="57" width="5" height="10" rx="2" fill="#FFFFFF" stroke="#0A4BA8" stroke-width="1"/>' +
+        /* 蓝门与金把手 */
+        '<rect x="24" y="48" width="14" height="32" rx="2" fill="#0A4BA8"/>' +
+        '<rect x="27" y="52" width="8" height="11" rx="1" fill="#DCEBFF"/>' +
+        '<circle cx="35.5" cy="65" r="1.5" fill="#F0CE86"/>' +
+        /* 立体蓝白条纹遮阳篷 */
+        '<path d="M14 34 L20 20 H76 L82 34 Z" fill="#013895"/>' +
+        '<path d="M26 20 L22 34 H33 L35 20 Z M47 20 L46 34 H56 L55 20 Z M67 20 L69 34 H79 L74 20 Z" fill="#FFFFFF" opacity=".92"/>' +
+        '<path d="M14 34 Q19 41 25 34 Q31 41 37 34 Q42 41 48 34 Q54 41 60 34 Q66 41 71 34 Q77 41 82 34" fill="#013895" stroke="#013895" stroke-width="1.2"/>' +
+        /* 顶部金色招牌标 */
+        '<rect x="33" y="13" width="30" height="7" rx="3.5" fill="#BE9748"/>' +
+        '<rect x="15" y="79" width="66" height="5" rx="2.5" fill="#013895"/>' +
+      '</svg>',
+
+    promoter:
+      '<svg class="p07-ico-svg p07-ico-person" viewBox="0 0 96 96" fill="none">' +
+        '<defs>' +
+          '<linearGradient id="pp-vest" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1762D4"/><stop offset="100%" stop-color="#01358C"/></linearGradient>' +
+        '</defs>' +
+        '<ellipse cx="46" cy="84" rx="28" ry="6" fill="#013895" opacity=".10"/>' +
+        /* 头部 */
+        '<circle cx="44" cy="28" r="12" fill="#FAD7BE" stroke="#C79270" stroke-width="1.4"/>' +
+        '<path d="M31 28 C31 15 57 15 57 28 C53 20 35 20 31 28 Z" fill="#231D1A"/>' +
+        '<circle cx="40.5" cy="29" r="1.4" fill="#231D1A"/><circle cx="47.5" cy="29" r="1.4" fill="#231D1A"/>' +
+        '<path d="M41.5 33.5 Q44 36 46.5 33.5" stroke="#B86B4B" stroke-width="1.5" stroke-linecap="round"/>' +
+        /* 蓝马甲 + 白衬衫 + 金工牌 */
+        '<path d="M25 76 C25 53 33 44 44 44 C55 44 63 53 63 76 Z" fill="url(#pp-vest)"/>' +
+        '<path d="M38 44 L44 58 L50 44 Z" fill="#FFFFFF"/>' +
+        '<rect x="48" y="57" width="9" height="11" rx="2" fill="#F0CE86" stroke="#FFFFFF" stroke-width="1.2"/>' +
+        /* 手持奶瓶 */
+        '<rect x="19" y="51" width="11" height="20" rx="4" fill="#FFFFFF" stroke="#013895" stroke-width="1.5"/>' +
+        '<rect x="21" y="47" width="7" height="4.5" rx="1.5" fill="#0A4BA8"/>' +
+        '<rect x="21" y="57" width="7" height="7" rx="1" fill="#0A4BA8" opacity=".85"/>' +
+        /* 审核生效绿勾微脉冲徽章 */
+        '<g class="p07-float">' +
+          '<circle cx="71" cy="25" r="11" fill="#16A34A" stroke="#FFFFFF" stroke-width="2"/>' +
+          '<path d="M66 25 L69.5 28.5 L76.5 21.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '</g>' +
+      '</svg>',
+
+    dealer:
+      '<svg class="p07-ico-svg p07-ico-person" viewBox="0 0 96 96" fill="none">' +
+        '<defs>' +
+          '<linearGradient id="pd-suit" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#224578"/><stop offset="100%" stop-color="#0E264A"/></linearGradient>' +
+        '</defs>' +
+        '<ellipse cx="48" cy="84" rx="28" ry="6" fill="#013895" opacity=".10"/>' +
+        /* 头部 */
+        '<circle cx="44" cy="28" r="12" fill="#F6D1B6" stroke="#C5916E" stroke-width="1.4"/>' +
+        '<path d="M32 26 C32 15 56 15 56 26 C51 21 37 21 32 26 Z" fill="#1B1E24"/>' +
+        '<circle cx="40.5" cy="29" r="1.4" fill="#1B1E24"/><circle cx="47.5" cy="29" r="1.4" fill="#1B1E24"/>' +
+        '<path d="M41.5 34 Q44 35.8 46.5 34" stroke="#B86B4B" stroke-width="1.4" stroke-linecap="round"/>' +
+        /* 西装 + 白衬衫 + 金领带 */
+        '<path d="M24 76 C24 53 33 44 44 44 C55 44 64 53 64 76 Z" fill="url(#pd-suit)"/>' +
+        '<path d="M38 44 L44 59 L50 44 Z" fill="#FFFFFF"/>' +
+        '<path d="M44 47 L41.5 55 L44 62 L46.5 55 Z" fill="#D8AF5A"/>' +
+        /* 右下小货箱与无线同步波 */
+        '<rect x="57" y="54" width="21" height="19" rx="3" fill="#D6AD7E" stroke="#8C6233" stroke-width="1.4"/>' +
+        '<rect x="62" y="60" width="11" height="9" rx="1.2" fill="#FFFFFF"/>' +
+        '<rect x="64.5" y="62.2" width="6" height="4.8" fill="#013895"/>' +
+        '<g class="p07-pulse" stroke="#BE9748" stroke-width="2" stroke-linecap="round">' +
+          '<path d="M63 45 Q68 40 73 45" fill="none"/>' +
+          '<path d="M60 40 Q68 33 76 40" fill="none" opacity=".6"/>' +
+        '</g>' +
+      '</svg>',
+
+    truck:
+      '<svg class="p07-ico-svg p07-ico-truck" viewBox="0 0 124 96" fill="none">' +
+        '<defs>' +
+          '<linearGradient id="pt-box" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#E4EDF7"/></linearGradient>' +
+          '<linearGradient id="pt-cab" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1760CE"/><stop offset="100%" stop-color="#013388"/></linearGradient>' +
+          '<linearGradient id="pt-gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#F2CE82"/><stop offset="100%" stop-color="#BE9748"/></linearGradient>' +
+        '</defs>' +
+        '<ellipse cx="64" cy="83" rx="46" ry="6.5" fill="#013895" opacity=".11"/>' +
+        /* 速度流光线条 */
+        '<g class="p07-speed" stroke="#BE9748" stroke-width="2.2" stroke-linecap="round">' +
+          '<line x1="6" y1="36" x2="18" y2="36"/>' +
+          '<line x1="2" y1="47" x2="15" y2="47" opacity=".7"/>' +
+          '<line x1="9" y1="58" x2="19" y2="58" opacity=".45"/>' +
+        '</g>' +
+        /* 车身整体微弹跳 */
+        '<g class="p07-truck-body">' +
+          /* 冷藏货箱 */
+          '<rect x="22" y="22" width="56" height="44" rx="5" fill="url(#pt-box)" stroke="#013895" stroke-width="1.8"/>' +
+          '<rect x="22" y="32" width="56" height="12" fill="#013895"/>' +
+          '<rect x="22" y="44" width="56" height="3.2" fill="url(#pt-gold)"/>' +
+          /* 货箱二维码标 */
+          '<rect x="58" y="27" width="15" height="15" rx="2" fill="#FFFFFF"/>' +
+          '<rect x="61" y="30" width="9" height="9" fill="#013895"/>' +
+          '<rect x="28" y="36" width="24" height="3.5" rx="1.7" fill="#FFFFFF" opacity=".9"/>' +
+          /* 驾驶室 */
+          '<path d="M78 33 H96 C100 33 103 36 105 40 L110 51 C111 53 112 55 112 58 V66 H78 Z" fill="url(#pt-cab)" stroke="#012B70" stroke-width="1.6" stroke-linejoin="round"/>' +
+          '<path d="M84 38 H96 C99 38 101 40 102.5 43 L105.5 49 H84 Z" fill="#C9E2FF"/>' +
+          '<rect x="107" y="57" width="4.5" height="4" rx="1" fill="#FDE68A"/>' +
+          /* 顶部无线扫码信号波 */
+          '<g class="p07-pulse" stroke="#BE9748" stroke-width="2" stroke-linecap="round">' +
+            '<path d="M44 16 Q50 11 56 16" fill="none"/>' +
+            '<path d="M40 11 Q50 4 60 11" fill="none" opacity=".55"/>' +
+          '</g>' +
+        '</g>' +
+        /* 双合金车轮 */
+        '<g><circle cx="40" cy="69" r="10.5" fill="#1C2838"/><circle cx="40" cy="69" r="5" fill="#DCE5EF"/><circle cx="40" cy="69" r="2" fill="#013895"/></g>' +
+        '<g><circle cx="94" cy="69" r="10.5" fill="#1C2838"/><circle cx="94" cy="69" r="5" fill="#DCE5EF"/><circle cx="94" cy="69" r="2" fill="#013895"/></g>' +
+      '</svg>',
+
+    warehouse:
+      '<svg class="p07-ico-svg p07-ico-wh" viewBox="0 0 112 104" fill="none">' +
+        '<defs>' +
+          '<linearGradient id="pw-roof" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1458BF"/><stop offset="100%" stop-color="#012E7A"/></linearGradient>' +
+          '<linearGradient id="pw-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#E4EDF6"/></linearGradient>' +
+          '<linearGradient id="pw-box" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E4BF8E"/><stop offset="100%" stop-color="#C2915B"/></linearGradient>' +
+        '</defs>' +
+        '<ellipse cx="56" cy="90" rx="44" ry="8" fill="#013895" opacity=".10"/>' +
+        /* 建筑墙体与人字屋顶 */
+        '<path d="M18 42 L56 18 L94 42 V84 H18 Z" fill="url(#pw-wall)" stroke="#013895" stroke-width="1.8" stroke-linejoin="round"/>' +
+        '<path d="M11 44 L56 14 L101 44 L95 49 L56 24 L17 49 Z" fill="url(#pw-roof)"/>' +
+        '<path d="M17 49 L56 24 L95 49" stroke="#E8C27A" stroke-width="2.6" fill="none"/>' +
+        /* 敞开卷帘仓门 + 内部整齐堆码纸箱 */
+        '<rect x="30" y="45" width="52" height="39" rx="3" fill="#0B2959"/>' +
+        '<rect x="32" y="47" width="48" height="6" fill="#D5E2F2" opacity=".88"/>' +
+        /* 托盘 + 3 个立体纸箱 */
+        '<rect x="34" y="79" width="44" height="4" rx="1" fill="#A67640"/>' +
+        '<rect x="36" y="65" width="18" height="14" rx="2" fill="url(#pw-box)" stroke="#8B5F2E" stroke-width="1.2"/>' +
+        '<rect x="57" y="65" width="18" height="14" rx="2" fill="url(#pw-box)" stroke="#8B5F2E" stroke-width="1.2"/>' +
+        '<rect x="46" y="53" width="18" height="13" rx="2" fill="url(#pw-box)" stroke="#8B5F2E" stroke-width="1.2"/>' +
+        '<rect x="41" y="69" width="8" height="6" rx=".8" fill="#FFFFFF"/>' +
+        '<rect x="62" y="69" width="8" height="6" rx=".8" fill="#FFFFFF"/>' +
+        '<rect x="51" y="56.5" width="8" height="5.5" rx=".8" fill="#FFFFFF"/>' +
+        /* 仓顶柔和状态灯 */
+        '<circle class="p07-pulse" cx="56" cy="34" r="4" fill="#F0CE86"/>' +
+        '<rect x="14" y="83" width="84" height="5.5" rx="2.7" fill="#013895"/>' +
+      '</svg>'
+  };
 
   slides.push({
     page: 7,
@@ -192,40 +509,40 @@
       '<svg class="p07-svg" viewBox="0 0 1732 665" aria-hidden="true">' +
       '<defs><marker id="p07arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">' +
       '<path d="M0 0 L10 5 L0 10 Z" fill="#BE9748"></path></marker></defs>' +
-      '<path data-fp="1" d="M196 100 H340"></path>' +
-      '<path data-fp="2" d="M202 441 H340"></path>' +
+      '<path data-fp="1" d="M210 100 H340"></path>' +
+      '<path data-fp="2" d="M210 441 H340"></path>' +
       '<path data-fp="2" d="M340 100 V441"></path>' +
       '<path data-fp="3" marker-end="url(#p07arw)" d="M340 320 H374"></path>' +
-      '<path data-fp="7" marker-end="url(#p07arw)" d="M815 252 V296"></path>' +
-      '<path data-fp="8" marker-end="url(#p07arw)" d="M815 48 V90"></path>' +
-      '<path data-fp="9" d="M1252 320 H1272"></path>' +
-      '<path data-fp="9" d="M1272 120 V392"></path>' +
-      '<path data-fp="9" marker-end="url(#p07arw)" d="M1272 120 H1455"></path>' +
-      '<path data-fp="10" marker-end="url(#p07arw)" d="M1272 392 H1455"></path>' +
-      '<path data-ftrack="10" d="M196 100 H340 V320 H1272 V120 H1455"></path>' +
+      '<path data-fp="7" marker-end="url(#p07arw)" d="M815 256 V296"></path>' +
+      '<path data-fp="8" marker-end="url(#p07arw)" d="M815 48 V88"></path>' +
+      '<path data-fp="9" d="M1252 320 H1282"></path>' +
+      '<path data-fp="9" d="M1282 146 V422"></path>' +
+      '<path data-fp="9" marker-end="url(#p07arw)" d="M1282 146 H1436"></path>' +
+      '<path data-fp="10" marker-end="url(#p07arw)" d="M1282 422 H1436"></path>' +
+      '<path data-ftrack="10" d="M210 100 H340 V320 H1282 V146 H1436"></path>' +
       "</svg>" +
       '<div class="p07-token" data-ftoken></div>' +
       '<div class="p07-plat" data-fhold><span class="p07-plat-brand">弥特</span></div>' +
-      '<div class="p07-up p07-up1" data-fs="1"><img src="assets/media/image18.png" alt="生产工厂">' +
+      '<div class="p07-up p07-up1" data-fs="1"><div class="p07-ico-card p07-ico-lg">' + P07_ICONS.factory + '</div>' +
       '<div class="t">生产工厂</div><div class="s">包装采集关联系统</div></div>' +
-      '<div class="p07-up p07-up2" data-fs="2"><img src="assets/media/image41.png" alt="包材商">' +
+      '<div class="p07-up p07-up2" data-fs="2"><div class="p07-ico-card p07-ico-lg">' + P07_ICONS.ipc + '</div>' +
       '<div class="t">包材商</div><div class="s">包材赋码系统</div></div>' +
       '<div class="p07-sys p07-sys1" data-fs="3"><b>产品追溯系统</b><span>PTS</span></div>' +
       '<div class="p07-sys p07-sys2" data-fs="4"><b>数字促销系统</b><span>DPS</span></div>' +
       '<div class="p07-sys p07-sys3" data-fs="5"><b>渠道物流系统</b><span>DWMS</span></div>' +
       '<div class="p07-plat-name" data-fs="6">一物一码数字化追溯营销平台</div>' +
       '<div class="p07-ends" data-fs="7">' +
-      '<div class="p07-end"><div class="t">消费者</div><img src="assets/media/image38.png" alt="消费者"></div>' +
-      '<div class="p07-end"><div class="t">终端</div><img src="assets/media/image37.png" alt="终端"></div>' +
-      '<div class="p07-end"><div class="t">促销员</div><img src="assets/media/image39.png" alt="促销员"></div>' +
-      '<div class="p07-end"><div class="t">经销商</div><img src="assets/media/image40.png" alt="经销商"></div>' +
+      '<div class="p07-end"><div class="t">消费者</div><div class="p07-ico-card p07-ico-sm">' + P07_ICONS.consumer + '</div></div>' +
+      '<div class="p07-end"><div class="t">终端</div><div class="p07-ico-card p07-ico-sm">' + P07_ICONS.store + '</div></div>' +
+      '<div class="p07-end"><div class="t">促销员</div><div class="p07-ico-card p07-ico-sm">' + P07_ICONS.promoter + '</div></div>' +
+      '<div class="p07-end"><div class="t">经销商</div><div class="p07-ico-card p07-ico-sm">' + P07_ICONS.dealer + '</div></div>' +
       "</div>" +
       '<div class="p07-apps" data-fs="8"><span class="p07-app">稽查小程序</span><span class="p07-app">数字化营销小程序</span></div>' +
       '<div class="p07-down p07-down1" data-fs="9"><span class="p07-app p07-app2">渠道发货小程序</span>' +
-      '<div class="t">经销商-终端</div><img src="assets/media/image36.png" alt="经销商与终端">' +
+      '<div class="t">经销商-终端</div><div class="p07-ico-card p07-ico-wide">' + P07_ICONS.truck + '</div>' +
       '<div class="d">经销商小程序扫码收货</div></div>' +
       '<div class="p07-down p07-down2" data-fs="10"><div class="t">工厂仓库</div>' +
-      '<img src="assets/media/image35.png" alt="工厂仓库">' +
+      '<div class="p07-ico-card p07-ico-lg">' + P07_ICONS.warehouse + '</div>' +
       '<div class="p07-note">仓库不扫码发货，采用一级经销商扫码收货的方式</div></div>' +
       "</div>",
     css:
@@ -241,27 +558,52 @@
       "#s07 .p07-sys b{font-size:22px;font-weight:700;color:var(--blue);letter-spacing:.02em}" +
       "#s07 .p07-sys span{font-family:var(--latin);font-size:19px;letter-spacing:.2em;color:var(--gold)}" +
       "#s07 .p07-plat-name{position:absolute;left:380px;top:536px;width:870px;text-align:center;font-size:37px;font-weight:700;letter-spacing:.07em;color:var(--paper);z-index:3}" +
-      "#s07 .p07-up{position:absolute;left:0;width:300px;height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:3}" +
-      "#s07 .p07-up1{top:40px}" +
-      "#s07 .p07-up2{top:380px}" +
-      "#s07 .p07-up img{height:74px;width:auto;display:block;margin-bottom:9px}" +
-      "#s07 .p07-up .t{font-size:22px;font-weight:700;color:var(--ink);letter-spacing:.04em}" +
-      "#s07 .p07-up .s{margin-top:8px;font-size:17px;font-weight:700;color:var(--blue);letter-spacing:.02em}" +
-      "#s07 .p07-ends{position:absolute;left:380px;top:96px;width:870px;height:154px;display:flex;align-items:flex-start;z-index:3}" +
-      "#s07 .p07-end{flex:1;display:flex;flex-direction:column;align-items:center;gap:9px}" +
+      /* 生动 2.5D 图标底座卡片 */
+      "#s07 .p07-ico-card{position:relative;display:grid;place-items:center;border-radius:18px;background:radial-gradient(120% 120% at 25% 15%,#FFFFFF 0%,#F6F9FD 70%,#EBF2FA 100%);border:1px solid rgba(1,56,149,.14);box-shadow:0 10px 26px rgba(1,36,92,.09),0 1px 0 rgba(255,255,255,.95) inset;transition:transform .32s var(--ease),box-shadow .32s var(--ease),border-color .32s var(--ease)}" +
+      "#s07 .p07-ico-card::after{content:'';position:absolute;inset:0;border-radius:18px;border-top:2px solid rgba(190,151,72,.55);pointer-events:none;opacity:.8}" +
+      "#s07 .p07-ico-card:hover{transform:translateY(-5px) scale(1.03);border-color:rgba(190,151,72,.75);box-shadow:0 16px 34px rgba(1,56,149,.15)}" +
+      "#s07 .p07-ico-lg{width:112px;height:106px}" +
+      "#s07 .p07-ico-sm{width:102px;height:98px;border-radius:16px}" +
+      "#s07 .p07-ico-wide{width:136px;height:104px}" +
+      "#s07 .p07-ico-svg{width:88%;height:88%;display:block;overflow:visible}" +
+      "#s07 .p07-ico-wide .p07-ico-svg{width:92%;height:92%}" +
+      /* 生动微动效 */
+      "@keyframes p07Scan{0%,100%{transform:translateY(-6px);opacity:.45}50%{transform:translateY(8px);opacity:1}}" +
+      "@keyframes p07Float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}" +
+      "@keyframes p07Laser{0%,100%{opacity:.22}50%{opacity:.72}}" +
+      "@keyframes p07Steam{0%{transform:translateY(3px) scale(.85);opacity:0}40%{opacity:.85}100%{transform:translateY(-7px) scale(1.15);opacity:0}}" +
+      "@keyframes p07Truck{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}" +
+      "@keyframes p07Speed{0%,100%{transform:translateX(0);opacity:.9}50%{transform:translateX(-4px);opacity:.35}}" +
+      "@keyframes p07Pulse{0%,100%{opacity:.35;transform:scale(.95)}50%{opacity:1;transform:scale(1.04)}}" +
+      "@keyframes p07Glow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.08)}}" +
+      "#s07 .p07-scanbar{animation:p07Scan 2.2s ease-in-out infinite}" +
+      "#s07 .p07-float{animation:p07Float 2.6s ease-in-out infinite}" +
+      "#s07 .p07-laser{animation:p07Laser 1.8s ease-in-out infinite}" +
+      "#s07 .p07-steam{animation:p07Steam 3.2s ease-out infinite}" +
+      "#s07 .p07-truck-body{animation:p07Truck 1.6s ease-in-out infinite}" +
+      "#s07 .p07-speed{animation:p07Speed 1.4s ease-in-out infinite}" +
+      "#s07 .p07-pulse{transform-box:fill-box;transform-origin:center;animation:p07Pulse 2.2s ease-in-out infinite}" +
+      "#s07 .p07-glow{animation:p07Glow 2.8s ease-in-out infinite}" +
+      "body.no-motion #s07 .p07-ico-svg *{animation:none!important}" +
+      "@media (prefers-reduced-motion:reduce){#s07 .p07-ico-svg *{animation:none!important}}" +
+      /* 节点定位 */
+      "#s07 .p07-up{position:absolute;left:0;width:300px;height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:3}" +
+      "#s07 .p07-up1{top:34px}" +
+      "#s07 .p07-up2{top:376px}" +
+      "#s07 .p07-up .t{margin-top:12px;font-size:22px;font-weight:700;color:var(--ink);letter-spacing:.04em}" +
+      "#s07 .p07-up .s{margin-top:5px;font-size:16.5px;font-weight:700;color:var(--blue);letter-spacing:.02em}" +
+      "#s07 .p07-ends{position:absolute;left:380px;top:92px;width:870px;height:158px;display:flex;align-items:flex-start;z-index:3}" +
+      "#s07 .p07-end{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px}" +
       "#s07 .p07-end .t{font-size:18px;font-weight:700;color:var(--ink);letter-spacing:.05em}" +
-      "#s07 .p07-end img{height:56px;width:auto;display:block}" +
       "#s07 .p07-apps{position:absolute;left:560px;top:0;width:510px;height:44px;display:flex;align-items:center;justify-content:center;gap:16px;z-index:3}" +
       "#s07 .p07-app{padding:5px 15px;border:1px solid rgba(0,71,157,.34);background:rgba(0,71,157,.05);border-radius:2px;color:var(--blue);font-size:17px;font-weight:700;letter-spacing:.04em}" +
-      "#s07 .p07-down{position:absolute;left:1290px;width:442px;text-align:center;z-index:3}" +
+      "#s07 .p07-down{position:absolute;left:1290px;width:442px;display:flex;flex-direction:column;align-items:center;text-align:center;z-index:3}" +
       "#s07 .p07-down1{top:0;height:290px}" +
-      "#s07 .p07-down2{top:318px;height:290px}" +
+      "#s07 .p07-down2{top:314px;height:310px}" +
       "#s07 .p07-app2{display:inline-block}" +
-      "#s07 .p07-down .t{margin-top:10px;font-size:22px;font-weight:700;color:var(--ink);letter-spacing:.04em}" +
-      "#s07 .p07-down img{height:84px;width:auto;display:block;margin:8px auto 0}" +
-      "#s07 .p07-down2 img{height:72px}" +
-      "#s07 .p07-down .d{margin-top:6px;font-size:16px;color:var(--muted);letter-spacing:.02em}" +
-      "#s07 .p07-note{margin:13px 0 0 0;padding-left:12px;max-width:400px;border-left:2px solid rgba(190,151,72,.62);text-align:left;font-size:14.5px;line-height:1.72;color:var(--ink)}",
+      "#s07 .p07-down .t{margin-top:10px;margin-bottom:10px;font-size:22px;font-weight:700;color:var(--ink);letter-spacing:.04em}" +
+      "#s07 .p07-down .d{margin-top:10px;font-size:16px;color:var(--muted);letter-spacing:.02em}" +
+      "#s07 .p07-note{margin:14px 0 0 0;padding-left:12px;max-width:400px;border-left:2px solid rgba(190,151,72,.62);text-align:left;font-size:14.5px;line-height:1.72;color:var(--ink)}",
     motion: function (el, api) {
       if (api.reduced()) {
         Array.prototype.forEach.call(el.querySelectorAll("[data-fs], [data-fhold]"), function (node) {
