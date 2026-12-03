@@ -104,7 +104,7 @@
       section.innerHTML =
         '<div class="frame">' +
         '<div class="head">' +
-        '<div class="brandline"><span>兰格格&nbsp;&nbsp;/&nbsp;&nbsp;追溯营销项目方案</span><span class="right">弥特 · 云码知®</span></div>' +
+        '<div class="brandline"><span>乳业追溯营销项目方案</span><span class="right">弥特科技 · 云码知®&nbsp;&nbsp;|&nbsp;&nbsp;www.mtscitech.com</span></div>' +
         '<div class="head-rule"></div>' +
         (record.mark === false || record.hideTitle ? "" : '<div class="head-mark"></div>') +
         (record.hideTitle ? "" : '<h1 class="head-title">' + esc(record.title) + "</h1>") +

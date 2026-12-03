@@ -51,7 +51,7 @@
       '<figure class="p03-b" data-anim data-zoom data-zoom-label="广州总部研发办公区" role="button" tabindex="0"><img src="assets/media/image13.jpg" alt="办公区"></figure>' +
       "</div>" +
       '<div class="p03-addr" data-anim="fade"><img src="assets/media/image10.png" alt="">' +
-      "<span>广东省广州市黄埔区西成中街10号联东U谷黄埔科技总部港B1栋6楼</span></div>" +
+      "<span>广东省广州市黄埔区西成中街10号联东U谷黄埔科技总部港B1栋6楼&nbsp;&nbsp;·&nbsp;&nbsp;<a href=\"https://www.mtscitech.com/\" target=\"_blank\" rel=\"noopener\" data-no-advance style=\"color:var(--navy);text-decoration:none;border-bottom:1px solid rgba(190,151,72,.55);font-family:var(--latin)\">www.mtscitech.com</a></span></div>" +
       '<div class="p03-tl">' +
       '<div class="p03-axis"></div>' +
       P03_ROWS.map(function (row) {
@@ -651,100 +651,147 @@
     }
   });
 
-  /* ---------------- P08 各级包装赋码方案（双层编辑式方案卡 + 实拍放大） ---------------- */
+  /* ---------------- P08 各级包装赋码方案（乳业通用三级包装赋码体系） ---------------- */
 
   slides.push({
     page: 8,
     chapter: 2,
     layout: "coding-table",
     title: "各级包装赋码方案",
-    kicker: "PET 瓶与裹包两个层级 · 赋码方式与验证要点",
+    kicker: "乳业通用多级包装赋码体系 · 单品（PET瓶/利乐盒）→ 二级（纸箱/裹包）→ 三级（托盘）",
     html:
       '<div class="p08">' +
-        '<section class="p08-card p08-card--1" data-anim="rise">' +
-          '<div class="p08-pillar">' +
-            '<span class="p08-lvl">LEVEL 01 · 单品级</span>' +
-            '<h3 class="p08-pk">PET 瓶</h3>' +
-            '<p class="p08-pk-sub">瓶盖内外双码<br>消费者互动入口</p>' +
-          '</div>' +
-          '<div class="p08-mid">' +
-            '<div class="p08-label">推荐赋码方案</div>' +
-            '<div class="p08-primary-way">' +
-              '<span class="p08-way-badge">唯一推荐</span>' +
-              '<b>瓶盖内外二维码预印</b>' +
-              '<em>外码用于产线高速采集，内码防提前扫码领奖</em>' +
+        '<div class="p08-top-strip" data-anim="fade">' +
+          '<span class="p08-top-badge">乳业通用多级赋码架构</span>' +
+          '<span class="p08-top-txt">适配液态奶、低温酸奶、常温利乐盒等全品类产线，实现<b>单品码 → 箱/包码 → 托盘码</b>逐级采集关联</span>' +
+          '<span class="p08-top-hint">点击任意包装样图可放大查看细节</span>' +
+        '</div>' +
+        '<div class="p08-cols">' +
+
+          /* ===== LEVEL 01：一级单品（PET 瓶 / 利乐盒） ===== */
+          '<article class="p08-col p08-col--1" data-anim="rise">' +
+            '<header class="p08-hd">' +
+              '<div class="p08-hd-top"><span class="p08-lvl">LEVEL 01 · 一级单品包装</span><span class="p08-role">消费者互动 / 防伪入口</span></div>' +
+              '<h3 class="p08-pk">PET 瓶&nbsp;&nbsp;/&nbsp;&nbsp;利乐盒</h3>' +
+              '<div class="p08-forms"><span>PET 瓶盖内外双码</span><span>利乐盒 / 砖包 / 屋顶盒</span></div>' +
+            '</header>' +
+            '<figure class="p08-ph" data-anim="zoom" data-zoom data-zoom-label="一级单品赋码样图：PET 瓶盖内外双码 & 利乐盒单品码" role="button" tabindex="0">' +
+              '<img src="assets/media/p08-lvl1-primary.png" alt="PET 瓶与利乐盒一级赋码实拍">' +
+              '<span class="p08-ph-cap">点击放大 · PET瓶 + 利乐盒</span>' +
+            '</figure>' +
+            '<div class="p08-body">' +
+              '<div class="p08-sec-lbl">可选赋码方式（通用三种工艺）</div>' +
+              '<div class="p08-methods">' +
+                '<div class="p08-m"><b>预印</b><span>包材厂盖内外双码 / 盒身预印</span></div>' +
+                '<div class="p08-m is-hl"><b>激光打码</b><span>UV紫外激光 · 食品级零墨接触</span></div>' +
+                '<div class="p08-m"><b>喷码</b><span>产线高速高解析小字符 / UV喷码</span></div>' +
+              '</div>' +
             '</div>' +
-            '<div class="p08-callout p08-callout--safe">' +
-              '<span class="p08-callout-tag">工艺安全建议</span>' +
-              '<p>瓶盖内码与液体直接接触，建议采用 <b>UV 紫外激光打码</b></p>' +
+          '</article>' +
+
+          '<div class="p08-link" aria-hidden="true"><i></i><span>1:N</span></div>' +
+
+          /* ===== LEVEL 02：二级包装（纸箱 / 裹包） ===== */
+          '<article class="p08-col p08-col--2" data-anim="rise" data-anim-i="2">' +
+            '<header class="p08-hd">' +
+              '<div class="p08-hd-top"><span class="p08-lvl">LEVEL 02 · 二级中包 / 外箱</span><span class="p08-role">渠道签收 / 防窜依据</span></div>' +
+              '<h3 class="p08-pk">纸箱&nbsp;&nbsp;/&nbsp;&nbsp;裹包</h3>' +
+              '<div class="p08-forms"><span>标准外箱（外码 / 箱内码）</span><span>热缩透明 / 彩印裹包</span></div>' +
+            '</header>' +
+            '<figure class="p08-ph" data-anim="zoom" data-zoom data-zoom-label="二级包装赋码样图：乳品纸箱码 & 热缩裹包箱码" role="button" tabindex="0">' +
+              '<img src="assets/media/p08-lvl2-secondary.png" alt="纸箱与热缩裹包二级赋码实拍">' +
+              '<span class="p08-ph-cap">点击放大 · 纸箱 + 热缩裹包</span>' +
+            '</figure>' +
+            '<div class="p08-body">' +
+              '<div class="p08-sec-lbl">可选赋码方式（通用三种工艺）</div>' +
+              '<div class="p08-methods">' +
+                '<div class="p08-m"><b>预印</b><span>箱体 / 裹膜包材厂提前预印</span></div>' +
+                '<div class="p08-m"><b>激光打码</b><span>纸箱在线高速激光 · 无耗材</span></div>' +
+                '<div class="p08-m is-hl"><b>喷码 / 贴标</b><span>在线小字符喷码或即时打印贴标</span></div>' +
+              '</div>' +
             '</div>' +
-          '</div>' +
-          '<figure class="p08-ph" data-anim="zoom" data-zoom data-zoom-label="PET 瓶盖内外二维码实拍" role="button" tabindex="0">' +
-            '<img src="assets/media/image42.jpg" alt="PET 瓶盖内外码实拍">' +
-            '<span class="p08-ph-cap">实拍样图 · 点击放大查看细节</span>' +
-          '</figure>' +
-        '</section>' +
-        '<section class="p08-card p08-card--2" data-anim="rise" data-anim-i="2">' +
-          '<div class="p08-pillar p08-pillar--2">' +
-            '<span class="p08-lvl">LEVEL 02 · 二级包装</span>' +
-            '<h3 class="p08-pk">裹包</h3>' +
-            '<p class="p08-pk-sub">箱级物流码<br>渠道签收与防窜依据</p>' +
-          '</div>' +
-          '<div class="p08-mid">' +
-            '<div class="p08-label">三种可选赋码方式</div>' +
-            '<div class="p08-ways">' +
-              '<div class="p08-way-pill"><span>方式一</span><b>包材厂预印</b></div>' +
-              '<div class="p08-way-pill"><span>方式二</span><b>在线贴标</b></div>' +
-              '<div class="p08-way-pill"><span>方式三</span><b>在线小字符喷码</b></div>' +
+          '</article>' +
+
+          '<div class="p08-link" aria-hidden="true"><i></i><span>1:M</span></div>' +
+
+          /* ===== LEVEL 03：三级物流单元（托盘） ===== */
+          '<article class="p08-col p08-col--3" data-anim="rise" data-anim-i="4">' +
+            '<header class="p08-hd">' +
+              '<div class="p08-hd-top"><span class="p08-lvl">LEVEL 03 · 三级物流单元</span><span class="p08-role">整托流转 / 高效仓储</span></div>' +
+              '<h3 class="p08-pk">标准托盘</h3>' +
+              '<div class="p08-forms"><span>整托码垛数据关联</span><span>无缝对接 WMS / ERP</span></div>' +
+            '</header>' +
+            '<figure class="p08-ph" data-anim="zoom" data-zoom data-zoom-label="三级托盘赋码样图：SSCC 实物托盘码 & 云端虚拟托盘码" role="button" tabindex="0">' +
+              '<img src="assets/media/p08-lvl3-pallet.png" alt="标准托盘实物码与虚拟托盘码示意">' +
+              '<span class="p08-ph-cap">点击放大 · 实物码 + 虚拟码</span>' +
+            '</figure>' +
+            '<div class="p08-body">' +
+              '<div class="p08-sec-lbl">两种托盘码形态（按仓储场景灵活选配）</div>' +
+              '<div class="p08-pallet-modes">' +
+                '<div class="p08-pm">' +
+                  '<span class="p08-pm-tag is-phy">实物托盘码</span>' +
+                  '<p>码垛完成后在线打印并粘贴 <b>SSCC 实体托盘标签</b>，叉车与 PDA 扫一码完成整托出入库与签收。</p>' +
+                '</div>' +
+                '<div class="p08-pm">' +
+                  '<span class="p08-pm-tag is-vir">虚拟托盘码</span>' +
+                  '<p>系统自动生成<b>逻辑托盘码</b>绑定整托箱码，零标签耗材；扫托盘内任意箱码即可带出整托数据。</p>' +
+                '</div>' +
+              '</div>' +
             '</div>' +
-            '<div class="p08-callout p08-callout--warn">' +
-              '<span class="p08-callout-tag">打样验证要点</span>' +
-              '<p>采用包材预印的方式，需要测试<b>裹膜经过热收缩炉导致二维码变形</b>对采集率的影响</p>' +
-            '</div>' +
-          '</div>' +
-          '<figure class="p08-ph" data-anim="zoom" data-zoom data-zoom-label="裹包膜赋码实拍" role="button" tabindex="0">' +
-            '<img src="assets/media/image43.jpg" alt="裹包膜赋码实拍">' +
-            '<span class="p08-ph-cap">实拍样图 · 点击放大查看细节</span>' +
-          '</figure>' +
-        '</section>' +
+          '</article>' +
+
+        '</div>' +
       '</div>',
     css:
-      "#s08 .p08{position:absolute;inset:0;display:grid;grid-template-rows:1fr 1fr;gap:24px}" +
-      "#s08 .p08-card{display:grid;grid-template-columns:240px 1fr 486px;background:#FFFFFF;border:1px solid rgba(205,216,228,.92);border-radius:12px;overflow:hidden;box-shadow:0 12px 30px rgba(19,43,71,.06);transition:box-shadow .28s ease,border-color .28s ease}" +
-      "#s08 .p08-card:hover{border-color:rgba(190,151,72,.7);box-shadow:0 18px 40px rgba(1,40,104,.12)}" +
-      /* 左层级锚点柱 */
-      "#s08 .p08-pillar{position:relative;padding:28px 24px;display:flex;flex-direction:column;justify-content:center;color:#FFFFFF;background:linear-gradient(155deg,#0B4BB2 0%,#012E78 100%)}" +
-      "#s08 .p08-pillar--2{background:linear-gradient(155deg,#13426B 0%,#0A2542 100%)}" +
-      "#s08 .p08-pillar::after{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#F2D086,#BE9748)}" +
-      "#s08 .p08-lvl{font-family:var(--latin);font-size:12px;font-weight:700;letter-spacing:.16em;color:#F0CE86;margin-bottom:12px}" +
-      "#s08 .p08-pk{margin:0;font-family:var(--serif);font-size:40px;font-weight:700;line-height:1.15;letter-spacing:.06em;color:#FFFFFF}" +
-      "#s08 .p08-pk-sub{margin:14px 0 0;font-size:14.5px;line-height:1.55;color:rgba(226,238,255,.84)}" +
-      /* 中间赋码工艺与要点区 */
-      "#s08 .p08-mid{padding:26px 34px;display:flex;flex-direction:column;justify-content:center;gap:16px}" +
-      "#s08 .p08-label{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}" +
-      "#s08 .p08-primary-way{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;padding:18px 22px;background:#F7FAFE;border:1px solid rgba(1,56,149,.16);border-left:4px solid var(--navy);border-radius:8px}" +
-      "#s08 .p08-way-badge{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--navy);color:#FFFFFF;letter-spacing:.06em}" +
-      "#s08 .p08-primary-way b{font-size:24px;font-weight:700;color:var(--ink);letter-spacing:.02em}" +
-      "#s08 .p08-primary-way em{flex:1 0 100%;font-style:normal;font-size:14.5px;color:#51647A;margin-top:2px}" +
-      "#s08 .p08-ways{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}" +
-      "#s08 .p08-way-pill{display:flex;flex-direction:column;gap:6px;padding:15px 16px;background:#F8FAFD;border:1px solid rgba(1,56,149,.16);border-top:3px solid var(--navy);border-radius:8px;transition:transform .22s ease,border-color .22s ease}" +
-      "#s08 .p08-way-pill:hover{transform:translateY(-3px);border-color:var(--gold)}" +
-      "#s08 .p08-way-pill span{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--gold)}" +
-      "#s08 .p08-way-pill b{font-size:19px;font-weight:700;color:var(--ink)}" +
-      "#s08 .p08-callout{display:flex;align-items:flex-start;gap:12px;padding:14px 18px;border-radius:8px}" +
-      "#s08 .p08-callout--safe{background:#FBF9F2;border:1px solid rgba(190,151,72,.38)}" +
-      "#s08 .p08-callout--warn{background:#FFF8EE;border:1px solid rgba(212,136,42,.45)}" +
-      "#s08 .p08-callout-tag{flex:0 0 auto;margin-top:2px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:4px;letter-spacing:.04em}" +
-      "#s08 .p08-callout--safe .p08-callout-tag{background:rgba(1,56,149,.10);color:var(--navy)}" +
-      "#s08 .p08-callout--warn .p08-callout-tag{background:rgba(201,106,20,.14);color:#A8520A}" +
-      "#s08 .p08-callout p{margin:0;font-size:16.5px;line-height:1.65;color:#2C3E52}" +
-      "#s08 .p08-callout b{color:var(--navy)}" +
-      /* 右侧实拍放大区 */
-      "#s08 .p08-ph{position:relative;margin:18px 20px 18px 0;border-radius:10px;background:#F6F8FB;border:1px solid rgba(205,216,228,.9);display:flex;align-items:center;justify-content:center;padding:14px;overflow:hidden;cursor:zoom-in;transition:border-color .28s ease,box-shadow .28s ease}" +
-      "#s08 .p08-ph img{max-height:100%;max-width:100%;object-fit:contain;display:block;border-radius:4px;box-shadow:0 8px 20px rgba(19,43,71,.12);transition:transform .42s var(--ease-out)}" +
-      "#s08 .p08-ph:hover{border-color:var(--gold);box-shadow:0 16px 32px rgba(1,40,104,.16)}" +
-      "#s08 .p08-ph:hover img{transform:scale(1.045)}" +
-      "#s08 .p08-ph-cap{position:absolute;right:12px;bottom:10px;padding:4px 11px;border-radius:999px;background:rgba(9,24,42,.80);color:#FCFAF4;font-size:12px;letter-spacing:.06em;opacity:.85;transition:all .24s ease;pointer-events:none}" +
-      "#s08 .p08-ph:hover .p08-ph-cap{opacity:1;background:var(--navy)}"
+      "#s08 .p08{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px}" +
+      /* 顶部导览条 */
+      "#s08 .p08-top-strip{flex:0 0 42px;display:flex;align-items:center;gap:14px;padding:0 18px;background:#FFFFFF;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;box-shadow:0 4px 14px rgba(19,43,71,.04)}" +
+      "#s08 .p08-top-badge{flex:0 0 auto;padding:3px 11px;border-radius:999px;background:#013895;color:#FFFFFF;font-size:12px;font-weight:700;letter-spacing:.06em}" +
+      "#s08 .p08-top-txt{font-size:14.5px;color:#394E66;letter-spacing:.01em}" +
+      "#s08 .p08-top-txt b{color:#013895;font-weight:700}" +
+      "#s08 .p08-top-hint{margin-left:auto;font-size:12.5px;color:#8A6A2C;background:rgba(190,151,72,.10);border:1px solid rgba(190,151,72,.35);padding:3px 11px;border-radius:999px}" +
+      /* 三栏主网格 */
+      "#s08 .p08-cols{flex:1;min-height:0;display:grid;grid-template-columns:1fr 24px 1fr 24px 1fr;align-items:stretch}" +
+      "#s08 .p08-link{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;pointer-events:none}" +
+      "#s08 .p08-link i{width:12px;height:12px;border-top:2.2px solid var(--gold);border-right:2.2px solid var(--gold);transform:rotate(45deg);opacity:.85}" +
+      "#s08 .p08-link span{font-family:var(--latin);font-size:11px;font-weight:700;color:#9A7630;letter-spacing:.04em}" +
+      /* 单张层级卡片 */
+      "#s08 .p08-col{display:flex;flex-direction:column;background:#FFFFFF;border:1px solid rgba(205,216,228,.95);border-radius:12px;overflow:hidden;box-shadow:0 12px 30px rgba(19,43,71,.06);transition:transform .28s var(--ease),box-shadow .28s ease,border-color .28s ease}" +
+      "#s08 .p08-col:hover{transform:translateY(-4px);border-color:rgba(190,151,72,.78);box-shadow:0 20px 42px rgba(1,40,104,.13)}" +
+      /* 顶部渐变锚点头 */
+      "#s08 .p08-hd{position:relative;padding:12px 18px 12px;color:#FFFFFF;background:linear-gradient(145deg,#0B4BB2 0%,#012E78 100%)}" +
+      "#s08 .p08-col--2 .p08-hd{background:linear-gradient(145deg,#13426B 0%,#0A2542 100%)}" +
+      "#s08 .p08-col--3 .p08-hd{background:linear-gradient(145deg,#1E3552 0%,#0D1C30 100%)}" +
+      "#s08 .p08-hd::before{content:'';position:absolute;left:0;top:0;right:0;height:3.5px;background:linear-gradient(90deg,#F2D086,#BE9748)}" +
+      "#s08 .p08-hd-top{display:flex;align-items:center;justify-content:space-between;gap:8px}" +
+      "#s08 .p08-lvl{font-family:var(--latin);font-size:11.5px;font-weight:700;letter-spacing:.14em;color:#F0CE86}" +
+      "#s08 .p08-role{font-size:11px;font-weight:600;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.14);color:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.18)}" +
+      "#s08 .p08-pk{margin:5px 0 0;font-family:var(--serif);font-size:28px;font-weight:700;line-height:1.15;letter-spacing:.05em;color:#FFFFFF}" +
+      "#s08 .p08-forms{margin-top:7px;display:flex;flex-wrap:wrap;gap:7px}" +
+      "#s08 .p08-forms span{font-size:12px;padding:2px 9px;border-radius:4px;background:rgba(255,255,255,.12);color:rgba(235,244,255,.92)}" +
+      /* 中部定制实拍视窗（宽幅饱满呈现 3:2 实拍，零裁切二维码与虚拟托盘光卡） */
+      "#s08 .p08-ph{position:relative;margin:14px 16px 0;height:308px;padding:6px;border-radius:10px;overflow:hidden;background:radial-gradient(90% 90% at 50% 50%,#FFFFFF 0%,#EEF3FA 100%);border:1px solid rgba(205,216,228,.88);display:flex;align-items:center;justify-content:center;cursor:zoom-in;transition:border-color .26s ease,box-shadow .26s ease}" +
+      "#s08 .p08-ph img{max-width:100%;max-height:100%;width:auto;height:100%;object-fit:contain;border-radius:6px;box-shadow:0 8px 22px rgba(19,43,71,.11);display:block;transition:transform .42s var(--ease-out)}" +
+      "#s08 .p08-ph:hover{border-color:var(--gold);box-shadow:0 12px 26px rgba(1,40,104,.15)}" +
+      "#s08 .p08-ph:hover img{transform:scale(1.04)}" +
+      "#s08 .p08-ph-cap{position:absolute;right:12px;bottom:10px;padding:4px 11px;border-radius:999px;background:rgba(9,24,42,.80);color:#FCFAF4;font-size:11.5px;letter-spacing:.05em;pointer-events:none;transition:background .22s ease}" +
+      "#s08 .p08-ph:hover .p08-ph-cap{background:var(--navy)}" +
+      /* 下部赋码工艺区 */
+      "#s08 .p08-body{flex:1;padding:16px 16px 18px;display:flex;flex-direction:column;gap:11px}" +
+      "#s08 .p08-sec-lbl{font-size:12.5px;font-weight:700;letter-spacing:.1em;color:var(--gold)}" +
+      "#s08 .p08-methods{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}" +
+      "#s08 .p08-m{display:flex;flex-direction:column;justify-content:center;gap:7px;padding:14px 12px;border-radius:8px;background:#F7FAFD;border:1px solid rgba(1,56,149,.14);border-top:3px solid rgba(1,56,149,.45);transition:border-color .22s ease,transform .22s ease}" +
+      "#s08 .p08-m.is-hl{background:linear-gradient(180deg,#F5F9FF 0%,#FFFFFF 100%);border-top-color:#013895}" +
+      "#s08 .p08-m:hover{transform:translateY(-2px);border-color:var(--gold)}" +
+      "#s08 .p08-m b{font-size:17.5px;font-weight:700;color:#0A2244;line-height:1.2}" +
+      "#s08 .p08-m span{font-size:13px;line-height:1.55;color:#4E6278}" +
+      /* 托盘双模式卡片 */
+      "#s08 .p08-pallet-modes{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:10px}" +
+      "#s08 .p08-pm{padding:14px 13px;border-radius:8px;background:#F7FAFD;border:1px solid rgba(1,56,149,.15);display:flex;flex-direction:column;justify-content:center;gap:8px}" +
+      "#s08 .p08-pm-tag{align-self:flex-start;font-size:13px;font-weight:700;padding:3px 10px;border-radius:5px;letter-spacing:.04em}" +
+      "#s08 .p08-pm-tag.is-phy{background:#013895;color:#FFFFFF}" +
+      "#s08 .p08-pm-tag.is-vir{background:linear-gradient(135deg,#C89F4E,#A77F30);color:#FFFFFF}" +
+      "#s08 .p08-pm p{margin:0;font-size:13px;line-height:1.58;color:#394E66}" +
+      "#s08 .p08-pm b{color:#0A2244}"
   });
 })();

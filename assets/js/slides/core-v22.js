@@ -6,103 +6,98 @@
 
   var SECTIONS = [
     ["弥特智能与行业案例", "以码为轴，连接生产、渠道与消费者"],
-    ["兰格格项目方案", "从赋码采集到全链追溯的实施路径"],
+    ["乳业追溯项目方案", "从赋码采集到全链追溯的实施路径"],
     ["扫码营销与运营", "让每一次扫码都产生业务价值"]
   ];
 
   var slides = window.DECK_SLIDES = window.DECK_SLIDES || [];
 
-  /* ---------------- P01 封面 ---------------- */
+  /* ---------------- P01 封面（全画幅旗舰乳业视觉 + 弥特科技官方徽标） ---------------- */
 
   slides.push({
     page: 1,
     chapter: 1,
     layout: "cover",
     chrome: false,
-    title: "内蒙古兰格格乳业 · 追溯营销项目方案",
+    title: "乳业追溯营销项目方案 | 广州弥特智能科技有限公司",
     html:
       '<div class="cover">' +
-      '<div class="cover-glow"></div>' +
-      '<img class="cover-logo" src="assets/img/logo-blue.png" alt="弥特">' +
-      '<div class="cover-eyebrow" data-anim="fade">MTSI · YUNMAZHI&nbsp;&nbsp;®</div>' +
-      '<p class="cover-org" data-anim="rise">内蒙古兰格格乳业</p>' +
-      '<h1 class="cover-title"><span data-anim="mask">追溯营销</span><span data-anim="mask">项目方案</span></h1>' +
-      '<hr class="cover-rule" data-anim="line">' +
-      '<p class="cover-line" data-anim="rise">弥特 · 云码知® 数字化追溯营销平台</p>' +
-      '<p class="cover-ver" data-anim="fade">V2.2&nbsp;&nbsp;/&nbsp;&nbsp;2026.11.26</p>' +
-      '<figure class="cover-panel fx-sheen" data-anim="zoom">' +
-      '<img src="assets/img/cover-product.jpg" alt="兰格格 24 菌补充瓶产品">' +
-      "</figure>" +
-      '<canvas class="cover-net" width="520" height="470" aria-hidden="true"></canvas>' +
-      '<div class="cover-hint" data-anim="fade"><span class="cover-hint-key">→</span> 或点击任意处开始</div>' +
+      '<img class="cover-bg" src="assets/img/cover-hero-bg.png" alt="乳业一物一码全链路追溯营销主视觉">' +
+      '<div class="cover-scrim" aria-hidden="true"></div>' +
+      '<div class="cover-grid-lines" aria-hidden="true"></div>' +
+      '<header class="cover-top" data-anim="fade">' +
+        '<img class="cover-logo" src="assets/img/mtscitech-logo-hd.png" alt="彌特科技 MTSCITECH">' +
+        '<span class="cover-top-sep" aria-hidden="true"></span>' +
+        '<span class="cover-cloud-pill"><b>云码知®</b><i>数字化追溯营销平台</i></span>' +
+      '</header>' +
+      '<div class="cover-main">' +
+        '<div class="cover-eyebrow" data-anim="fade"><i class="dot"></i>SMART DAIRY SOLUTION&nbsp;&nbsp;·&nbsp;&nbsp;乳业行业通用方案</div>' +
+        '<p class="cover-subhead" data-anim="rise">乳业全链路数字化</p>' +
+        '<h1 class="cover-title"><span data-anim="mask">追溯营销</span><span data-anim="mask">项目方案</span></h1>' +
+        '<div class="cover-bar" data-anim="line"></div>' +
+        '<p class="cover-desc" data-anim="rise">以「一物一码」为核心底座，贯通产线多级赋码关联、渠道防窜稽查与消费者 / 促销员双端精准激励。</p>' +
+        '<div class="cover-pillars" data-anim="rise" data-anim-i="4">' +
+          '<div class="cp-item"><b>01</b><div><strong>多级赋码关联</strong><span>PET瓶 / 利乐盒 · 箱 / 裹包 · 托盘</span></div></div>' +
+          '<div class="cp-item"><b>02</b><div><strong>全域智能防窜</strong><span>扫码即稽查 · 实时定位异常流向</span></div></div>' +
+          '<div class="cp-item"><b>03</b><div><strong>双端精准营销</strong><span>消费者领奖 · 促销员佣金直发</span></div></div>' +
+        '</div>' +
+      '</div>' +
+      '<footer class="cover-foot" data-anim="fade">' +
+        '<div class="cover-company">' +
+          '<strong>广州弥特智能科技有限公司</strong>' +
+          '<i></i>' +
+          '<a href="https://www.mtscitech.com/" target="_blank" rel="noopener" data-no-advance>https://www.mtscitech.com</a>' +
+          '<i></i>' +
+          '<span>400-863-9315</span>' +
+        '</div>' +
+        '<div class="cover-hint"><span class="cover-hint-key">→</span><span>按方向键或点击任意处开启演示</span></div>' +
+      '</footer>' +
       "</div>",
     css:
-      "#s01 .cover{position:absolute;inset:0;background:var(--paper);overflow:hidden}" +
-      "@keyframes coverBreath{0%,100%{transform:scale(1) translate(0,0);opacity:.9}50%{transform:scale(1.06) translate(-12px,8px);opacity:1}}" +
-      "@keyframes coverKenBurns{0%{transform:scale(1)}100%{transform:scale(1.055)}}" +
+      "#s01 .cover{position:absolute;inset:0;background:#FAF8F3;overflow:hidden}" +
+      "@keyframes coverHeroPan{0%{transform:scale(1.005) translate3d(0,0,0)}100%{transform:scale(1.045) translate3d(-10px,-4px,0)}}" +
       "@keyframes hintNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}" +
-      "#s01 .cover-glow{position:absolute;inset:-40px;background:radial-gradient(circle at 20% 16%,rgba(0,71,157,.07),transparent 44%),radial-gradient(circle at 84% 86%,rgba(190,151,72,.11),transparent 46%);animation:coverBreath 14s ease-in-out infinite}" +
-      "#s01 .cover-logo{position:absolute;left:95px;top:60px;height:126px;width:auto}" +
-      "#s01 .cover-eyebrow{position:absolute;left:99px;top:228px;font-family:var(--latin);font-size:14px;letter-spacing:.42em;color:var(--gold)}" +
-      "#s01 .cover-org{position:absolute;left:97px;top:268px;margin:0;font-family:var(--serif);font-size:52px;letter-spacing:.06em;color:var(--blue)}" +
-      "#s01 .cover-title{position:absolute;left:94px;top:346px;margin:0;font-family:var(--serif);font-weight:400;font-size:104px;line-height:1.34;letter-spacing:.03em;color:var(--ink)}" +
-      "#s01 .cover-title span{display:block;overflow:hidden}" +
-      "#s01 .cover-rule{position:absolute;left:100px;top:634px;width:720px;height:2px;background:var(--gold);border:0;transform-origin:left center}" +
-      "#s01 .cover-line{position:absolute;left:100px;top:672px;margin:0;font-size:25px;letter-spacing:.04em;color:var(--blue)}" +
-      "#s01 .cover-ver{position:absolute;left:100px;top:724px;margin:0;font-family:var(--latin);font-size:20px;letter-spacing:.14em;color:var(--muted)}" +
-      "#s01 .cover-panel{position:absolute;left:1200px;top:120px;width:560px;height:800px;margin:0;background:var(--navy);overflow:hidden;box-shadow:0 28px 72px rgba(1,32,84,.22)}" +
-      "#s01 .cover-panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;animation:coverKenBurns 18s ease-in-out infinite alternate}" +
-      "#s01 .cover-panel::after{content:'';position:absolute;inset:0;background:linear-gradient(200deg,rgba(1,56,149,.3),transparent 42%,rgba(1,20,45,.36))}" +
-      "#s01 .cover-net{position:absolute;left:790px;top:520px;width:260px;height:235px;opacity:.9;pointer-events:none}" +
-      "#s01 .cover-hint{position:absolute;left:96px;bottom:52px;font-size:15px;letter-spacing:.12em;color:var(--muted);display:flex;align-items:center;gap:12px}" +
-      "#s01 .cover-hint-key{display:inline-grid;place-items:center;width:26px;height:26px;border:1px solid rgba(190,151,72,.55);border-radius:50%;color:var(--gold);font-family:var(--latin);animation:hintNudge 2.2s ease-in-out infinite}" +
-      "[data-motion='off'] #s01 .cover-glow,[data-motion='off'] #s01 .cover-panel img,[data-motion='off'] #s01 .cover-hint-key{animation:none!important}",
-    motion: function (el, api) {
-      var canvas = el.querySelector(".cover-net");
-      if (!canvas) return null;
-      var ctx = canvas.getContext("2d");
-      var w = canvas.width, h = canvas.height;
-      var nodes = [], links = [], raf = 0, started = 0;
-      for (var i = 0; i < 22; i++) {
-        nodes.push({
-          x: 40 + Math.random() * (w - 80),
-          y: 40 + Math.random() * (h - 80),
-          r: 2.2 + Math.random() * 3.6,
-          phase: Math.random() * 6.28
-        });
-      }
-      nodes.forEach(function (a, i) {
-        nodes.slice(i + 1).forEach(function (b) {
-          var d = Math.hypot(a.x - b.x, a.y - b.y);
-          if (d < 150) links.push([a, b, d]);
-        });
-      });
-      function frame(now) {
-        if (!started) started = now;
-        var t = (now - started) / 1000;
-        ctx.clearRect(0, 0, w, h);
-        links.forEach(function (l) {
-          var alpha = .10 + .18 * (1 - l[2] / 150);
-          ctx.strokeStyle = "rgba(0,71,157," + alpha.toFixed(3) + ")";
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(l[0].x, l[0].y);
-          ctx.lineTo(l[1].x, l[1].y);
-          ctx.stroke();
-        });
-        nodes.forEach(function (n, i) {
-          var pulse = .55 + .45 * Math.sin(t * 1.6 + n.phase);
-          var r = n.r * (1 + .18 * pulse);
-          ctx.beginPath();
-          ctx.arc(n.x, n.y, r, 0, 6.2832);
-          ctx.fillStyle = i % 4 === 0 ? "rgba(190,151,72," + (.55 + .35 * pulse).toFixed(3) + ")" : "rgba(1,56,149," + (.35 + .3 * pulse).toFixed(3) + ")";
-          ctx.fill();
-        });
-        raf = requestAnimationFrame(frame);
-      }
-      if (!api.reduced()) { canvas.style.opacity = "0"; canvas.style.transition = "opacity .9s ease"; setTimeout(function () { canvas.style.opacity = ".9"; }, 500); raf = requestAnimationFrame(frame); }
-      return function () { cancelAnimationFrame(raf); };
-    }
+      "@keyframes coverDotPulse{0%,100%{box-shadow:0 0 0 0 rgba(190,151,72,.55)}65%{box-shadow:0 0 0 7px rgba(190,151,72,0)}}" +
+      "#s01 .cover-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;display:block;animation:coverHeroPan 22s ease-in-out infinite alternate}" +
+      /* 左侧柔和丝绒光幕：既保留右侧乳品科技大片全部通透感，又让左侧文字与真官方 Logo 具有极高对比度 */
+      "#s01 .cover-scrim{position:absolute;inset:0;pointer-events:none;background:" +
+        "linear-gradient(96deg,rgba(252,250,245,.94) 0%,rgba(252,250,245,.88) 33%,rgba(252,250,245,.56) 46%,rgba(252,250,245,.08) 57%,transparent 68%)," +
+        "linear-gradient(180deg,rgba(255,255,255,.32) 0%,transparent 22%,transparent 82%,rgba(8,26,56,.10) 100%)}" +
+      "#s01 .cover-grid-lines{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 95px,rgba(190,151,72,.14) 95px,rgba(190,151,72,.14) 96px,transparent 96px)}" +
+      /* 顶部官方品牌锁版 */
+      "#s01 .cover-top{position:absolute;left:96px;top:56px;z-index:4;display:flex;align-items:center;gap:24px}" +
+      "#s01 .cover-logo{height:84px;width:auto;display:block;filter:drop-shadow(0 2px 6px rgba(12,28,54,.06))}" +
+      "#s01 .cover-top-sep{width:1.5px;height:36px;background:linear-gradient(180deg,transparent,rgba(190,151,72,.78),transparent)}" +
+      "#s01 .cover-cloud-pill{display:inline-flex;align-items:center;gap:10px;padding:9px 18px;border-radius:999px;background:rgba(255,255,255,.82);border:1px solid rgba(190,151,72,.45);backdrop-filter:blur(10px);box-shadow:0 6px 18px rgba(1,40,104,.07)}" +
+      "#s01 .cover-cloud-pill b{font-size:17px;font-weight:700;letter-spacing:.08em;color:#013895}" +
+      "#s01 .cover-cloud-pill i{font-style:normal;font-size:13.5px;letter-spacing:.06em;color:#5B6E84;padding-left:10px;border-left:1px solid rgba(19,43,71,.14)}" +
+      /* 左侧主视觉排版区 */
+      "#s01 .cover-main{position:absolute;left:96px;top:214px;width:820px;z-index:4}" +
+      "#s01 .cover-eyebrow{display:inline-flex;align-items:center;gap:10px;padding:6px 16px;border-radius:999px;background:rgba(1,56,149,.07);border:1px solid rgba(1,56,149,.16);font-family:var(--latin);font-size:13px;font-weight:600;letter-spacing:.22em;color:#013895}" +
+      "#s01 .cover-eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:coverDotPulse 2.4s ease-out infinite}" +
+      "#s01 .cover-subhead{margin:24px 0 0;font-family:var(--serif);font-size:44px;font-weight:400;letter-spacing:.12em;color:#013895;line-height:1.2}" +
+      "#s01 .cover-title{margin:10px 0 0;font-family:var(--serif);font-weight:700;font-size:96px;line-height:1.18;letter-spacing:.04em;color:#091A34}" +
+      "#s01 .cover-title span{display:block;overflow:hidden;background:linear-gradient(135deg,#071936 0%,#013895 62%,#0E54BD 100%);-webkit-background-clip:text;background-clip:text;color:transparent}" +
+      "#s01 .cover-bar{margin-top:30px;width:116px;height:3.5px;border-radius:99px;background:linear-gradient(90deg,#BE9748 0%,#E8C97F 65%,rgba(232,201,127,.15) 100%);transform-origin:left center}" +
+      "#s01 .cover-desc{margin:24px 0 0;max-width:650px;font-size:21px;line-height:1.72;letter-spacing:.02em;color:#334860}" +
+      /* 三大核心价值毛玻璃胶囊条 */
+      "#s01 .cover-pillars{margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:780px}" +
+      "#s01 .cp-item{display:flex;align-items:flex-start;gap:12px;padding:15px 16px;border-radius:10px;background:rgba(255,255,255,.78);border:1px solid rgba(1,56,149,.12);border-top:2.5px solid var(--gold);backdrop-filter:blur(12px);box-shadow:0 10px 26px rgba(12,32,68,.07);transition:transform .28s var(--ease),box-shadow .28s ease}" +
+      "#s01 .cp-item:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(1,48,128,.13)}" +
+      "#s01 .cp-item b{font-family:var(--latin);font-size:20px;font-weight:700;line-height:1.1;color:var(--gold)}" +
+      "#s01 .cp-item strong{display:block;font-size:16.5px;font-weight:700;color:#0A2244;letter-spacing:.03em}" +
+      "#s01 .cp-item span{display:block;margin-top:4px;font-size:12.5px;line-height:1.45;color:#556980}" +
+      /* 底部通栏公司署名与演示提示 */
+      "#s01 .cover-foot{position:absolute;left:96px;right:96px;bottom:42px;z-index:4;display:flex;align-items:center;justify-content:space-between;padding-top:20px;border-top:1px solid rgba(19,43,71,.12)}" +
+      "#s01 .cover-company{display:flex;align-items:center;gap:16px;font-size:15.5px;letter-spacing:.06em;color:#3A4F66}" +
+      "#s01 .cover-company strong{font-weight:700;color:#0A2244;letter-spacing:.08em}" +
+      "#s01 .cover-company i{width:1px;height:14px;background:rgba(190,151,72,.65)}" +
+      "#s01 .cover-company a{font-family:var(--latin);letter-spacing:.06em;color:#013895;text-decoration:none;border-bottom:1px solid rgba(190,151,72,.55);padding-bottom:1px;transition:color .2s}" +
+      "#s01 .cover-company a:hover{color:var(--gold)}" +
+      "#s01 .cover-company span{font-family:var(--latin);letter-spacing:.06em;color:#556980}" +
+      "#s01 .cover-hint{display:flex;align-items:center;gap:10px;padding:7px 16px 7px 10px;border-radius:999px;background:rgba(255,255,255,.78);border:1px solid rgba(190,151,72,.45);backdrop-filter:blur(10px);font-size:14px;letter-spacing:.08em;color:#1D3656;box-shadow:0 6px 18px rgba(1,28,74,.10)}" +
+      "#s01 .cover-hint-key{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#013895;color:#F0CE86;font-family:var(--latin);font-size:13px;animation:hintNudge 2.2s ease-in-out infinite}" +
+      "[data-motion='off'] #s01 .cover-bg,[data-motion='off'] #s01 .cover-eyebrow .dot,[data-motion='off'] #s01 .cover-hint-key{animation:none!important}"
   });
 
   /* ---------------- 三个部分扉页（目录页）----------------
@@ -122,17 +117,17 @@
     },
     {
       page: 6, index: 2,
-      label: "兰格格项目方案",
-      topics: "项目组成 · 赋码与采集关联 · 全链条追溯 · 案例视频 · 市场稽查",
-      range: "P06 — P12", count: 7,
-      title: "兰格格项目方案规划",
+      label: "乳业追溯项目方案",
+      topics: "项目组成 · 赋码与采集关联 · 全链条追溯 · 市场稽查",
+      range: "P06 — P11", count: 6,
+      title: "乳业追溯项目方案规划",
       sub: "从赋码采集到全链追溯的实施路径"
     },
     {
-      page: 13, index: 3,
+      page: 12, index: 3,
       label: "扫码营销与运营",
       topics: "抽奖流程 · 消费者与促销员 · 窜货预警 · 区域覆盖 · 码安全 · 奖品合规",
-      range: "P13 — P20", count: 8,
+      range: "P12 — P19", count: 8,
       title: "扫码营销活动场景",
       sub: "消费者与促销员的扫码激励设计"
     }
@@ -262,7 +257,7 @@
     "</div>";
 
   slides.push({
-    page: 19,
+    page: 18,
     chapter: 3,
     layout: "security",
     title: "码的安全性保障措施",
@@ -299,46 +294,46 @@
       }).join("") +
       "</div></div>",
     css:
-      "#s19 .sec{position:absolute;inset:0;display:grid;grid-template-columns:252px 1fr;column-gap:42px}" +
-      "#s19 .sec-seal{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}" +
-      "#s19 .sec-shield-box{position:relative;width:236px;height:236px;display:grid;place-items:center}" +
-      "#s19 .sec-aura{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}" +
+      "#s18 .sec{position:absolute;inset:0;display:grid;grid-template-columns:252px 1fr;column-gap:42px}" +
+      "#s18 .sec-seal{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}" +
+      "#s18 .sec-shield-box{position:relative;width:236px;height:236px;display:grid;place-items:center}" +
+      "#s18 .sec-aura{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}" +
       "@keyframes secSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}" +
       "@keyframes secPulse{0%,100%{transform:scale(.96);opacity:.65}50%{transform:scale(1.03);opacity:1}}" +
       "@keyframes secDash{from{stroke-dashoffset:14}to{stroke-dashoffset:0}}" +
-      "#s19 .sec-ring-out{transform-origin:120px 120px;animation:secSpin 26s linear infinite}" +
-      "#s19 .sec-ring-in{transform-origin:120px 120px;animation:secPulse 3.6s ease-in-out infinite}" +
-      "#s19 .sec-seal img{position:relative;z-index:2;width:176px;height:auto;display:block;filter:drop-shadow(0 16px 28px rgba(19,43,71,.18))}" +
-      "#s19 .sec-seal p{margin:0;font-family:var(--latin);font-size:11px;line-height:1.95;letter-spacing:.26em;color:var(--gold);text-align:center}" +
-      "#s19 .sec-seal-pill{padding:4px 13px;border-radius:999px;background:rgba(1,56,149,.07);border:1px solid rgba(1,56,149,.18);color:var(--navy);font-size:12.5px;font-weight:700;letter-spacing:.08em}" +
-      "#s19 .sec-bands{display:flex;flex-direction:column;justify-content:center}" +
-      "#s19 .sec-band{position:relative;border-top:1px solid var(--line);padding:22px 0 24px;display:grid;grid-template-columns:196px 1fr;column-gap:26px}" +
-      "#s19 .sec-band:last-child{border-bottom:1px solid var(--line)}" +
-      "#s19 .sec-band::before{content:'';position:absolute;left:0;top:-3.5px;width:7px;height:7px;border-radius:50%;background:var(--gold)}" +
-      "#s19 .sec-stage{position:relative;padding:2px 0 0 20px}" +
-      "#s19 .sec-stage::before{content:'';position:absolute;left:0;top:4px;width:2px;height:46px;background:var(--gold)}" +
-      "#s19 .sec-name{margin:0;font-family:var(--serif);font-size:29px;font-weight:400;color:var(--navy);letter-spacing:.05em;line-height:1.25}" +
-      "#s19 .sec-tag{display:table;margin:14px 0 0;padding:4px 10px 5px;background:rgba(190,151,72,.10);border:1px solid rgba(190,151,72,.42);border-radius:4px;color:#8A6A22;font-size:11.5px;font-weight:600;letter-spacing:.08em;line-height:1.35}" +
-      "#s19 .sec-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}" +
-      "#s19 .sec-band--gate .sec-tiles{grid-template-columns:366px 1fr;column-gap:24px;align-items:center}" +
-      "#s19 .sec-tile{background:var(--white);border:1px solid var(--line);border-top:3px solid rgba(1,56,149,.18);border-radius:8px;padding:19px 22px 21px;box-shadow:0 6px 18px rgba(19,43,71,.04);transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}" +
-      "#s19 .sec-tile:hover{transform:translateY(-4px);border-color:rgba(190,151,72,.75);border-top-color:var(--navy);box-shadow:0 16px 32px rgba(1,40,104,.12)}" +
-      "#s19 .sec-n{display:block;font-family:var(--latin);font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--gold)}" +
-      "#s19 .sec-tile h4{margin:9px 0 0;font-size:20.5px;font-weight:700;color:var(--ink);letter-spacing:.03em;line-height:1.3}" +
-      "#s19 .sec-tile p{margin:9px 0 0;font-size:14.5px;line-height:1.72;color:#4A5D71;min-height:3.44em}" +
-      "#s19 .sec-gate{display:flex;flex-direction:column;gap:14px;padding:16px 18px;background:rgba(255,255,255,.78);border:1px solid rgba(190,151,72,.38);border-radius:10px}" +
-      "#s19 .gate-row{display:flex;align-items:stretch}" +
-      "#s19 .gate-chip{flex:1;display:flex;flex-direction:column;justify-content:center;background:#FFFFFF;border:1px solid rgba(1,56,149,.18);border-left:3px solid var(--gold);border-radius:6px;padding:12px 16px;box-shadow:0 4px 12px rgba(19,43,71,.05)}" +
-      "#s19 .gate-chip em{font-style:normal;font-family:var(--latin);font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--gold);margin-bottom:5px}" +
-      "#s19 .gate-chip b{font-size:16px;font-weight:700;color:var(--ink);letter-spacing:.02em}" +
-      "#s19 .gate-arrow{flex:0 0 42px;display:grid;place-items:center}" +
-      "#s19 .gate-arrow svg{width:36px;height:14px;display:block}" +
-      "#s19 .gate-dash{animation:secDash 1.1s linear infinite}" +
-      "#s19 .gate-out{flex:0 0 198px;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#0B4BB2,#012D75);color:var(--paper);font-size:15px;font-weight:700;letter-spacing:.04em;border-radius:6px;padding:0 14px;box-shadow:0 8px 20px rgba(1,44,114,.20)}" +
-      "#s19 .gate-ok{font-style:normal;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#18A979;color:#FFFFFF;font-size:12px;font-weight:700}" +
-      "#s19 .gate-note{position:relative;margin:0;padding-left:14px;font-size:13.5px;line-height:1.58;color:#4B5E73;letter-spacing:.02em}" +
-      "#s19 .gate-note::before{content:'';position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--gold)}" +
-      "body.no-motion #s19 .sec-ring-out,body.no-motion #s19 .sec-ring-in,body.no-motion #s19 .gate-dash{animation:none!important}"
+      "#s18 .sec-ring-out{transform-origin:120px 120px;animation:secSpin 26s linear infinite}" +
+      "#s18 .sec-ring-in{transform-origin:120px 120px;animation:secPulse 3.6s ease-in-out infinite}" +
+      "#s18 .sec-seal img{position:relative;z-index:2;width:176px;height:auto;display:block;filter:drop-shadow(0 16px 28px rgba(19,43,71,.18))}" +
+      "#s18 .sec-seal p{margin:0;font-family:var(--latin);font-size:11px;line-height:1.95;letter-spacing:.26em;color:var(--gold);text-align:center}" +
+      "#s18 .sec-seal-pill{padding:4px 13px;border-radius:999px;background:rgba(1,56,149,.07);border:1px solid rgba(1,56,149,.18);color:var(--navy);font-size:12.5px;font-weight:700;letter-spacing:.08em}" +
+      "#s18 .sec-bands{display:flex;flex-direction:column;justify-content:center}" +
+      "#s18 .sec-band{position:relative;border-top:1px solid var(--line);padding:22px 0 24px;display:grid;grid-template-columns:196px 1fr;column-gap:26px}" +
+      "#s18 .sec-band:last-child{border-bottom:1px solid var(--line)}" +
+      "#s18 .sec-band::before{content:'';position:absolute;left:0;top:-3.5px;width:7px;height:7px;border-radius:50%;background:var(--gold)}" +
+      "#s18 .sec-stage{position:relative;padding:2px 0 0 20px}" +
+      "#s18 .sec-stage::before{content:'';position:absolute;left:0;top:4px;width:2px;height:46px;background:var(--gold)}" +
+      "#s18 .sec-name{margin:0;font-family:var(--serif);font-size:29px;font-weight:400;color:var(--navy);letter-spacing:.05em;line-height:1.25}" +
+      "#s18 .sec-tag{display:table;margin:14px 0 0;padding:4px 10px 5px;background:rgba(190,151,72,.10);border:1px solid rgba(190,151,72,.42);border-radius:4px;color:#8A6A22;font-size:11.5px;font-weight:600;letter-spacing:.08em;line-height:1.35}" +
+      "#s18 .sec-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}" +
+      "#s18 .sec-band--gate .sec-tiles{grid-template-columns:366px 1fr;column-gap:24px;align-items:center}" +
+      "#s18 .sec-tile{background:var(--white);border:1px solid var(--line);border-top:3px solid rgba(1,56,149,.18);border-radius:8px;padding:19px 22px 21px;box-shadow:0 6px 18px rgba(19,43,71,.04);transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}" +
+      "#s18 .sec-tile:hover{transform:translateY(-4px);border-color:rgba(190,151,72,.75);border-top-color:var(--navy);box-shadow:0 16px 32px rgba(1,40,104,.12)}" +
+      "#s18 .sec-n{display:block;font-family:var(--latin);font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--gold)}" +
+      "#s18 .sec-tile h4{margin:9px 0 0;font-size:20.5px;font-weight:700;color:var(--ink);letter-spacing:.03em;line-height:1.3}" +
+      "#s18 .sec-tile p{margin:9px 0 0;font-size:14.5px;line-height:1.72;color:#4A5D71;min-height:3.44em}" +
+      "#s18 .sec-gate{display:flex;flex-direction:column;gap:14px;padding:16px 18px;background:rgba(255,255,255,.78);border:1px solid rgba(190,151,72,.38);border-radius:10px}" +
+      "#s18 .gate-row{display:flex;align-items:stretch}" +
+      "#s18 .gate-chip{flex:1;display:flex;flex-direction:column;justify-content:center;background:#FFFFFF;border:1px solid rgba(1,56,149,.18);border-left:3px solid var(--gold);border-radius:6px;padding:12px 16px;box-shadow:0 4px 12px rgba(19,43,71,.05)}" +
+      "#s18 .gate-chip em{font-style:normal;font-family:var(--latin);font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--gold);margin-bottom:5px}" +
+      "#s18 .gate-chip b{font-size:16px;font-weight:700;color:var(--ink);letter-spacing:.02em}" +
+      "#s18 .gate-arrow{flex:0 0 42px;display:grid;place-items:center}" +
+      "#s18 .gate-arrow svg{width:36px;height:14px;display:block}" +
+      "#s18 .gate-dash{animation:secDash 1.1s linear infinite}" +
+      "#s18 .gate-out{flex:0 0 198px;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#0B4BB2,#012D75);color:var(--paper);font-size:15px;font-weight:700;letter-spacing:.04em;border-radius:6px;padding:0 14px;box-shadow:0 8px 20px rgba(1,44,114,.20)}" +
+      "#s18 .gate-ok{font-style:normal;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#18A979;color:#FFFFFF;font-size:12px;font-weight:700}" +
+      "#s18 .gate-note{position:relative;margin:0;padding-left:14px;font-size:13.5px;line-height:1.58;color:#4B5E73;letter-spacing:.02em}" +
+      "#s18 .gate-note::before{content:'';position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--gold)}" +
+      "body.no-motion #s18 .sec-ring-out,body.no-motion #s18 .sec-ring-in,body.no-motion #s18 .gate-dash{animation:none!important}"
   });
 
   /* ---------------- P20 营销奖品投放的合规性（5 元税务标尺 + 三场景合规矩阵） ---------------- */
@@ -351,7 +346,7 @@
     '<svg viewBox="0 0 44 44" fill="none"><path d="M22 7 L35 12 V22 C35 30 29.2 35.4 22 38 C14.8 35.4 9 30 9 22 V12 Z" fill="#FFF7E6" stroke="#BE9748" stroke-width="1.8"/><path d="M17 22.5 L20.5 26 L28 18.2" stroke="#013895" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   slides.push({
-    page: 20,
+    page: 19,
     chapter: 3,
     layout: "compliance",
     title: "营销奖品投放的合规性",
@@ -412,50 +407,50 @@
         '</article>' +
       '</div></div>',
     css:
-      "#s20 .cmp{position:absolute;inset:0;display:flex;flex-direction:column;gap:24px}" +
+      "#s19 .cmp{position:absolute;inset:0;display:flex;flex-direction:column;gap:24px}" +
       /* 顶部 5 元税务标尺 */
-      "#s20 .cmp-ruler{flex:0 0 auto;display:grid;grid-template-columns:1fr 236px 1fr;align-items:center;padding:18px 28px;background:#FFFFFF;border:1px solid rgba(205,216,228,.95);border-radius:12px;box-shadow:0 10px 26px rgba(19,43,71,.06)}" +
-      "#s20 .cmp-zone{display:flex;flex-direction:column;gap:5px}" +
-      "#s20 .cmp-zone--high{align-items:flex-end;text-align:right}" +
-      "#s20 .cmp-zone-tag{display:inline-block;width:fit-content;font-size:12px;font-weight:700;letter-spacing:.08em;padding:3px 10px;border-radius:999px}" +
-      "#s20 .cmp-zone--low .cmp-zone-tag{background:#E8F6F0;color:#147553}" +
-      "#s20 .cmp-zone--high .cmp-zone-tag{background:#FFF4DF;color:#9A6314}" +
-      "#s20 .cmp-zone b{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.02em;margin-top:2px}" +
-      "#s20 .cmp-zone span{font-size:14.5px;color:#52657A}" +
-      "#s20 .cmp-pivot{display:flex;align-items:center;justify-content:center;gap:10px}" +
-      "#s20 .cmp-pivot-line{flex:1;height:2px;background:linear-gradient(90deg,rgba(24,140,100,.35),var(--gold),rgba(190,151,72,.35))}" +
-      "#s20 .cmp-pivot-badge{display:flex;flex-direction:column;align-items:center;justify-content:center;width:118px;height:66px;border-radius:12px;background:linear-gradient(145deg,#0B4BB2,#012D75);color:#FFFFFF;box-shadow:0 10px 22px rgba(1,44,114,.22);border:1.5px solid #F0CE86}" +
-      "#s20 .cmp-pivot-badge em{font-style:normal;font-size:11px;letter-spacing:.1em;color:#F0CE86}" +
-      "#s20 .cmp-pivot-badge strong{font-family:var(--latin);font-size:24px;line-height:1.15;letter-spacing:.04em}" +
+      "#s19 .cmp-ruler{flex:0 0 auto;display:grid;grid-template-columns:1fr 236px 1fr;align-items:center;padding:18px 28px;background:#FFFFFF;border:1px solid rgba(205,216,228,.95);border-radius:12px;box-shadow:0 10px 26px rgba(19,43,71,.06)}" +
+      "#s19 .cmp-zone{display:flex;flex-direction:column;gap:5px}" +
+      "#s19 .cmp-zone--high{align-items:flex-end;text-align:right}" +
+      "#s19 .cmp-zone-tag{display:inline-block;width:fit-content;font-size:12px;font-weight:700;letter-spacing:.08em;padding:3px 10px;border-radius:999px}" +
+      "#s19 .cmp-zone--low .cmp-zone-tag{background:#E8F6F0;color:#147553}" +
+      "#s19 .cmp-zone--high .cmp-zone-tag{background:#FFF4DF;color:#9A6314}" +
+      "#s19 .cmp-zone b{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:.02em;margin-top:2px}" +
+      "#s19 .cmp-zone span{font-size:14.5px;color:#52657A}" +
+      "#s19 .cmp-pivot{display:flex;align-items:center;justify-content:center;gap:10px}" +
+      "#s19 .cmp-pivot-line{flex:1;height:2px;background:linear-gradient(90deg,rgba(24,140,100,.35),var(--gold),rgba(190,151,72,.35))}" +
+      "#s19 .cmp-pivot-badge{display:flex;flex-direction:column;align-items:center;justify-content:center;width:118px;height:66px;border-radius:12px;background:linear-gradient(145deg,#0B4BB2,#012D75);color:#FFFFFF;box-shadow:0 10px 22px rgba(1,44,114,.22);border:1.5px solid #F0CE86}" +
+      "#s19 .cmp-pivot-badge em{font-style:normal;font-size:11px;letter-spacing:.1em;color:#F0CE86}" +
+      "#s19 .cmp-pivot-badge strong{font-family:var(--latin);font-size:24px;line-height:1.15;letter-spacing:.04em}" +
       /* 下方三场景平衡矩阵 */
-      "#s20 .cmp-grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr 1.18fr;gap:24px}" +
-      "#s20 .cmp-col{position:relative;display:flex;flex-direction:column;background:#FFFFFF;border:1px solid rgba(205,216,228,.95);border-top:4px solid var(--navy);border-radius:12px;padding:26px 28px 22px;box-shadow:0 10px 26px rgba(19,43,71,.05);transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}" +
-      "#s20 .cmp-col--1{border-top-color:#188C64}" +
-      "#s20 .cmp-col--2{border-top-color:#013895}" +
-      "#s20 .cmp-col--3{border-top-color:#BE9748}" +
-      "#s20 .cmp-col:hover{transform:translateY(-5px);box-shadow:0 20px 42px rgba(1,40,104,.12)}" +
-      "#s20 .cmp-col-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}" +
-      "#s20 .cmp-ic{width:48px;height:48px;display:grid;place-items:center}" +
-      "#s20 .cmp-ic svg{width:44px;height:44px;display:block}" +
-      "#s20 .cmp-badge{font-size:12.5px;font-weight:700;letter-spacing:.05em;padding:5px 12px;border-radius:999px}" +
-      "#s20 .cmp-badge--green{background:#E8F6F0;color:#147553;border:1px solid rgba(24,140,100,.25)}" +
-      "#s20 .cmp-badge--blue{background:#EAF2FC;color:#013895;border:1px solid rgba(1,56,149,.22)}" +
-      "#s20 .cmp-badge--gold{background:#FFF5E2;color:#8E5F15;border:1px solid rgba(190,151,72,.38)}" +
-      "#s20 .cmp-col-eyebrow{font-family:var(--latin);font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--gold)}" +
-      "#s20 .cmp-col h3{margin:8px 0 14px;font-family:var(--serif);font-size:29px;font-weight:700;color:var(--ink);letter-spacing:.02em;line-height:1.25}" +
-      "#s20 .cmp-col-body{margin:0;font-size:17px;line-height:1.88;color:#33475C}" +
-      "#s20 .cmp-col-body b{color:var(--navy)}" +
-      "#s20 .cmp-list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:12px}" +
-      "#s20 .cmp-list li{font-size:15.5px;line-height:1.74;color:#33475C}" +
-      "#s20 .cmp-list li::marker{color:var(--gold)}" +
-      "#s20 .cmp-list b{color:var(--ink)}" +
-      "#s20 .cmp-col-foot{margin-top:auto;padding-top:14px;border-top:1px dashed rgba(205,216,228,.95);font-size:13.5px;line-height:1.55;color:#62758A}"
+      "#s19 .cmp-grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr 1.18fr;gap:24px}" +
+      "#s19 .cmp-col{position:relative;display:flex;flex-direction:column;background:#FFFFFF;border:1px solid rgba(205,216,228,.95);border-top:4px solid var(--navy);border-radius:12px;padding:26px 28px 22px;box-shadow:0 10px 26px rgba(19,43,71,.05);transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}" +
+      "#s19 .cmp-col--1{border-top-color:#188C64}" +
+      "#s19 .cmp-col--2{border-top-color:#013895}" +
+      "#s19 .cmp-col--3{border-top-color:#BE9748}" +
+      "#s19 .cmp-col:hover{transform:translateY(-5px);box-shadow:0 20px 42px rgba(1,40,104,.12)}" +
+      "#s19 .cmp-col-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}" +
+      "#s19 .cmp-ic{width:48px;height:48px;display:grid;place-items:center}" +
+      "#s19 .cmp-ic svg{width:44px;height:44px;display:block}" +
+      "#s19 .cmp-badge{font-size:12.5px;font-weight:700;letter-spacing:.05em;padding:5px 12px;border-radius:999px}" +
+      "#s19 .cmp-badge--green{background:#E8F6F0;color:#147553;border:1px solid rgba(24,140,100,.25)}" +
+      "#s19 .cmp-badge--blue{background:#EAF2FC;color:#013895;border:1px solid rgba(1,56,149,.22)}" +
+      "#s19 .cmp-badge--gold{background:#FFF5E2;color:#8E5F15;border:1px solid rgba(190,151,72,.38)}" +
+      "#s19 .cmp-col-eyebrow{font-family:var(--latin);font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--gold)}" +
+      "#s19 .cmp-col h3{margin:8px 0 14px;font-family:var(--serif);font-size:29px;font-weight:700;color:var(--ink);letter-spacing:.02em;line-height:1.25}" +
+      "#s19 .cmp-col-body{margin:0;font-size:17px;line-height:1.88;color:#33475C}" +
+      "#s19 .cmp-col-body b{color:var(--navy)}" +
+      "#s19 .cmp-list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:12px}" +
+      "#s19 .cmp-list li{font-size:15.5px;line-height:1.74;color:#33475C}" +
+      "#s19 .cmp-list li::marker{color:var(--gold)}" +
+      "#s19 .cmp-list b{color:var(--ink)}" +
+      "#s19 .cmp-col-foot{margin-top:auto;padding-top:14px;border-top:1px dashed rgba(205,216,228,.95);font-size:13.5px;line-height:1.55;color:#62758A}"
   });
 
   /* ---------------- P21 封底（呼应封面节点暗纹 + 三大价值支柱收束） ---------------- */
 
   slides.push({
-    page: 21,
+    page: 20,
     chapter: 3,
     layout: "closing",
     chrome: false,
@@ -463,33 +458,33 @@
     html:
       '<div class="end">' +
       '<canvas class="end-net" width="680" height="580" aria-hidden="true"></canvas>' +
-      '<img class="end-logo" src="assets/img/logo-blue.png" alt="弥特">' +
+      '<img class="end-logo" data-anim="fade" src="assets/img/mtscitech-logo-hd.png" alt="彌特科技 MTSCITECH">' +
       '<p class="end-eyebrow" data-anim="fade">THANK&nbsp;YOU&nbsp;&nbsp;·&nbsp;&nbsp;2026</p>' +
       '<h2 class="end-title"><span data-anim="mask">营销系统全链路数字化</span><span data-anim="mask">助力销售增长</span></h2>' +
       '<hr class="end-rule" data-anim="line">' +
       '<p class="end-thanks" data-anim="rise">谢谢聆听</p>' +
       '<div class="end-pillars" data-anim="rise" data-anim-i="2">' +
-        '<div class="end-pillar"><b>01</b><div><strong>全链追溯</strong><span>瓶—裹包二级关联与渠道透明流转</span></div></div>' +
+        '<div class="end-pillar"><b>01</b><div><strong>全链追溯</strong><span>瓶盒—箱包—托盘多级关联与透明流转</span></div></div>' +
         '<div class="end-pillar"><b>02</b><div><strong>智能防窜</strong><span>扫码即稽查 · 实时定位异常流通</span></div></div>' +
         '<div class="end-pillar"><b>03</b><div><strong>精准营销</strong><span>消费者与促销员双端激励闭环</span></div></div>' +
       '</div>' +
-      '<div class="end-meta" data-anim="fade"><span>内蒙古兰格格乳业&nbsp;&nbsp;·&nbsp;&nbsp;追溯营销项目方案&nbsp;&nbsp;V2.2</span><span>广州弥特智能科技有限公司</span></div>' +
+      '<div class="end-meta" data-anim="fade"><span>乳业追溯营销项目方案&nbsp;&nbsp;·&nbsp;&nbsp;一物一码数字化解决方案</span><span>广州弥特智能科技有限公司&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://www.mtscitech.com/" target="_blank" rel="noopener" data-no-advance>https://www.mtscitech.com</a>&nbsp;&nbsp;·&nbsp;&nbsp;400-863-9315</span></div>' +
       "</div>",
     css:
-      "#s21 .end{position:absolute;inset:0;background:radial-gradient(58% 62% at 96% 96%,rgba(0,71,157,.07),transparent 62%),radial-gradient(46% 52% at 82% 12%,rgba(190,151,72,.09),transparent 60%),var(--paper);overflow:hidden}" +
-      "#s21 .end-net{position:absolute;right:84px;top:210px;width:520px;height:445px;opacity:.92;pointer-events:none}" +
-      "#s21 .end-logo{position:absolute;right:104px;top:62px;height:112px;width:auto}" +
-      "#s21 .end-eyebrow{position:absolute;left:104px;top:206px;margin:0;font-family:var(--latin);font-size:13px;letter-spacing:.4em;color:var(--gold)}" +
-      "#s21 .end-title{position:absolute;left:100px;top:254px;margin:0;font-family:var(--serif);font-weight:400;font-size:74px;line-height:1.42;letter-spacing:.03em;color:var(--ink);max-width:1160px}" +
-      "#s21 .end-title span{display:block;overflow:hidden}" +
-      "#s21 .end-rule{position:absolute;left:106px;top:510px;width:150px;height:2px;background:var(--gold);border:0;transform-origin:left center}" +
-      "#s21 .end-thanks{position:absolute;left:106px;top:544px;margin:0;font-family:var(--serif);font-size:32px;letter-spacing:.3em;color:var(--blue)}" +
-      "#s21 .end-pillars{position:absolute;left:104px;right:104px;bottom:164px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}" +
-      "#s21 .end-pillar{display:flex;align-items:center;gap:16px;padding:18px 22px;background:rgba(255,255,255,.82);border:1px solid rgba(205,216,228,.88);border-left:3px solid var(--gold);border-radius:8px;box-shadow:0 8px 22px rgba(19,43,71,.04)}" +
-      "#s21 .end-pillar b{font-family:var(--latin);font-size:24px;font-weight:700;color:var(--gold);line-height:1}" +
-      "#s21 .end-pillar strong{display:block;font-size:19px;font-weight:700;color:var(--navy);letter-spacing:.04em}" +
-      "#s21 .end-pillar span{display:block;margin-top:4px;font-size:14px;color:var(--muted)}" +
-      "#s21 .end-meta{position:absolute;left:104px;right:104px;bottom:68px;display:flex;justify-content:space-between;font-size:14px;letter-spacing:.2em;color:var(--muted);border-top:1px solid var(--line);padding-top:22px}",
+      "#s20 .end{position:absolute;inset:0;background:radial-gradient(58% 62% at 96% 96%,rgba(0,71,157,.07),transparent 62%),radial-gradient(46% 52% at 82% 12%,rgba(190,151,72,.09),transparent 60%),var(--paper);overflow:hidden}" +
+      "#s20 .end-net{position:absolute;right:84px;top:210px;width:520px;height:445px;opacity:.92;pointer-events:none}" +
+      "#s20 .end-logo{position:absolute;right:104px;top:58px;height:94px;width:auto;display:block;filter:drop-shadow(0 2px 6px rgba(12,28,54,.06))}" +"#s20 .end-meta a{color:var(--navy);text-decoration:none;border-bottom:1px solid rgba(190,151,72,.5)}" +"#s20 .end-meta a:hover{color:var(--gold)}" +
+      "#s20 .end-eyebrow{position:absolute;left:104px;top:206px;margin:0;font-family:var(--latin);font-size:13px;letter-spacing:.4em;color:var(--gold)}" +
+      "#s20 .end-title{position:absolute;left:100px;top:254px;margin:0;font-family:var(--serif);font-weight:400;font-size:74px;line-height:1.42;letter-spacing:.03em;color:var(--ink);max-width:1160px}" +
+      "#s20 .end-title span{display:block;overflow:hidden}" +
+      "#s20 .end-rule{position:absolute;left:106px;top:510px;width:150px;height:2px;background:var(--gold);border:0;transform-origin:left center}" +
+      "#s20 .end-thanks{position:absolute;left:106px;top:544px;margin:0;font-family:var(--serif);font-size:32px;letter-spacing:.3em;color:var(--blue)}" +
+      "#s20 .end-pillars{position:absolute;left:104px;right:104px;bottom:164px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}" +
+      "#s20 .end-pillar{display:flex;align-items:center;gap:16px;padding:18px 22px;background:rgba(255,255,255,.82);border:1px solid rgba(205,216,228,.88);border-left:3px solid var(--gold);border-radius:8px;box-shadow:0 8px 22px rgba(19,43,71,.04)}" +
+      "#s20 .end-pillar b{font-family:var(--latin);font-size:24px;font-weight:700;color:var(--gold);line-height:1}" +
+      "#s20 .end-pillar strong{display:block;font-size:19px;font-weight:700;color:var(--navy);letter-spacing:.04em}" +
+      "#s20 .end-pillar span{display:block;margin-top:4px;font-size:14px;color:var(--muted)}" +
+      "#s20 .end-meta{position:absolute;left:104px;right:104px;bottom:68px;display:flex;justify-content:space-between;font-size:14px;letter-spacing:.2em;color:var(--muted);border-top:1px solid var(--line);padding-top:22px}",
     motion: function (el, api) {
       var canvas = el.querySelector(".end-net");
       if (!canvas) return null;

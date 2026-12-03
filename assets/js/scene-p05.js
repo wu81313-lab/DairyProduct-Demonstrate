@@ -118,7 +118,7 @@
       g.fillStyle = "#F0CE86";
       g.font = "700 " + Math.round(cell * 2.0) + "px " + FONT;
       g.textAlign = "center"; g.textBaseline = "middle";
-      g.fillText("兰", x + c, y + c + cell * 0.1);
+      g.fillText("码", x + c, y + c + cell * 0.1);
     }
   }
 
@@ -155,7 +155,7 @@
     // 弧形装饰文字
     g.fillStyle = "#FFFFFF"; g.textAlign = "center"; g.textBaseline = "middle";
     g.font = "700 62px " + FONT_SERIF;
-    g.fillText("兰格格乳业", 512, 184);
+    g.fillText("云码知乳业", 512, 184);
     g.fillStyle = "#E8C784"; g.font = "600 28px " + FONT;
     g.fillText("TRACEABLE  ·  一物一码", 512, 246);
     // 中央激光赋码定位框
@@ -246,7 +246,7 @@
       g.fillStyle = "#013895"; g.fillRect(64, 72, 896, 118);
       g.fillStyle = "#E8C27A"; g.fillRect(64, 190, 896, 10);
       g.fillStyle = "#FFFFFF"; g.font = "700 58px " + FONT_SERIF; g.textAlign = "left"; g.textBaseline = "middle";
-      g.fillText("兰格格乳业", 104, 132);
+      g.fillText("云码知乳业", 104, 132);
       g.fillStyle = "rgba(255,255,255,0.88)"; g.font = "500 32px " + FONT; g.textAlign = "right";
       g.fillText("200mL × 24 瓶", 920, 134);
 
@@ -279,9 +279,9 @@
       g.fillStyle = "#013895"; g.fillRect(0, 170, 1024, 210);
       g.fillStyle = "#E8C27A"; g.fillRect(0, 380, 1024, 16);
       g.fillStyle = "#FFFFFF"; g.font = "700 92px " + FONT_SERIF; g.textAlign = "center"; g.textBaseline = "middle";
-      g.fillText("兰格格乳业", 512, 275);
+      g.fillText("云码知乳业", 512, 275);
       g.fillStyle = "#3D2A18"; g.font = "600 42px " + FONT;
-      g.fillText("内蒙古兰格格乳业有限公司", 512, 488);
+      g.fillText("弥特 · 云码知® 乳业数字化示范基地", 512, 488);
       g.fillStyle = "rgba(61,42,24,0.72)"; g.font = "500 34px " + FONT;
       g.fillText("一物一码 · 全程冷链追溯", 512, 560);
       // 储运图标（向上 / 防潮 / 轻放）
@@ -308,7 +308,7 @@
       // 顶面：干净瓦楞纸（由真实 3D 翻盖缝与胶带体现）
       g.fillStyle = "rgba(68,46,24,0.35)"; g.font = "600 32px " + FONT; g.textAlign = "center";
       g.fillText("↑  此 面 向 上  ·  防 潮 轻 放", 512, 320);
-      g.fillText("LAN GE GE DAIRY CO., LTD.", 512, 720);
+      g.fillText("SMART DAIRY IOT · MTSCITECH", 512, 720);
     }
     T[key] = tex(c);
     return T[key];
@@ -398,12 +398,12 @@
       g.strokeStyle = "rgba(232,196,120,0.62)"; g.lineWidth = 5;
       rr(g, cx - 250, 148, 500, 720, 36); g.stroke();
       g.fillStyle = "#FFFFFF"; g.font = "700 132px " + FONT_SERIF; g.textAlign = "center"; g.textBaseline = "middle";
-      g.fillText("兰格格", cx, 286);
+      g.fillText("优选乳业", cx, 286);
       g.fillStyle = "#E8C478"; g.font = "600 32px " + FONT;
-      g.fillText("L A N   G E   G E   D A I R Y", cx, 382);
+      g.fillText("S M A R T   D A I R Y   I O T", cx, 382);
       g.fillStyle = "rgba(255,255,255,0.18)"; rr(g, cx - 170, 430, 340, 56, 28); g.fill();
       g.fillStyle = "#FFFFFF"; g.font = "600 30px " + FONT;
-      g.fillText("草原益生菌风味饮", cx, 459);
+      g.fillText("鲜活益生菌风味饮", cx, 459);
       // 罐身微二维码标
       g.fillStyle = "#FFFFFF"; rr(g, cx - 102, 526, 204, 204, 18); g.fill();
       drawQR(g, cx - 86, 542, 172, { seed: 618, color: "#072146" });
@@ -429,7 +429,7 @@
     g.fillStyle = blueGrd; rr(g, 74, 92, 920, 142, 14); g.fill();
     g.fillStyle = "#E8C27A"; g.fillRect(74, 244, 920, 10);
     g.fillStyle = "#FFFFFF"; g.font = "700 78px " + FONT_SERIF; g.textAlign = "left"; g.textBaseline = "middle";
-    g.fillText("兰格格乳业", 118, 164);
+    g.fillText("云码知乳业", 118, 164);
     g.fillStyle = "#E8C27A"; g.font = "600 32px " + FONT;
     g.fillText("SMART COLD-CHAIN", 574, 168);
 
@@ -486,7 +486,7 @@
       g.fillStyle = "#FFFFFF"; g.font = "700 34px " + FONT; g.fillText("扫码向下级发货", 320, 1112);
     } else {
       g.fillStyle = "#FFFFFF"; g.font = "700 44px " + FONT; g.fillText("扫码验证成功", 320, 178);
-      g.fillStyle = "#E8C784"; g.font = "500 26px " + FONT; g.fillText("兰格格官方正品 · 100% 溯源", 320, 236);
+      g.fillStyle = "#E8C784"; g.font = "500 26px " + FONT; g.fillText("官方认证正品 · 100% 溯源", 320, 236);
       g.fillStyle = "#FFFFFF"; rr(g, 56, 300, 528, 880, 36); g.fill();
       g.fillStyle = "#BE9748"; g.beginPath(); g.arc(320, 444, 74, 0, Math.PI * 2); g.fill();
       g.fillStyle = "#FFFFFF"; g.font = "700 66px " + FONT; g.fillText("¥", 320, 448);
@@ -512,7 +512,7 @@
     // 左侧导航栏
     g.fillStyle = "rgba(255,255,255,0.06)"; g.fillRect(0, 0, 260, 1000);
     g.fillStyle = "#E8C27A"; g.font = "700 34px " + FONT_SERIF; g.textAlign = "left"; g.textBaseline = "middle";
-    g.fillText("兰格格营销云", 34, 72);
+    g.fillText("云码知营销云", 34, 72);
     var navs = ["活动总览", "产品策略", "区域配置", "通路管理", "用户分层", "费用核销"];
     for (var ni = 0; ni < navs.length; ni++) {
       if (ni === 0) {
@@ -591,7 +591,7 @@
     g.fillStyle = "#FFFFFF"; g.font = "700 30px " + FONT;
     g.fillText("四维度精准规则", 1184, 396);
     var types = [
-      ["产品维度 · 24菌瓶", 0.86, "#E8C27A"],
+      ["产品维度 · 发酵乳瓶", 0.86, "#E8C27A"],
       ["区域维度 · 12省市", 0.74, "#60A5FA"],
       ["销售通路 · 零售/现饮", 0.82, "#34D399"],
       ["用户分层 · 三端角色", 0.68, "#F59E0B"]
@@ -668,7 +668,7 @@
     g.fillStyle = grd; g.fillRect(0, 0, 1280, 256);
     g.fillStyle = "#E8C27A"; g.fillRect(0, 238, 1280, 18);
     g.fillStyle = "#FFFFFF"; g.font = "700 74px " + FONT_SERIF; g.textAlign = "center"; g.textBaseline = "middle";
-    g.fillText("兰格格智能生产基地", 640, 104);
+    g.fillText("乳业智能生产基地", 640, 104);
     g.fillStyle = "#E8C784"; g.font = "600 36px " + FONT;
     g.fillText("发货赋码关联中心 · 瓶码 / 箱码 ↔ 发货单", 640, 186);
     T.facSign = tex(c);
@@ -1525,7 +1525,7 @@
     signBox.position.set(0, 1.44, 0.84); signBox.castShadow = true;
     g.add(signBox);
     var sign = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 0.52),
-      M({ map: texSign("兰格格", "鲜奶吧 · 零售终端", true, false), roughness: 0.28, emissive: 0xFFFFFF, emissiveMap: texSign("兰格格", "鲜奶吧 · 零售终端", true, false), emissiveIntensity: 0.18 }));
+      M({ map: texSign("鲜奶坊", "社区冷链 · 零售终端", true, false), roughness: 0.28, emissive: 0xFFFFFF, emissiveMap: texSign("鲜奶坊", "社区冷链 · 零售终端", true, false), emissiveIntensity: 0.18 }));
     sign.position.set(0, 1.44, 0.905);
     g.add(sign);
 
