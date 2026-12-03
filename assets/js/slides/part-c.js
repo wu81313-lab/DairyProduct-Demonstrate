@@ -262,7 +262,20 @@
      ============================================================ */
 
   var P11_ICONS = {
-    /* 1-1 出库单建单：单据与同步箭头 */
+    /* 1-1 追溯出库 · PDA：工业手持 PDA 扫码终端 */
+    pda:
+      '<svg class="p11-svg-ic" viewBox="0 0 56 56" fill="none">' +
+        '<rect x="15" y="6" width="24" height="44" rx="5" fill="#0D264C" stroke="#013895" stroke-width="1.7"/>' +
+        '<rect x="18.5" y="11" width="17" height="18" rx="2" fill="#EBF4FD"/>' +
+        '<line class="p11-anim-scan" x1="19.5" y1="20" x2="34.5" y2="20" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round"/>' +
+        '<g fill="#7FA2C8">' +
+          '<rect x="19" y="33" width="4" height="3" rx="1"/><rect x="25" y="33" width="4" height="3" rx="1"/><rect x="31" y="33" width="4" height="3" rx="1"/>' +
+          '<rect x="19" y="39" width="4" height="3" rx="1"/><rect x="25" y="39" width="4" height="3" rx="1"/><rect x="31" y="39" width="4" height="3" rx="1"/>' +
+        '</g>' +
+        '<path class="p11-anim-pulse" style="transform-origin:43px 16px" d="M40 12 Q46 16 40 20 M43 9 Q51 16 43 23" stroke="#BE9748" stroke-width="2" stroke-linecap="round"/>' +
+      '</svg>',
+
+    /* 1-2 选择出库单：单据与同步选择 */
     order:
       '<svg class="p11-svg-ic" viewBox="0 0 56 56" fill="none">' +
         '<rect x="11" y="8" width="28" height="38" rx="4" fill="#FFFFFF" stroke="#013895" stroke-width="1.8"/>' +
@@ -278,189 +291,169 @@
         '</g>' +
       '</svg>',
 
-    /* 1-2 免扫码出库：整箱直通快箭 */
-    fastout:
+    /* 1-3 扫码出库：多级垛/托/箱码扫描 */
+    scanmulti:
       '<svg class="p11-svg-ic" viewBox="0 0 56 56" fill="none">' +
-        '<rect x="10" y="18" width="26" height="24" rx="3.5" fill="#E9C79B" stroke="#8C6233" stroke-width="1.6"/>' +
-        '<path d="M10 26 H36" stroke="#8C6233" stroke-width="1.4"/>' +
-        '<rect x="19" y="18" width="8" height="8" fill="#F8EAD4"/>' +
-        '<g class="p11-anim-slide">' +
-          '<path d="M28 14 H44" stroke="#013895" stroke-width="2.6" stroke-linecap="round"/>' +
-          '<path d="M40 9.5 L45.5 14 L40 18.5" stroke="#013895" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
-          '<path d="M33 34 H47" stroke="#BE9748" stroke-width="2.8" stroke-linecap="round"/>' +
-          '<path d="M43 29.5 L48.5 34 L43 38.5" stroke="#BE9748" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<rect x="8" y="27" width="18" height="16" rx="2.5" fill="#DCE9FA" stroke="#013895" stroke-width="1.6"/>' +
+        '<rect x="28" y="27" width="18" height="16" rx="2.5" fill="#E9C79B" stroke="#8C6233" stroke-width="1.5"/>' +
+        '<rect x="18" y="12" width="18" height="15" rx="2.5" fill="#FFFFFF" stroke="#013895" stroke-width="1.6"/>' +
+        '<rect x="22" y="15.5" width="4" height="4" fill="#013895"/><rect x="28" y="15.5" width="4" height="4" fill="#013895"/>' +
+        '<rect x="22" y="21" width="4" height="3" fill="#BE9748"/>' +
+        '<rect x="6" y="44" width="44" height="4" rx="1.5" fill="#013895"/>' +
+        '<line class="p11-anim-scan" x1="12" y1="24" x2="44" y2="24" stroke="#16A34A" stroke-width="2.4" stroke-linecap="round"/>' +
+      '</svg>',
+
+    /* 1-4 确认数量并提交出库：数量核验与绿勾提交 */
+    confirmout:
+      '<svg class="p11-svg-ic" viewBox="0 0 56 56" fill="none">' +
+        '<rect x="9" y="10" width="32" height="36" rx="4" fill="#FFFFFF" stroke="#013895" stroke-width="1.7"/>' +
+        '<rect x="14" y="17" width="15" height="3" rx="1.5" fill="#013895"/>' +
+        '<rect x="14" y="24" width="21" height="2.6" rx="1.3" fill="#9BB3CE"/>' +
+        '<rect x="14" y="31" width="14" height="2.6" rx="1.3" fill="#9BB3CE"/>' +
+        '<g class="p11-anim-float">' +
+          '<circle cx="40" cy="38" r="10.5" fill="#16A34A" stroke="#FFFFFF" stroke-width="2"/>' +
+          '<path d="M35.5 38 L38.6 41.2 L44.8 34.8" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>' +
         '</g>' +
       '</svg>',
 
-    /* 1-3 绑定经销商：单据与经销商锁链互联 */
-    bind:
+    /* 1-5 库内关联重组：节点解绑与散箱组托重组 */
+    regroup:
       '<svg class="p11-svg-ic" viewBox="0 0 56 56" fill="none">' +
-        '<rect x="7" y="14" width="18" height="24" rx="3" fill="#FFFFFF" stroke="#013895" stroke-width="1.7"/>' +
-        '<rect x="11" y="20" width="10" height="2.4" rx="1.2" fill="#013895"/>' +
-        '<rect x="11" y="26" width="8" height="2.4" rx="1.2" fill="#8AA8CC"/>' +
-        '<circle cx="41" cy="20" r="6" fill="#0A4BA8"/>' +
-        '<path d="M32 38 C32 31 36 28 41 28 C46 28 50 31 50 38 Z" fill="#013895"/>' +
+        '<g stroke="#8AA8CC" stroke-width="1.8" stroke-dasharray="3 2">' +
+          '<line x1="28" y1="28" x2="14" y2="14"/><line x1="28" y1="28" x2="42" y2="14"/>' +
+          '<line x1="28" y1="28" x2="14" y2="42"/><line x1="28" y1="28" x2="42" y2="42"/>' +
+        '</g>' +
+        '<circle cx="14" cy="14" r="5" fill="#FFFFFF" stroke="#013895" stroke-width="1.8"/>' +
+        '<circle cx="42" cy="14" r="5" fill="#FFFFFF" stroke="#0A4BA8" stroke-width="1.8"/>' +
+        '<circle cx="14" cy="42" r="5" fill="#FFFFFF" stroke="#0A4BA8" stroke-width="1.8"/>' +
+        '<circle cx="42" cy="42" r="5" fill="#FFF4DC" stroke="#BE9748" stroke-width="1.8"/>' +
         '<g class="p11-anim-pulse" style="transform-origin:28px 28px">' +
-          '<rect x="21" y="24" width="14" height="8" rx="4" fill="#F2CE82" stroke="#8C641C" stroke-width="1.5"/>' +
-          '<line x1="25" y1="28" x2="31" y2="28" stroke="#013895" stroke-width="2" stroke-linecap="round"/>' +
+          '<circle cx="28" cy="28" r="8.5" fill="#013895" stroke="#FFFFFF" stroke-width="2"/>' +
+          '<path d="M24.5 28 H31.5 M28 24.5 V31.5" stroke="#F0CE86" stroke-width="2.2" stroke-linecap="round"/>' +
         '</g>' +
       '</svg>',
 
-    /* 1-4 随货直发：行驶冷链物流车 */
-    ship:
+    /* 2-1 创建送货单：小程序送达签到建单 */
+    createdeliv:
       '<svg class="p11-svg-ic" viewBox="0 0 56 56" fill="none">' +
-        '<g class="p11-anim-slide" stroke="#BE9748" stroke-width="2" stroke-linecap="round">' +
-          '<line x1="4" y1="22" x2="10" y2="22"/><line x1="2" y1="28" x2="9" y2="28" opacity=".65"/>' +
+        '<rect x="9" y="10" width="38" height="30" rx="4" fill="#FFFFFF" stroke="#013895" stroke-width="1.8"/>' +
+        '<path d="M21 40 L17 48 M35 40 L39 48 M28 40 V47" stroke="#013895" stroke-width="1.8" stroke-linecap="round"/>' +
+        '<path d="M15 31 L23 22 L30 27 L40 17" stroke="#0A4BA8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<circle cx="15" cy="31" r="2.6" fill="#013895"/><circle cx="23" cy="22" r="2.6" fill="#BE9748"/>' +
+        '<circle cx="30" cy="27" r="2.6" fill="#013895"/>' +
+        '<g class="p11-anim-pulse" style="transform-origin:40px 17px">' +
+          '<circle cx="40" cy="17" r="3.6" fill="#BE9748"/>' +
         '</g>' +
-        '<g class="p11-anim-bounce">' +
-          '<rect x="11" y="15" width="24" height="21" rx="3" fill="#FFFFFF" stroke="#013895" stroke-width="1.7"/>' +
-          '<rect x="11" y="21" width="24" height="6" fill="#013895"/>' +
-          '<rect x="11" y="27" width="24" height="2" fill="#BE9748"/>' +
-          '<path d="M35 20 H44 C46 20 48 22 49 24 L51 30 V36 H35 Z" fill="#0A4BA8"/>' +
-          '<path d="M38 23 H44 L46.5 28 H38 Z" fill="#D5E8FF"/>' +
-        '</g>' +
-        '<circle cx="20" cy="39" r="5" fill="#1C2A3E"/><circle cx="20" cy="39" r="2.2" fill="#DCE6F2"/>' +
-        '<circle cx="43" cy="39" r="5" fill="#1C2A3E"/><circle cx="43" cy="39" r="2.2" fill="#DCE6F2"/>' +
       '</svg>',
 
-    /* 1-5 置待签收：待签收状态时钟 */
-    wait:
+    /* 2-2 选择收货终端：门店与收货对象选定 */
+    selectstore:
       '<svg class="p11-svg-ic" viewBox="0 0 56 56" fill="none">' +
-        '<rect x="10" y="9" width="27" height="36" rx="4" fill="#FFFFFF" stroke="#013895" stroke-width="1.7"/>' +
-        '<rect x="15" y="17" width="16" height="2.8" rx="1.4" fill="#013895"/>' +
-        '<rect x="15" y="24" width="12" height="2.4" rx="1.2" fill="#9BB3CE"/>' +
-        '<rect x="15" y="31" width="10" height="2.4" rx="1.2" fill="#9BB3CE"/>' +
-        '<circle cx="39" cy="37" r="11" fill="#FFF8E8" stroke="#BE9748" stroke-width="2"/>' +
-        '<line x1="39" y1="37" x2="39" y2="31" stroke="#013895" stroke-width="2" stroke-linecap="round"/>' +
-        '<line class="p11-anim-clock" style="transform-origin:39px 37px" x1="39" y1="37" x2="44.5" y2="37" stroke="#BE9748" stroke-width="2" stroke-linecap="round"/>' +
-        '<circle cx="39" cy="37" r="1.8" fill="#013895"/>' +
-      '</svg>',
-
-    /* 2-1 微信小程序登录：手机+微信绿认证 */
-    wxlogin:
-      '<svg class="p11-svg-ic" viewBox="0 0 56 56" fill="none">' +
-        '<rect x="14" y="6" width="24" height="44" rx="5" fill="#0D264C" stroke="#013895" stroke-width="1.6"/>' +
-        '<rect x="17" y="11" width="18" height="33" rx="2" fill="#F2F7FD"/>' +
-        '<circle cx="26" cy="23" r="5" fill="#0A4BA8"/>' +
-        '<path d="M19.5 34 C19.5 30 22 28.5 26 28.5 C30 28.5 32.5 30 32.5 34 Z" fill="#0A4BA8"/>' +
+        '<path d="M10 21 L14 11 H42 L46 21 Z" fill="#0A4BA8"/>' +
+        '<rect x="12" y="21" width="32" height="24" rx="2.5" fill="#FFFFFF" stroke="#013895" stroke-width="1.7"/>' +
+        '<rect x="23" y="30" width="10" height="15" rx="1.5" fill="#EBF3FC" stroke="#013895" stroke-width="1.4"/>' +
         '<g class="p11-anim-float">' +
-          '<circle cx="40" cy="18" r="9.5" fill="#16A34A" stroke="#FFFFFF" stroke-width="2"/>' +
-          '<circle cx="37.2" cy="17.5" r="1.4" fill="#FFFFFF"/><circle cx="42.8" cy="17.5" r="1.4" fill="#FFFFFF"/>' +
-          '<path d="M36.5 21.5 Q40 24 43.5 21.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>' +
+          '<circle cx="42" cy="14" r="8" fill="#BE9748" stroke="#FFFFFF" stroke-width="2"/>' +
+          '<path d="M38.8 14 L41.1 16.3 L45.4 11.8" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
         '</g>' +
       '</svg>',
 
-    /* 2-2 查看待签收单：清单+放大镜聚焦 */
-    list:
+    /* 2-3 选择出库产品：扫外箱码识别乳品 */
+    selectprod:
       '<svg class="p11-svg-ic" viewBox="0 0 56 56" fill="none">' +
-        '<rect x="9" y="8" width="32" height="39" rx="4" fill="#FFFFFF" stroke="#013895" stroke-width="1.7"/>' +
-        '<rect x="14" y="15" width="22" height="5" rx="2" fill="#EBF3FC"/>' +
-        '<rect x="14" y="24" width="22" height="5" rx="2" fill="#EBF3FC"/>' +
-        '<rect x="14" y="33" width="16" height="5" rx="2" fill="#FFF4DC"/>' +
-        '<circle cx="17" cy="17.5" r="1.6" fill="#013895"/><circle cx="17" cy="26.5" r="1.6" fill="#013895"/><circle cx="17" cy="35.5" r="1.6" fill="#BE9748"/>' +
-        '<g class="p11-anim-float">' +
-          '<circle cx="39" cy="36" r="8.5" fill="#FFFFFF" stroke="#0A4BA8" stroke-width="2.2"/>' +
-          '<line x1="45" y1="42" x2="50" y2="47" stroke="#BE9748" stroke-width="3" stroke-linecap="round"/>' +
-        '</g>' +
+        '<rect x="22" y="8" width="12" height="6" rx="2" fill="#013895"/>' +
+        '<path d="M23 14 H33 L37 22 V43 C37 46 35 48 32 48 H24 C21 48 19 46 19 43 V22 Z" fill="#FFFFFF" stroke="#013895" stroke-width="1.8"/>' +
+        '<rect x="19" y="27" width="18" height="10" fill="#EBF3FC"/>' +
+        '<rect x="24" y="29" width="8" height="6" rx="1" fill="#0A4BA8"/>' +
+        '<path d="M11 20 V14 H17 M45 20 V14 H39 M11 38 V44 H17 M45 38 V44 H39" stroke="#BE9748" stroke-width="2" stroke-linecap="round"/>' +
+        '<line class="p11-anim-scan" x1="13" y1="30" x2="43" y2="30" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round"/>' +
       '</svg>',
 
-    /* 2-3 逐箱扫码：箱码与激光扫描线 */
-    scanbox:
+    /* 2-4 输入发货信息：小程序表单录入 */
+    shipinfo:
       '<svg class="p11-svg-ic" viewBox="0 0 56 56" fill="none">' +
-        '<rect x="12" y="12" width="32" height="32" rx="4" fill="#E4C193" stroke="#8C6233" stroke-width="1.6"/>' +
-        '<rect x="18" y="18" width="20" height="20" rx="2.5" fill="#FFFFFF"/>' +
+        '<rect x="14" y="6" width="28" height="44" rx="5" fill="#0D264C" stroke="#013895" stroke-width="1.6"/>' +
+        '<rect x="17" y="11" width="22" height="33" rx="2" fill="#FFFFFF"/>' +
+        '<rect x="20" y="15" width="16" height="5" rx="1.5" fill="#EBF3FC" stroke="#0A4BA8" stroke-width="1"/>' +
+        '<line class="p11-anim-blink" x1="31" y1="16.4" x2="31" y2="18.8" stroke="#013895" stroke-width="1.6"/>' +
+        '<rect x="20" y="23" width="16" height="3.5" rx="1.2" fill="#DCE9FA"/>' +
+        '<rect x="20" y="29" width="12" height="3.5" rx="1.2" fill="#DCE9FA"/>' +
+        '<rect x="20" y="36" width="16" height="5" rx="2" fill="#013895"/>' +
+      '</svg>',
+
+    /* 2-5 单箱扫码：单箱扫码计数 +1 */
+    boxscan:
+      '<svg class="p11-svg-ic" viewBox="0 0 56 56" fill="none">' +
+        '<rect x="10" y="14" width="30" height="30" rx="4" fill="#E4C193" stroke="#8C6233" stroke-width="1.6"/>' +
+        '<rect x="16" y="20" width="18" height="18" rx="2" fill="#FFFFFF"/>' +
         '<g fill="#013895">' +
-          '<rect x="21" y="21" width="5" height="5"/><rect x="30" y="21" width="5" height="5"/>' +
-          '<rect x="21" y="30" width="5" height="5"/><rect x="30" y="30" width="2.4" height="2.4"/><rect x="33" y="33" width="2.4" height="2.4"/>' +
+          '<rect x="18.5" y="22.5" width="4.5" height="4.5"/><rect x="26.5" y="22.5" width="4.5" height="4.5"/>' +
+          '<rect x="18.5" y="30.5" width="4.5" height="4.5"/><rect x="27" y="31" width="3.5" height="3.5"/>' +
         '</g>' +
-        '<path d="M8 16 V10 H14 M48 16 V10 H42 M8 40 V46 H14 M48 40 V46 H42" stroke="#013895" stroke-width="2.2" stroke-linecap="round"/>' +
-        '<line class="p11-anim-scan" x1="10" y1="28" x2="46" y2="28" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round"/>' +
-      '</svg>',
-
-    /* 2-4 异常留痕：手录数字码/扫瓶盖外码补救 */
-    fallback:
-      '<svg class="p11-svg-ic" viewBox="0 0 56 56" fill="none">' +
-        '<rect x="9" y="12" width="26" height="32" rx="4" fill="#FFFFFF" stroke="#013895" stroke-width="1.7"/>' +
-        '<rect x="14" y="18" width="16" height="7" rx="2" fill="#EBF3FC" stroke="#0A4BA8" stroke-width="1.2"/>' +
-        '<line class="p11-anim-blink" x1="25" y1="19.8" x2="25" y2="23.2" stroke="#013895" stroke-width="1.8"/>' +
-        '<g fill="#7C96B4">' +
-          '<circle cx="16.5" cy="30.5" r="2"/><circle cx="22" cy="30.5" r="2"/><circle cx="27.5" cy="30.5" r="2"/>' +
-          '<circle cx="16.5" cy="36.5" r="2"/><circle cx="22" cy="36.5" r="2"/><circle cx="27.5" cy="36.5" r="2"/>' +
-        '</g>' +
-        '<g class="p11-anim-pulse" style="transform-origin:41px 35px">' +
-          '<circle cx="41" cy="35" r="9.5" fill="#0B4EB2" stroke="#FFFFFF" stroke-width="2"/>' +
-          '<rect x="37" y="31" width="8" height="8" rx="1.2" fill="#FFFFFF"/>' +
-          '<rect x="39" y="33" width="4" height="4" fill="#0B4EB2"/>' +
-        '</g>' +
-      '</svg>',
-
-    /* 2-5 确认收货：绿勾上传回传云端 */
-    confirm:
-      '<svg class="p11-svg-ic" viewBox="0 0 56 56" fill="none">' +
-        '<path d="M16 36 H41 C45.5 36 49 32.8 49 28.5 C49 24.5 46 21.3 42.2 21 C41 14.5 35.4 10 28.6 10 C21.2 10 15.2 15.6 14.7 22.8 C10.8 23.4 8 26.7 8 30.6 C8 33.7 11.4 36 16 36 Z" fill="#EBF3FC" stroke="#013895" stroke-width="1.7"/>' +
+        '<line class="p11-anim-scan" x1="8" y1="29" x2="42" y2="29" stroke="#16A34A" stroke-width="2.4" stroke-linecap="round"/>' +
         '<g class="p11-anim-float">' +
-          '<circle cx="28.5" cy="24" r="9.5" fill="#16A34A"/>' +
-          '<path d="M24 24 L27.2 27.2 L33.5 20.8" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<circle cx="43" cy="14" r="9.5" fill="#013895" stroke="#FFFFFF" stroke-width="2"/>' +
+          '<text x="43" y="17.6" text-anchor="middle" fill="#F0CE86" font-size="10.5" font-weight="700" font-family="sans-serif">+1</text>' +
         '</g>' +
-        '<path class="p11-anim-up" d="M28.5 48 V39 M24.5 42.5 L28.5 38.5 L32.5 42.5" stroke="#BE9748" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
       '</svg>',
 
-    /* 3-1 签收数据归集：多层数据库汇聚 */
-    db:
+    /* 3-1 未送达（出库记录）：待送达出库单列表 */
+    undelivered:
       '<svg class="p11-svg-ic" viewBox="0 0 56 56" fill="none">' +
-        '<ellipse cx="28" cy="16" rx="16" ry="6" fill="#0A4BA8"/>' +
-        '<path d="M12 16 V26 C12 29.3 19.2 32 28 32 C36.8 32 44 29.3 44 26 V16" fill="#EBF3FC" stroke="#013895" stroke-width="1.7"/>' +
-        '<path d="M12 26 V35 C12 38.3 19.2 41 28 41 C36.8 41 44 38.3 44 35 V26" fill="#DCE9FA" stroke="#013895" stroke-width="1.7"/>' +
-        '<path d="M12 35 V43 C12 46.3 19.2 49 28 49 C36.8 49 44 46.3 44 43 V35" fill="#013895"/>' +
-        '<g class="p11-anim-pulse" style="transform-origin:28px 16px">' +
-          '<ellipse cx="28" cy="16" rx="11" ry="3.2" fill="#F0CE86" opacity=".9"/>' +
+        '<rect x="9" y="8" width="30" height="38" rx="4" fill="#FFFFFF" stroke="#013895" stroke-width="1.7"/>' +
+        '<rect x="14" y="15" width="20" height="4.5" rx="1.8" fill="#EBF3FC"/>' +
+        '<rect x="14" y="23" width="20" height="4.5" rx="1.8" fill="#EBF3FC"/>' +
+        '<rect x="14" y="31" width="14" height="4.5" rx="1.8" fill="#FFF4DC"/>' +
+        '<circle cx="40" cy="38" r="9.5" fill="#FFF8E8" stroke="#BE9748" stroke-width="2"/>' +
+        '<line x1="40" y1="38" x2="40" y2="33" stroke="#013895" stroke-width="2" stroke-linecap="round"/>' +
+        '<line class="p11-anim-clock" style="transform-origin:40px 38px" x1="40" y1="38" x2="44.5" y2="38" stroke="#BE9748" stroke-width="2" stroke-linecap="round"/>' +
+      '</svg>',
+
+    /* 3-2 送达 · 弹「签收码」：手机弹出签收二维码 */
+    signcode:
+      '<svg class="p11-svg-ic" viewBox="0 0 56 56" fill="none">' +
+        '<rect x="14" y="6" width="28" height="44" rx="5" fill="#0D264C" stroke="#013895" stroke-width="1.6"/>' +
+        '<rect x="17" y="11" width="22" height="33" rx="2" fill="#F2F7FD"/>' +
+        '<g class="p11-anim-pulse" style="transform-origin:28px 27px">' +
+          '<rect x="20" y="18" width="16" height="16" rx="2.5" fill="#FFFFFF" stroke="#BE9748" stroke-width="1.6"/>' +
+          '<rect x="22.5" y="20.5" width="4" height="4" fill="#013895"/><rect x="29.5" y="20.5" width="4" height="4" fill="#013895"/>' +
+          '<rect x="22.5" y="27.5" width="4" height="4" fill="#013895"/><rect x="29.5" y="27.5" width="4" height="4" fill="#BE9748"/>' +
         '</g>' +
-        '<circle cx="38" cy="43" r="2" fill="#4EE8B2"/>' +
+        '<rect x="22" y="38" width="12" height="2.6" rx="1.3" fill="#013895"/>' +
       '</svg>',
 
-    /* 3-2 窜货稽查：地图定位与雷达预警波 */
-    alert:
+    /* 3-3 已送达（待签收）：待签收可重调签收码 */
+    waitverify:
       '<svg class="p11-svg-ic" viewBox="0 0 56 56" fill="none">' +
-        '<circle class="p11-anim-radar" style="transform-origin:28px 34px" cx="28" cy="34" r="14" stroke="#DC2626" stroke-width="1.8" opacity=".55"/>' +
-        '<ellipse cx="28" cy="44" rx="15" ry="4.5" fill="#013895" opacity=".12"/>' +
-        '<path d="M28 9 C19.5 9 13 15.5 13 23.8 C13 34 28 45 28 45 C28 45 43 34 43 23.8 C43 15.5 36.5 9 28 9 Z" fill="#013895"/>' +
-        '<circle cx="28" cy="23.5" r="7.5" fill="#FFFFFF"/>' +
-        '<rect x="26.8" y="18.8" width="2.4" height="6" rx="1.2" fill="#DC2626"/>' +
-        '<circle cx="28" cy="27.3" r="1.4" fill="#DC2626"/>' +
-      '</svg>',
-
-    /* 3-3 扫码营销：红包礼盒与漂浮金币 */
-    promo:
-      '<svg class="p11-svg-ic" viewBox="0 0 56 56" fill="none">' +
-        '<rect x="11" y="23" width="34" height="24" rx="3.5" fill="#D9383A" stroke="#9B1C1E" stroke-width="1.5"/>' +
-        '<rect x="9" y="18" width="38" height="7.5" rx="2.5" fill="#EF4444"/>' +
-        '<rect x="25" y="18" width="6" height="29" fill="#F2CE82"/>' +
+        '<circle cx="24" cy="18" r="6.5" fill="#0A4BA8"/>' +
+        '<path d="M12 42 C12 33 17 29 24 29 C31 29 36 33 36 42 Z" fill="#013895"/>' +
         '<g class="p11-anim-float">' +
-          '<circle cx="28" cy="11" r="7.5" fill="#F2CE82" stroke="#BE9748" stroke-width="1.5"/>' +
-          '<text x="28" y="14.5" text-anchor="middle" fill="#784C0C" font-size="10" font-weight="700" font-family="sans-serif">¥</text>' +
+          '<rect x="31" y="22" width="17" height="17" rx="3.5" fill="#FFF8E8" stroke="#BE9748" stroke-width="1.8"/>' +
+          '<rect x="34.5" y="25.5" width="3.5" height="3.5" fill="#013895"/><rect x="41" y="25.5" width="3.5" height="3.5" fill="#013895"/>' +
+          '<rect x="34.5" y="32" width="3.5" height="3.5" fill="#013895"/><rect x="41" y="32" width="3.5" height="3.5" fill="#BE9748"/>' +
         '</g>' +
       '</svg>',
 
-    /* 3-4 签收率统计：动态增长柱图与趋势线 */
-    stats:
+    /* 3-4 终端签收查验：门店终端扫码查验收货 */
+    termcheck:
       '<svg class="p11-svg-ic" viewBox="0 0 56 56" fill="none">' +
-        '<rect x="9" y="10" width="38" height="36" rx="4" fill="#FFFFFF" stroke="#013895" stroke-width="1.7"/>' +
-        '<rect class="p11-anim-bar1" x="15" y="28" width="6" height="12" rx="1.5" fill="#8FB8E8"/>' +
-        '<rect class="p11-anim-bar2" x="25" y="22" width="6" height="18" rx="1.5" fill="#0A4BA8"/>' +
-        '<rect class="p11-anim-bar3" x="35" y="16" width="6" height="24" rx="1.5" fill="#BE9748"/>' +
-        '<path d="M15 24 L26 18 L38 13" stroke="#013895" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
-        '<circle cx="38" cy="13" r="2.2" fill="#BE9748"/>' +
+        '<path d="M11 19 V11 H19 M45 19 V11 H37 M11 37 V45 H19 M45 37 V45 H37" stroke="#013895" stroke-width="2.3" stroke-linecap="round"/>' +
+        '<rect x="18" y="18" width="20" height="20" rx="3" fill="#FFFFFF" stroke="#9BB3CE" stroke-width="1.4"/>' +
+        '<rect x="21" y="21" width="5" height="5" fill="#013895"/><rect x="30" y="21" width="5" height="5" fill="#013895"/>' +
+        '<rect x="21" y="30" width="5" height="5" fill="#013895"/><rect x="30" y="30" width="5" height="5" fill="#BE9748"/>' +
+        '<line class="p11-anim-scan" x1="12" y1="28" x2="44" y2="28" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round"/>' +
       '</svg>',
 
-    /* 3-5 分级返利：阶梯奖台与闪耀勋章 */
-    rebate:
+    /* 3-5 已签收 · 签收记录：签收闭环与状态留档 */
+    signedrec:
       '<svg class="p11-svg-ic" viewBox="0 0 56 56" fill="none">' +
-        '<rect x="9" y="34" width="12" height="13" rx="2" fill="#9BB5D4"/>' +
-        '<rect x="22" y="26" width="12" height="21" rx="2" fill="#013895"/>' +
-        '<rect x="35" y="30" width="12" height="17" rx="2" fill="#0A4BA8"/>' +
+        '<rect x="9" y="10" width="32" height="36" rx="4" fill="#FFFFFF" stroke="#013895" stroke-width="1.7"/>' +
+        '<rect x="14" y="17" width="16" height="3" rx="1.5" fill="#013895"/>' +
+        '<rect x="14" y="24" width="20" height="2.6" rx="1.3" fill="#8AA8CC"/>' +
+        '<rect x="14" y="31" width="14" height="2.6" rx="1.3" fill="#8AA8CC"/>' +
         '<g class="p11-anim-float">' +
-          '<circle cx="28" cy="15" r="8.5" fill="#F2CE82" stroke="#BE9748" stroke-width="1.6"/>' +
-          '<path d="M28 10.5 L29.4 13.4 L32.6 13.8 L30.3 16 L30.8 19.2 L28 17.6 L25.2 19.2 L25.7 16 L23.4 13.8 L26.6 13.4 Z" fill="#FFFFFF"/>' +
+          '<circle cx="40" cy="37" r="10.5" fill="#16A34A" stroke="#FFFFFF" stroke-width="2"/>' +
+          '<path d="M35.5 37 L38.6 40.2 L44.8 33.8" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
         '</g>' +
       '</svg>'
   };
@@ -470,42 +463,42 @@
       n: "01",
       name: "工厂仓库出库",
       role: "发货方",
-      tag: "不扫码直发 · 省工时",
+      tag: "PDA 扫码发货",
       theme: "lane-1",
       steps: [
-        { icon: "order", t: "出库单建单", d: "同步 ERP / WMS 出库单，按经销商编码建单" },
-        { icon: "fastout", t: "免扫码出库", d: "出库免逐箱扫码，按单整单发货省仓储工时" },
-        { icon: "bind", t: "绑定经销商", d: "出库单与经销商一一绑定，作签收核对依据" },
-        { icon: "ship", t: "随货直发", d: "整箱随车直发，产品身份码暂不落经销商" },
-        { icon: "wait", t: "置待签收", d: "单据置为已发货未签收，等待经销商确认收货" }
+        { icon: "pda", t: "追溯出库 · PDA", d: "工厂仓库 PDA 进入「追溯出库」，可选扫码出库 / 单据出库" },
+        { icon: "order", t: "选择出库单", d: "下载并选择出库单，按运单号 / 客户编码 / 客户名称定位" },
+        { icon: "scanmulti", t: "扫码出库", d: "按垛 / 托 / 箱 / 层 / 袋逐级扫码；支持虚拟托盘码、实物托盘、箱码、单品码出库" },
+        { icon: "confirmout", t: "确认数量并提交出库", d: "扫码移除错扫码，确认扫码数量；提交或提交并出库，扣减库存" },
+        { icon: "regroup", t: "库内关联重组", d: "关联解除 → 追加关联 / 散箱组托 / 合并托盘（库内作业，按需执行）" }
       ]
     },
     {
       n: "02",
-      name: "经销商收货签收",
-      role: "收货方",
-      tag: "微信小程序 · 确权属",
+      name: "经销商发货",
+      role: "发货方",
+      tag: "小程序创建送货单",
       theme: "lane-2",
       steps: [
-        { icon: "wxlogin", t: "微信小程序登录", d: "收货员微信授权登录，自动绑定所属经销商" },
-        { icon: "list", t: "查看待签收单", d: "自动列出本经销商全部待签收发货单列表" },
-        { icon: "scanbox", t: "逐箱扫码", d: "逐箱扫描箱码并自动计入已签收数量" },
-        { icon: "fallback", t: "异常留痕", d: "难扫膜包码支持手录数字码或扫瓶盖外码" },
-        { icon: "confirm", t: "确认收货", d: "核对实收数量确认签收，数据实时回传平台" }
+        { icon: "createdeliv", t: "创建送货单", d: "点击「送达签到」创建送货单；仓库内扫码建待签收单，或卸货时创建" },
+        { icon: "selectstore", t: "选择收货终端", d: "从终端列表中选择本次收货门店，确定送达对象" },
+        { icon: "selectprod", t: "选择出库产品", d: "可点「识别产品」扫外箱码选定，也可在列表选择或手工输入" },
+        { icon: "shipinfo", t: "输入发货信息", d: "手填箱数、数量、赠品类型、批次号" },
+        { icon: "boxscan", t: "单箱扫码", d: "每次扫码成功「扫码箱数」+1；一个出库单每个码只能扫一次" }
       ]
     },
     {
       n: "03",
-      name: "平台数据应用",
-      role: "追溯平台",
-      tag: "稽查 · 营销 · 分级返利",
+      name: "单据流转与终端签收",
+      role: "收货方",
+      tag: "门店终端",
       theme: "lane-3",
       steps: [
-        { icon: "db", t: "签收数据归集", d: "签收记录入库，成为产品流向权威数据源" },
-        { icon: "alert", t: "窜货稽查", d: "扫码地与签收区域不符，自动触发窜货预警" },
-        { icon: "promo", t: "扫码营销", d: "按签收归属匹配活动策略，防跨区套利领奖" },
-        { icon: "stats", t: "签收率统计", d: "统计各经销商发货与签收量，核算月签收率" },
-        { icon: "rebate", t: "分级返利", d: "按签收率分档定级，系统按比例自动核发返利" }
+        { icon: "undelivered", t: "未送达（出库记录）", d: "经销商在「出库记录」中查看未送达的单据" },
+        { icon: "signcode", t: "送达 · 弹「签收码」", d: "选择未送达单据点「送达」，弹出签收码，终端扫码签收确认" },
+        { icon: "waitverify", t: "已送达（待签收）", d: "已送达终端但未签收，可在此状态下再调出「签收码」给终端扫码" },
+        { icon: "termcheck", t: "终端签收查验", d: "终端在「签收查验」中扫送货人员单据签收码，进行收货" },
+        { icon: "signedrec", t: "已签收 · 签收记录", d: "核对单据无误后点击「签收」；主页「签收记录」查看签收单状态" }
       ]
     }
   ];
@@ -515,7 +508,7 @@
     chapter: 2,
     layout: "three-lane-flow",
     title: "全链条追溯——从工厂发货到经销商签收业务流程",
-    kicker: "三条协同泳道 · 十五个标准业务节点 · 发货方 / 收货方 / 平台全闭环",
+    kicker: "三条协同泳道 · 十五个标准业务节点 · 工厂PDA扫码出库 / 经销商小程序发货 / 门店终端签收闭环",
     html:
       '<div class="p11">' +
       '<div class="p11-lanes">' +
@@ -551,7 +544,7 @@
       "</div>" +
       '<div class="p11-summary" data-anim="fade">' +
         '<span class="p11-sum-badge">全链协同机制</span>' +
-        '<p class="p11-sum-txt"><b>发货方不扫码直发</b>（零额外仓储工时）<i>→</i><b>收货方逐箱扫码签收</b>（锁定渠道权属）<i>→</i><b>平台归集数据</b>（驱动窜货稽查、精准营销与分级返利）</p>' +
+        '<p class="p11-sum-txt"><b>工厂仓库 PDA 扫码出库</b>（多级码出库与库内关联重组）<i>→</i><b>经销商小程序建单发货</b>（选终端、选品与单箱扫码）<i>→</i><b>单据流转与终端签收</b>（弹出签收码扫码查验收货闭环）</p>' +
       "</div>" +
       "</div>",
     css:
@@ -590,13 +583,13 @@
       "#s10 .p11-card:hover{z-index:40;transform:scale(1.28);border-color:var(--gold);background:#FFFFFF;box-shadow:0 28px 64px rgba(1,32,84,.26),0 0 0 2.5px rgba(190,151,72,.35)}" +
       "#s10 .p11-card:hover::before{height:4px}" +
       "#s10 .p11-card-top{display:flex;align-items:center;gap:11px}" +
-      "#s10 .p11-ic{flex:0 0 58px;width:58px;height:58px;border-radius:13px;display:grid;place-items:center;background:radial-gradient(120% 120% at 25% 18%,#FFFFFF 0%,#F2F6FC 85%,#E7EFF9 100%);border:1px solid rgba(1,56,149,.12);box-shadow:0 4px 12px rgba(1,40,104,.07);transition:transform .28s var(--ease),border-color .28s var(--ease)}" +
+      "#s10 .p11-ic{flex:0 0 54px;width:54px;height:54px;border-radius:12px;display:grid;place-items:center;background:radial-gradient(120% 120% at 25% 18%,#FFFFFF 0%,#F2F6FC 85%,#E7EFF9 100%);border:1px solid rgba(1,56,149,.12);box-shadow:0 4px 12px rgba(1,40,104,.07);transition:transform .28s var(--ease),border-color .28s var(--ease)}" +
       "#s10 .p11-card:hover .p11-ic{transform:scale(1.06);border-color:rgba(190,151,72,.55)}" +
-      "#s10 .p11-svg-ic{width:46px;height:46px;display:block;overflow:visible}" +
-      "#s10 .p11-meta{min-width:0;display:flex;flex-direction:column;gap:3px}" +
-      "#s10 .p11-step-no{font-family:var(--latin);font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--gold)}" +
-      "#s10 .p11-t{margin:0;font-size:22px;font-weight:700;color:var(--navy);line-height:1.22;white-space:nowrap;letter-spacing:.01em}" +
-      "#s10 .p11-d{margin:12px 0 0;padding-top:11px;border-top:1px solid rgba(213,221,228,.68);font-size:16px;line-height:1.54;color:#283C52;letter-spacing:.01em;text-align:left}" +
+      "#s10 .p11-svg-ic{width:44px;height:44px;display:block;overflow:visible}" +
+      "#s10 .p11-meta{min-width:0;display:flex;flex-direction:column;gap:2px}" +
+      "#s10 .p11-step-no{font-family:var(--latin);font-size:11.5px;font-weight:700;letter-spacing:.12em;color:var(--gold)}" +
+      "#s10 .p11-t{margin:0;font-size:18.5px;font-weight:700;color:var(--navy);line-height:1.24;letter-spacing:0}" +
+      "#s10 .p11-d{margin:10px 0 0;padding-top:9px;border-top:1px solid rgba(213,221,228,.68);font-size:14.5px;line-height:1.5;color:#283C52;letter-spacing:.005em;text-align:left}" +
       /* 步间流光箭头 */
       "#s10 .p11-chev{flex:0 0 14px;display:flex;align-items:center;justify-content:center}" +
       "#s10 .p11-chev i{width:8px;height:8px;border-top:2px solid var(--gold);border-right:2px solid var(--gold);transform:rotate(45deg);opacity:.85;animation:p11Chev 2.2s ease-in-out calc(var(--ci,0) * .26s) infinite}" +
